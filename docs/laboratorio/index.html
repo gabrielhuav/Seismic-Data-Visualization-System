@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112e3b">
+  <title>Laboratorio de sismos · AZCATL</title>
+  <meta name="description" content="Cubo interactivo del catálogo sísmico de México. Compara cortes y audita las diferencias entre las fechas del almacén y la fecha UTC reconstruida.">
+  <link rel="stylesheet" href="./laboratorio.css">
+  <script type="module" src="./laboratorio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#cubo">Ir al cubo</a>
+  <header>
+    <nav class="wrap" aria-label="Navegación principal">
+      <a href="../" class="brand" aria-label="Cuando México tiembla, inicio">
+        <svg viewBox="0 0 52 42" width="46" height="40" aria-hidden="true"><path d="M1 22H11L15 15L19 30L24 3L29 39L33 13L37 26L41 19L44 22H51" stroke="currentColor" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span>Cuando México tiembla<small>Atlas sísmico de México</small></span>
+      </a>
+      <div class="links">
+        <a href="../">Mapa</a>
+        <a href="./" aria-current="page">Laboratorio</a>
+        <a href="./profundidad.html">Hipocentros 3D</a>
+        <a href="./contraste.html">SSN y USGS</a>
+        <a href="../creditos.html">Créditos</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <div class="kicker">Laboratorio de investigación</div>
+        <h1>Cubo sísmico</h1>
+        <p>Cruza dos dimensiones del catálogo del SSN y abre una celda para explorar sus registros.</p>
+      </div>
+      <div class="anchors">
+        <a href="#comparar">Comparar cortes</a><a href="#auditoria">Auditar fechas</a>
+      </div>
+    </div>
+
+    <div id="loading" class="panel load" role="status">
+      <span id="status">Cargando el catálogo del SSN…</span><progress aria-label="Carga del catálogo"></progress>
+    </div>
+    <noscript>Activa JavaScript para procesar los registros en el navegador.</noscript>
+    <div id="workspace" hidden>
+      <div class="layout">
+        <aside>
+          <button type="button" class="plain" id="showFilters" aria-controls="filters" aria-expanded="false">Mostrar filtros +</button>
+          <form class="panel filters" id="filters" aria-label="Filtros del catálogo">
+            <div class="split"><h2>Filtros</h2><button type="button" id="reset" class="text">Restablecer</button></div>
+            <label class="full">Cobertura
+              <select id="scope"><option value="region">Región de cotejo</option><option value="all">Todo el almacén</option></select>
+            </label>
+            <p class="hint full" id="scopeHelp"></p>
+            <label class="full">Fecha para agrupar
+              <select id="basis"><option value="date">Local del almacén</option><option value="utc">UTC reconstruida</option></select>
+            </label>
+            <div class="pair full">
+              <label>Desde<select id="start"></select></label>
+              <label>Hasta<select id="end"></select></label>
+            </div>
+            <label>Mes<select id="month"></select></label>
+            <label>Entidad<select id="state"></select></label>
+            <label>Magnitud<select id="mag"></select></label>
+            <label>Profundidad (km)<select id="depth"></select></label>
+            <label class="full">Cambio al pasar a UTC
+              <select id="shift">
+                <option value="">Todos los registros</option>
+                <option value="1">Cambia el día</option>
+                <option value="2">Cambia el mes</option>
+                <option value="3">Cambia el año</option>
+              </select>
+            </label>
+            <p class="hint full">El cambio de año cuenta también como cambio de mes y de día.</p>
+          </form>
+        </aside>
+        <div class="data">
+          <section aria-labelledby="cubo" class="panel overview">
+            <div class="split">
+              <h2 id="cubo" tabindex="-1">Selección actual</h2>
+              <button type="button" id="openSave" class="primary">Guardar corte</button>
+            </div>
+            <div class="path full" id="selection" aria-live="polite"></div>
+            <div class="numbers">
+              <div><span>Sismos</span><strong id="total"></strong></div>
+              <div><span>Magnitud ≥ 4.5</span><strong id="strong"></strong></div>
+              <div><span>Magnitud máx.</span><strong id="max"></strong></div>
+              <div><span>Prof. media (km)</span><strong id="meanDepth"></strong></div>
+            </div>
+            <div id="chart">
+              <div class="split"><span class="mini">Sismos por año</span><span id="hoverValue"></span></div>
+              <div id="bars" role="group" aria-label="Serie anual. Usa las flechas para navegar y pulsa Entrar para elegir un año."></div>
+              <div id="ticks" aria-hidden="true"></div>
+            </div>
+            <div class="path" id="coverage"></div>
+          </section>
+
+          <section class="panel cube" aria-labelledby="matrixTitle">
+            <div class="split">
+              <h2 id="matrixTitle">Matriz de análisis</h2>
+              <button type="button" class="text" id="csvMatrix">Descargar matriz CSV ↓</button>
+            </div>
+            <div class="axes">
+              <label>Filas<select id="row"></select></label>
+              <button type="button" id="swap" class="plain" aria-label="Intercambiar filas y columnas" title="Intercambiar filas y columnas">⇄</button>
+              <label>Columnas<select id="col"></select></label>
+              <label>Medida<select id="measure"></select></label>
+            </div>
+            <div class="split legend">
+              <span id="matrixHint">Elige un valor para desglosarlo.</span>
+              <div id="scale" aria-label="Escala de color"></div>
+            </div>
+            <div class="history"><button type="button" id="back" class="text" hidden>← Volver al corte anterior</button></div>
+            <div class="scroll heat" id="matrix" role="region" aria-label="Cubo de datos. Usa las flechas para moverte y pulsa Entrar para desglosar."></div>
+            <div class="split caption">
+              <p>Solo se muestran categorías con registros. Las medias omiten valores faltantes.</p>
+              <a href="#registros">Ver registros ↓</a>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="comparar">
+            <div class="split">
+              <h2 id="comparar" tabindex="-1">Comparar cortes</h2>
+              <button type="button" id="save" class="plain">Guardar actual</button>
+            </div>
+            <p class="explain" id="storage"></p>
+            <div id="comparison"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="registros">
+            <div class="split">
+              <h2 id="registros" tabindex="-1">Registros del corte</h2>
+              <button type="button" class="text" id="csvRows">Descargar registros CSV ↓</button>
+            </div>
+            <p class="explain">Orden del almacén. El color terracota indica un cambio de fecha al reconstruir el instante UTC.</p>
+            <div class="scroll" tabindex="0" role="region" aria-label="Registros individuales">
+              <table class="lines">
+                <thead><tr><th>ID</th><th>Fecha local</th><th>Fecha y hora UTC</th><th>Mag.</th><th>Prof. (km)</th><th>Entidad y referencia</th></tr></thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+            <div class="split pagination">
+              <span id="range" aria-live="polite"></span>
+              <div class="buttons">
+                <button type="button" id="prev" class="plain">Anterior</button>
+                <button type="button" id="next" class="plain">Siguiente</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="audit panel" aria-labelledby="auditoria">
+        <div class="kicker">Control de calidad temporal</div>
+        <div class="split">
+          <h2 id="auditoria" tabindex="-1">¿Qué fecha tiene cada sismo?</h2>
+          <a href="./contraste.html">Contrastar SSN y USGS →</a>
+        </div>
+        <p class="lead">El almacén combina la fecha local del centro de México con la hora UTC. Un sismo nocturno puede corresponder al día siguiente en UTC. La reconstrucción conserva ambas fechas para medir cómo cambian los cortes por día, mes o año.</p>
+          <p class="lead">El laboratorio mide el resultado de la regla horaria por sí sola. En el <a href="../">atlas</a> se añade una revisión con fechas UTC nativas del SSN.</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Auditoría de cambios de fecha">
+          <table class="lines audit-table">
+            <thead><tr><th>Cobertura</th><th>Comparables</th><th>Cambia el día</th><th>% del total comparable</th><th>Cambia el mes</th><th>Cambia el año</th></tr></thead>
+            <tbody id="audits"></tbody>
+          </table>
+        </div>
+        <div class="audit-grid">
+          <div>
+            <h3>Septiembre de 2017</h3>
+            <p id="sept"></p>
+            <button type="button" id="goSept" class="primary">Explorar septiembre de 2017</button>
+              <h3>El día que se repite una hora</h3>
+              <p>De los 319,592 eventos, pudimos identificar 292,150 en otro corte del SSN sin usar la fecha. La estimación coincidió en 292,111. En el cambio de horario de otoño, 81 sismos admitían dos días UTC. El SSN confirmó 42 y permitió ajustar 39 en el atlas. Quedaron 27,442 sin pareja para este control.</p>
+              <p><a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/blob/main/docs/laboratorio/auditoria.md">Método y resultados del cotejo →</a> · <a href="./datos/auditoria-utc.json">JSON</a></p>
+          </div>
+          <div>
+            <h3>Método y límites</h3>
+            <p>La región de cotejo incluye latitudes de 14° a 33° N y longitudes de 118° a 86° O, con coordenadas y magnitud disponibles. El rectángulo contiene áreas marítimas y partes de otros países.</p>
+            <p>Se usa <code>America/Mexico_City</code> desde 1996 y un desfase fijo de seis horas antes de ese año. La fecha UTC es una estimación, especialmente para registros históricos. Los tres tipos de cambio se superponen.</p>
+            <button type="button" id="goChanged" class="text">Examinar los cambios de día en la región →</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="sources" aria-labelledby="fuentes">
+      <h2 id="fuentes">Fuentes y antecedentes</h2>
+      <div>
+        <p><strong>Cómo reproducir el análisis.</strong> Este sitio calcula el cubo y los cortes en el navegador con JavaScript. Para contrastar los resultados en PostgreSQL, consulta el <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/tree/main/olap">modelo para Mondrian 8, las plantillas MDX y sus consultas SQL equivalentes</a>. Las plantillas MDX requieren un servidor Mondrian independiente.</p>
+        <p><a href="https://doi.org/10.24275/AZC2026E1004">Cuando México tiembla: la historia contada por los datos</a>, de J. M. Villa Vargas, G. Hurtado Avilés y J. A. Climent Hernández, AZCATL (2026). El cubo opera sobre los registros del SSN en el <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/tree/8569667cf4f46fab640dba3f82a7b324ca7efaf7/sql">almacén publicado</a>. Cada registro cuenta una vez. La entidad procede de la referencia del catálogo. Los conteos reflejan la cobertura del registro histórico y por sí solos no miden el riesgo.</p>
+        <p>El modelo para Mondrian adapta el enfoque del <a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/main/proyectos/3CV2/ecotrace">cubo de consumo de agua de la Ciudad de México</a> presentado por Diana Valeria Casasola Ávalos en el equipo EcoTrace con Santiago Sánchez Rodríguez. Sus datos de agua quedan fuera del catálogo sísmico.</p>
+        <p>El <a href="https://github.com/zacksito6/Seismic_Data_Geosciences/commit/25e2290e272ec64453fffc2f36ac61d8acf583c5">visor OLAP de José Issac Ramírez González</a> y las <a href="https://github.com/ValeAlonso-star/practica1-bd/tree/1fb3e928c7314633b8aeb1935fb88c5425632584/practica9-12/3.4_Almacen_Sismos">consultas analíticas de Valeria Elide Alonso Peña</a> son antecedentes de este desarrollo para el navegador. Aquí se calculan los indicadores directamente sobre el catálogo de AZCATL.</p>
+        <p>Adrián Damas identificó el <a href="https://github.com/Actronix09/fuentes-alternas/tree/55ba6aec3f0779d03185d4b89f0b429c825a5c97/sismos-usgs">desfase entre la fecha local y la hora UTC</a>. Samuel Hernández aportó <a href="https://github.com/Actronix09/fuentes-alternas/commit/ce5165c9dd888f0c07c879d1dab5f1261d4d5c56">consultas sobre los pares de eventos</a>. El cotejo de septiembre utiliza el <a href="https://github.com/gabrielhuav/Seismic_Data_Geosciences/tree/61bdf734d72bef9e43b2efb8d6c7c472b3b6576f/research-data/catalogs/ssn-mx">catálogo SSN de Geosciences con hora UTC nativa</a>. <a href="../creditos.html">Equipo y créditos completos →</a></p>
+        <p><a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/blob/main/docs/laboratorio/aportes.md">Matriz de aportes y evidencias</a> · <a href="./profundidad.html">Hipocentros 3D y secuencias</a> · <a href="./contraste.html">Contraste SSN y USGS</a></p>
+      </div>
+    </section>
+  </main>
+  <dialog id="saveDialog">
+    <form id="saveForm">
+      <h2>Guardar corte</h2>
+      <p id="summary"></p>
+      <label>Nombre del corte<input id="name" required maxlength="64" autocomplete="off"></label>
+      <p class="hint">Podrás recuperar estos filtros y comparar sus indicadores con otra selección.</p>
+      <div class="buttons"><button type="button" class="plain" id="cancel">Cancelar</button><button type="submit" class="primary">Guardar</button></div>
+    </form>
+  </dialog>
+  <div id="message" role="status" hidden></div>
+</body>
+</html>

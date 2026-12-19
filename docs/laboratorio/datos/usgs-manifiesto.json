@@ -1,0 +1,247 @@
+{
+  "revisionActronix": "55ba6aec3f0779d03185d4b89f0b429c825a5c97",
+  "revisionAzcatl": "8569667cf4f46fab640dba3f82a7b324ca7efaf7",
+  "url": "https://raw.githubusercontent.com/Actronix09/fuentes-alternas/55ba6aec3f0779d03185d4b89f0b429c825a5c97/sismos-usgs/datos/usgs/",
+  "ssn": [
+    {
+      "name": "02-dim_tiempo.sql",
+      "gitBlob": "6a070297d69df81d274d6a9846f2aeaec89cacb0"
+    },
+    {
+      "name": "03-dim_sismos.sql",
+      "gitBlob": "767e2dad8c85d3f96da83bc597e3a79418a1da51"
+    }
+  ],
+  "files": [
+    {
+      "name": "usgs_19000101_19100101_m3.5.csv",
+      "bytes": 4170,
+      "gitBlob": "86364b11cdb2216c705183501a74608d525c0973"
+    },
+    {
+      "name": "usgs_19100101_19200101_m3.5.csv",
+      "bytes": 6245,
+      "gitBlob": "627e7d328ceb1b38111481d4d75bb03d316c9ced"
+    },
+    {
+      "name": "usgs_19200101_19300101_m3.5.csv",
+      "bytes": 10451,
+      "gitBlob": "d746e945d8b40bd6716349cde8354fa2da941f52"
+    },
+    {
+      "name": "usgs_19300101_19400101_m3.5.csv",
+      "bytes": 59524,
+      "gitBlob": "a83e17cd6605b2f47501e944ae5ffcf459a51a56"
+    },
+    {
+      "name": "usgs_19400101_19500101_m3.5.csv",
+      "bytes": 41083,
+      "gitBlob": "bf4a90fe754108d75473b62c51e04a12a39f94cf"
+    },
+    {
+      "name": "usgs_19500101_19600101_m3.5.csv",
+      "bytes": 119109,
+      "gitBlob": "f04f89c39d11786988f7a17e3ee11e1964617ba9"
+    },
+    {
+      "name": "usgs_19600101_19700101_m3.5.csv",
+      "bytes": 67918,
+      "gitBlob": "15a704819de4ac4fb8af88065d26176ee9d2e79f"
+    },
+    {
+      "name": "usgs_19700101_19800101_m3.5.csv",
+      "bytes": 206776,
+      "gitBlob": "e5589c8b3d087989f899ea9f5db0428a8729b6c2"
+    },
+    {
+      "name": "usgs_19800101_19900101_m3.5.csv",
+      "bytes": 303630,
+      "gitBlob": "8aacf36a91816afad121ae47284265445223fce2"
+    },
+    {
+      "name": "usgs_19900101_19910101_m3.5.csv",
+      "bytes": 24458,
+      "gitBlob": "32274cf9fcf2fba974544e7398fc8823bb6b3a5e"
+    },
+    {
+      "name": "usgs_19910101_19920101_m3.5.csv",
+      "bytes": 35342,
+      "gitBlob": "5a51ae3a61c70996c0ecd32938f9fda419892ba1"
+    },
+    {
+      "name": "usgs_19920101_19930101_m3.5.csv",
+      "bytes": 34129,
+      "gitBlob": "66617e7839d8bb48c87d9d1947dc765e16c19b93"
+    },
+    {
+      "name": "usgs_19930101_19940101_m3.5.csv",
+      "bytes": 55601,
+      "gitBlob": "48efdee10cdfff072add3c25c3e412b9fbd796f4"
+    },
+    {
+      "name": "usgs_19940101_19950101_m3.5.csv",
+      "bytes": 35543,
+      "gitBlob": "78b7949c2f4dcdfe4727946a7e35a9ed02d2841f"
+    },
+    {
+      "name": "usgs_19950101_19960101_m3.5.csv",
+      "bytes": 41903,
+      "gitBlob": "bfcb1b96092c3c12e51c5b449e8cbdbcf6492099"
+    },
+    {
+      "name": "usgs_19960101_19970101_m3.5.csv",
+      "bytes": 43112,
+      "gitBlob": "fb3775344b574190968fd8f4451e65a05be96286"
+    },
+    {
+      "name": "usgs_19970101_19980101_m3.5.csv",
+      "bytes": 44337,
+      "gitBlob": "5e6b5742f04e6a5f5f248fe3fe2b62791770dbdb"
+    },
+    {
+      "name": "usgs_19980101_19990101_m3.5.csv",
+      "bytes": 90285,
+      "gitBlob": "4ddde130ea056ae77c3b85b98deb93e072831dd1"
+    },
+    {
+      "name": "usgs_19990101_20000101_m3.5.csv",
+      "bytes": 103383,
+      "gitBlob": "7961b9226d8715479056f0f4521cca445ba8d532"
+    },
+    {
+      "name": "usgs_20000101_20010101_m3.5.csv",
+      "bytes": 101809,
+      "gitBlob": "d9f3785ae0d46200ffc2911c0d2dd6b9f6e5e576"
+    },
+    {
+      "name": "usgs_20010101_20020101_m3.5.csv",
+      "bytes": 137955,
+      "gitBlob": "9ac54a234aa904dd1914219564a859a4fc3e260f"
+    },
+    {
+      "name": "usgs_20020101_20030101_m3.5.csv",
+      "bytes": 181585,
+      "gitBlob": "bc7159988deebe5d9f1890c47d7467dfdd1a5b81"
+    },
+    {
+      "name": "usgs_20030101_20040101_m3.5.csv",
+      "bytes": 148282,
+      "gitBlob": "7821cf5dcc937f00430b69a0257c4bd4d3751bec"
+    },
+    {
+      "name": "usgs_20040101_20050101_m3.5.csv",
+      "bytes": 154535,
+      "gitBlob": "3b48af9f1169400f2c34ebc59b16bd812dd8c819"
+    },
+    {
+      "name": "usgs_20050101_20060101_m3.5.csv",
+      "bytes": 144040,
+      "gitBlob": "78bd483384834273b59e5a64a6b3e2fb705588b7"
+    },
+    {
+      "name": "usgs_20060101_20070101_m3.5.csv",
+      "bytes": 149346,
+      "gitBlob": "fba4e4cedbd73c73bad04ebdd52f50f0f806210c"
+    },
+    {
+      "name": "usgs_20070101_20080101_m3.5.csv",
+      "bytes": 195613,
+      "gitBlob": "0252e61c61190febffcca200fe284cc49fdbc02f"
+    },
+    {
+      "name": "usgs_20080101_20090101_m3.5.csv",
+      "bytes": 225698,
+      "gitBlob": "dabf62ade482498dfb75bd8cb7ee209daf1d4435"
+    },
+    {
+      "name": "usgs_20090101_20100101_m3.5.csv",
+      "bytes": 61205,
+      "gitBlob": "54379d9551e8119e8b219e44319c04aea21ede90"
+    },
+    {
+      "name": "usgs_20100101_20110101_m3.5.csv",
+      "bytes": 164511,
+      "gitBlob": "b973012cf6e60879a739771a2ddfcea79912429a"
+    },
+    {
+      "name": "usgs_20110101_20120101_m3.5.csv",
+      "bytes": 111219,
+      "gitBlob": "d480b07b0cecc169bd42f24ba1988086d48422a3"
+    },
+    {
+      "name": "usgs_20120101_20130101_m3.5.csv",
+      "bytes": 159512,
+      "gitBlob": "5fe458b9dd4b7403390bb4af937988eda5cc2c62"
+    },
+    {
+      "name": "usgs_20130101_20140101_m3.5.csv",
+      "bytes": 135830,
+      "gitBlob": "e59a1250aa0a4ccad7fb0faf8fe2e6db952c665a"
+    },
+    {
+      "name": "usgs_20140101_20150101_m3.5.csv",
+      "bytes": 101445,
+      "gitBlob": "cd20eff08a9e8a8b1bde99f879ddbc0ce2e5b61d"
+    },
+    {
+      "name": "usgs_20150101_20160101_m3.5.csv",
+      "bytes": 59925,
+      "gitBlob": "1fd7a0102fefff699e0b95a87aed340755f762c0"
+    },
+    {
+      "name": "usgs_20160101_20170101_m3.5.csv",
+      "bytes": 63494,
+      "gitBlob": "86ba123e6080fc3bed0f8e788250df88e0180a5f"
+    },
+    {
+      "name": "usgs_20170101_20180101_m3.5.csv",
+      "bytes": 156764,
+      "gitBlob": "37f4f114d82a624ad4f6ee6a7f920aa29b9a9434"
+    },
+    {
+      "name": "usgs_20180101_20190101_m3.5.csv",
+      "bytes": 62868,
+      "gitBlob": "d48d8aa3465366a70896499e4885b6b6b211b058"
+    },
+    {
+      "name": "usgs_20190101_20200101_m3.5.csv",
+      "bytes": 57189,
+      "gitBlob": "e6e73dc215a4d0e6a08951b499e90dbaae18038e"
+    },
+    {
+      "name": "usgs_20200101_20210101_m3.5.csv",
+      "bytes": 60676,
+      "gitBlob": "01ab3181313b76baf58984d5fa3c70f40d840b65"
+    },
+    {
+      "name": "usgs_20210101_20220101_m3.5.csv",
+      "bytes": 75803,
+      "gitBlob": "a1ca45a819de74ffe3d24430642bfbc6c39a74c0"
+    },
+    {
+      "name": "usgs_20220101_20230101_m3.5.csv",
+      "bytes": 76853,
+      "gitBlob": "33a4324c0b1d007ddd5d6835beb8195001755c17"
+    },
+    {
+      "name": "usgs_20230101_20240101_m3.5.csv",
+      "bytes": 73730,
+      "gitBlob": "789e99f5e00b2d6325fad6a57a92c22b88578c85"
+    },
+    {
+      "name": "usgs_20240101_20250101_m3.5.csv",
+      "bytes": 77126,
+      "gitBlob": "b11403df48e47025b21aa7e72f55c782e30785a4"
+    },
+    {
+      "name": "usgs_20250101_20260101_m3.5.csv",
+      "bytes": 56517,
+      "gitBlob": "e15a5aa06bda183dd325b40d79d371297ceb6524"
+    },
+    {
+      "name": "usgs_20260101_vigente_m3.5.csv",
+      "bytes": 92725,
+      "gitBlob": "8ca50f37605d5c6506be2e7ec78f07db8b4afd0e"
+    }
+  ]
+}

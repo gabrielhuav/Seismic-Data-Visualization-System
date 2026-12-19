@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112e3b">
+  <meta name="description" content="Vista 3D de hipocentros y exploración de proximidad espacio-temporal en el catálogo sísmico de AZCATL.">
+  <title>Hipocentros 3D y secuencias | Laboratorio de Sismos</title>
+  <link rel="stylesheet" href="./profundidad.css">
+  <script type="module" src="./profundidad.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir a los hipocentros</a>
+  <header class="barra">
+    <nav class="atlas-nav" aria-label="Navegación principal">
+      <a href="../" class="brand" aria-label="Cuando México tiembla, inicio">
+        <svg viewBox="0 0 52 42" width="46" height="40" aria-hidden="true"><path d="M1 22H11L15 15L19 30L24 3L29 39L33 13L37 26L41 19L44 22H51" stroke="currentColor" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span>Cuando México tiembla<small>Atlas sísmico de México</small></span>
+      </a>
+      <div class="links">
+        <a href="../">Mapa</a>
+        <a href="./">Laboratorio</a>
+        <a href="./profundidad.html" aria-current="page">Hipocentros 3D</a>
+        <a href="./contraste.html">SSN y USGS</a>
+        <a href="../creditos.html">Créditos</a>
+      </div>
+    </nav>
+  </header>
+  <main class="ancho" id="contenido" tabindex="-1">
+    <section class="intro" aria-labelledby="titulo">
+      <h1 id="titulo">Hipocentros 3D y secuencias</h1>
+      <p>Elige un sismo ancla y explora los eventos que el catálogo del SSN registra cerca de su epicentro, antes y después. La proximidad sirve para formular preguntas sobre una secuencia sísmica.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-filtros">
+      <h2 id="titulo-filtros">Evento ancla y ventana de búsqueda</h2>
+      <form id="consulta">
+        <fieldset id="criterios" disabled>
+          <legend class="sr">Criterios de vecindad</legend>
+          <div class="casos">
+            <button type="button" class="boton secundario" data-ancla="2461">Michoacán 1985</button>
+            <button type="button" class="boton secundario" data-ancla="91665">Tehuantepec 2017</button>
+            <button type="button" class="boton secundario" data-ancla="94787">Puebla 2017</button>
+          </div>
+          <div class="campos">
+            <label>ID del ancla<input id="ancla" name="ancla" type="number" min="0" step="1" value="91665" required></label>
+            <label>Radio epicentral (km)<input id="radio" name="radio" type="number" min="1" max="1000" step="1" value="150" required></label>
+            <label>Días antes<input id="antes" name="antes" type="number" min="0" max="366" step="1" value="7" required></label>
+            <label>Días después<input id="despues" name="despues" type="number" min="0" max="366" step="1" value="30" required></label>
+            <label>Magnitud mínima<input id="magnitud" name="magnitud" type="number" min="0" max="10" step="0.1" value="3" required></label>
+            <button type="submit" class="boton">Buscar vecinos</button>
+          </div>
+        </fieldset>
+      </form>
+      <p id="estado" role="status">Cargando el catálogo histórico…</p>
+      <p id="resumen-ancla" class="ancla-resumen" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-vista">
+      <div class="encabezado-panel">
+        <div>
+          <h2 id="titulo-vista">Vista de hipocentros</h2>
+          <p id="ayuda-vista" class="muted">Arrastra para rotar. Usa la rueda o los botones de zoom. Con el teclado, usa las flechas, +, − y 0 para restablecer.</p>
+        </div>
+        <button type="button" class="boton secundario" id="reiniciar" disabled>Restablecer vista</button>
+      </div>
+      <div class="vista-wrap">
+        <canvas id="vista" tabindex="0" aria-label="Hipocentros proyectados en tres dimensiones. Los datos de todos los pares están en la tabla inferior." aria-describedby="ayuda-vista limite-vista"></canvas>
+        <div class="zoom" aria-label="Zoom de la vista">
+          <button type="button" id="acercar" class="boton secundario" aria-label="Acercar" disabled>+</button>
+          <button type="button" id="alejar" class="boton secundario" aria-label="Alejar" disabled>−</button>
+        </div>
+      </div>
+      <div class="debajo">
+        <ul class="leyenda" aria-label="Colores de los eventos">
+          <li class="clave c-ancla">Ancla</li><li class="clave c-antes">Antes</li><li class="clave c-despues">Después</li><li class="clave c-simultaneo">Mismo instante</li>
+        </ul>
+        <label for="exageracion" class="control-profundidad">Escala vertical <output id="factor" for="exageracion">1.0×</output><input type="range" id="exageracion" min="0.5" max="3" step="0.1" value="1" disabled></label>
+      </div>
+      <p id="limite-vista" class="muted"></p>
+      <p id="seleccion" class="ancla-resumen" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="resultados" aria-labelledby="titulo-resultados">
+      <div class="encabezado-panel">
+        <div><h2 id="titulo-resultados">Eventos de la ventana</h2><p id="recuento" class="muted" aria-live="polite"></p></div>
+        <button type="button" class="boton" id="exportar" disabled>Descargar CSV</button>
+      </div>
+      <div class="desplazable" tabindex="0" role="region" aria-label="Tabla de eventos de la ventana">
+        <table><thead><tr><th scope="col">ID SSN</th><th scope="col">Fecha y hora UTC</th><th scope="col">Δt (días)</th><th scope="col">Distancia (km)</th><th scope="col">Magnitud</th><th scope="col">Profundidad (km)</th><th scope="col">Referencia SSN</th></tr></thead><tbody id="filas"></tbody></table>
+      </div>
+      <div class="paginacion" aria-label="Paginación"><button type="button" class="boton secundario" id="anterior" disabled>Anterior</button><span id="pagina"></span><button type="button" class="boton secundario" id="siguiente" disabled>Siguiente</button></div>
+    </section>
+
+    <details class="panel metodo">
+      <summary>Método, alcance y créditos</summary>
+      <p>La ventana incluye ambos extremos de tiempo y los eventos con magnitud igual o superior al mínimo. La distancia de selección es epicentral sobre la esfera terrestre, estimada por Haversine. Se calcula Δt como la hora UTC del vecino menos la del ancla. La fecha UTC se reconstruye en el catálogo respecto a la fecha local y la hora UTC que almacenó AZCATL.</p>
+      <p>La proyección ortográfica usa coordenadas locales este/norte en kilómetros y profundidad positiva hacia abajo. La exageración vertical sólo cambia la vista. La superficie representa profundidad cero. Las distancias verticales son aproximadas y el catálogo puede contener profundidades redondeadas o faltantes. Si falta una profundidad, el evento sigue disponible en la tabla y el CSV.</p>
+      <p>Los vecinos son candidatos exploratorios. Las ventanas no establecen vínculos físicos entre sismos ni se usan para predicción o alertas. La cobertura y la resolución del catálogo varían con la época. El radio es horizontal. La profundidad no es una condición de inclusión.</p>
+      <p>Hazel Alexis Cortés Ríos implementó una vista 3D con filtros sobre AZCATL. Samuel Rodrigo Hernández Barrios probó un criterio de candidatos cercanos de 72 horas y 100 km. Este módulo retoma esas aportaciones con ventanas que se pueden ajustar y explorar antes y después del ancla. <a href="https://github.com/alexcor7/Seismic-Data-Visualization-System/commit/515cefc4">Vista 3D de Hazel</a>, <a href="https://github.com/Samuel-Hdzx07/Proyecto-Asig-Sismos/pull/5">Práctica de Samuel</a>.</p>
+      <p>Datos del Servicio Sismológico Nacional, Instituto de Geofísica, UNAM, según el almacén publicado con AZCATL. <a href="https://doi.org/10.21766/SSNMX/EC/MX">Catálogo SSN</a>, <a href="https://doi.org/10.24275/AZC2026E1004">artículo AZCATL</a>, <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/tree/8569667">revisión del almacén</a>.</p>
+    </details>
+  </main>
+</body>
+</html>

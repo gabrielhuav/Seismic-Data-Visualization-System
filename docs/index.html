@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102f3c">
+  <meta name="description" content="Explora el catálogo histórico de sismos en México y consulta localidades, población y actividad económica. Sistema del artículo de AZCATL.">
+  <title>Cuando México tiembla · Atlas sísmico de México</title>
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#consulta">Ir a los filtros</a>
+<header>
+  <div class="navshell">
+    <a class="brand" href="./" aria-label="Cuando México tiembla, inicio">
+      <svg viewBox="0 0 52 42" width="46" height="40" aria-hidden="true"><path d="M1 22H11L15 15L19 30L24 3L29 39L33 13L37 26L41 19L44 22H51" stroke="currentColor" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span>Cuando México tiembla<small>Atlas sísmico de México</small></span>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#atlas">Mapa</a><a href="#reporte">Reporte</a><a href="#catalogo">Catálogo</a>
+      <a href="./creditos.html">Fuentes</a><a class="lab" href="./laboratorio/">Laboratorio ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="atlas" aria-label="Exploración de sismos">
+    <div class="headrow">
+      <div><p class="eyebrow">Catálogo histórico del SSN · 1900 – abril de 2025</p>
+        <h1 id="view-title">Sismos en México</h1></div>
+      <div class="actions">
+        <button class="secondary" id="example">Jalisco 2017</button>
+        <button class="secondary" id="share">Copiar enlace</button>
+        <button class="primary" id="print">Imprimir reporte</button>
+      </div>
+    </div>
+    <div id="status" role="status">Preparando el catálogo y las capas del mapa…</div>
+    <div class="workspace">
+      <form id="consulta">
+        <div class="between"><h2>Filtros</h2><button type="reset" class="plain">Restablecer</button></div>
+        <fieldset id="inputs" disabled>
+          <label>Entidad de referencia<select id="state" name="state"><option value="">Todo México</option></select></label>
+          <label>Periodo<select id="year" name="year"><option value="all">Todo el catálogo</option><option value="custom">Entre dos fechas</option></select></label>
+          <div class="pair date" id="dates" hidden>
+            <label>Desde<input name="start" id="start" type="date" value="2017-01-01" min="1900-01-20" max="2025-04-04"></label>
+            <label>Hasta<input name="end" id="end" type="date" value="2017-12-31" min="1900-01-20" max="2025-04-04"></label>
+          </div>
+          <div class="pair">
+            <label>Magnitud mín.<input name="min" id="min" type="number" min="-3" max="10" step="0.1" value="4" placeholder="Todas"></label>
+            <label>Magnitud máx.<input name="max" id="max" type="number" min="-3" max="10" step="0.1" placeholder="Todas"></label>
+          </div>
+          <div class="pair">
+            <label>Prof. mín. (km)<input name="shallow" id="shallow" type="number" step="any" placeholder="Sin mínimo"></label>
+            <label>Prof. máx. (km)<input name="deep" id="deep" type="number" step="any" placeholder="Sin máximo"></label>
+          </div>
+          <details id="more">
+            <summary>Localidad y economía</summary>
+            <label>Nombre de localidad<input type="search" id="place" name="place" maxlength="90" placeholder="Ej. Pijijiapan" list="towns"></label>
+            <datalist id="towns"></datalist>
+            <label>Habitantes por localidad, mín.<input id="pop" name="pop" type="number" min="0" step="1" value="50000"></label>
+            <label>Radio de proximidad (km)<input name="radius" id="radius" type="number" min="1" max="500" step="any" value="50" required></label>
+            <label>Producción estatal mínima<input name="pbt" id="pbt" type="number" min="0" step="any" placeholder="Unidades del almacén"></label>
+            <p>Para incluir localidades pequeñas como Pijijiapan, baja el mínimo de habitantes a 0. Al buscar por nombre, solo se incluyen sismos dentro del radio elegido.</p>
+          </details>
+          <label>Calendario<select name="calendar" id="calendar"><option value="date">Fecha local del catálogo</option><option value="utc">Fecha UTC revisada</option></select></label>
+          <button class="primary" id="apply">Aplicar filtros</button>
+        </fieldset>
+        <div id="error" role="alert"></div>
+      </form>
+      <div class="geo">
+        <div class="tabs" role="group" aria-label="Tema del mapa">
+          <button data-view="sismos" aria-pressed="true">Sismos</button>
+          <button data-view="poblacion">Población</button>
+          <button data-view="economia">Economía</button>
+          <button data-view="cercania">Proximidad</button>
+        </div>
+        <div class="mapwrap">
+          <div id="map" aria-label="Mapa de México. Ver los registros en la tabla del catálogo."></div>
+          <div class="maptools">
+            <div id="modes" role="group" aria-label="Visualización de sismos">
+              <button data-mode="points" aria-pressed="true">Epicentros</button>
+              <button data-mode="heat">Calor</button>
+              <button data-mode="density">Densidad</button>
+            </div>
+            <button id="fit" title="Centrar la selección" aria-label="Centrar la selección">◎</button>
+          </div>
+          <div id="legend"></div>
+        </div>
+        <div class="mapfoot">
+          <label><input type="checkbox" id="townLayer" checked> <span id="townCount">Localidades</span></label>
+          <label><input type="checkbox" id="tiles"> Calles OSM</label>
+          <span id="detail"></span>
+        </div>
+      </div>
+    </div>
+    <div id="scope"></div>
+    <div class="kpis" id="metrics" aria-live="polite"></div>
+    <section class="panel" id="territory" hidden></section>
+  </section>
+  <section id="reporte">
+    <div class="headrow">
+      <div><p class="eyebrow">Análisis de la selección</p><h2>Reporte estadístico</h2></div>
+      <button class="secondary" id="exportReport">Descargar resumen CSV</button>
+    </div>
+    <div class="chart-grid">
+      <article><h3>Distribución de magnitudes</h3><canvas id="hist"></canvas></article>
+      <article><h3>Magnitud y profundidad</h3><canvas id="scatter"></canvas></article>
+      <article><h3 id="periodTitle">Sismos por mes</h3><canvas id="months"></canvas></article>
+      <article><h3>Magnitud y población cercana</h3><canvas id="exposure"></canvas></article>
+    </div>
+    <p class="note" id="method"></p>
+  </section>
+  <section id="catalogo">
+    <div class="headrow">
+      <div><p class="eyebrow">Consulta por evento</p><h2>Catálogo de sismos</h2></div>
+      <div class="actions"><button class="secondary" id="exportCities">Localidades CSV</button><button id="exportEvents" class="primary">Descargar sismos CSV</button></div>
+    </div>
+    <div class="panel">
+      <div class="between controls"><label>Ordenar por <select id="sort"><option value="mag">Mayor magnitud</option><option value="recent">Más recientes</option><option value="old">Más antiguos</option><option value="depth">Mayor profundidad</option></select></label><span id="range"></span></div>
+      <div class="tablewrap"><table><thead><tr><th>Fecha local</th><th>Fecha y hora UTC*</th><th>Mag.</th><th>Prof. (km)</th><th>Referencia del SSN</th><th>Población cercana</th><th>Mapa</th></tr></thead><tbody id="results"></tbody></table></div>
+      <div class="between controls"><small>* Día UTC estimado a partir de la fecha local y la hora UTC. El atlas resuelve 81 casos ambiguos con fechas del SSN. <a href="./laboratorio/#auditoria">Ver auditoría</a></small><div class="actions"><button id="prev">Anterior</button><button id="next">Siguiente</button></div></div>
+    </div>
+  </section>
+  <section class="about">
+    <h2>Sobre el atlas</h2>
+    <p>Esta edición permite explorar los registros históricos del artículo de AZCATL. La entidad se identifica por la localidad de referencia del SSN, que puede estar separada del epicentro. La cobertura del catálogo varía en el tiempo. La cercanía a un epicentro describe distancia geográfica y por sí sola no mide daños, intensidad ni riesgo.</p>
+    <p>El <a href="./laboratorio/">laboratorio de investigación</a> reúne las extensiones del curso. Como trabajo posterior, el <a href="https://gabrielhuav.github.io/Seismic_Data_Geosciences/">observatorio de Geosciences</a> explora secuencias y compara catálogos de América del Norte.</p>
+  </section>
+</main>
+<footer><div><strong>Cuando México tiembla</strong><span>Villa Vargas · Hurtado Avilés · Climent Hernández</span></div>
+<div><a href="https://doi.org/10.24275/AZC2026E1004">Artículo en AZCATL ↗</a><a href="./creditos.html">Metodología y créditos</a><a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System">GitHub ↗</a></div></footer>
+<noscript>El atlas necesita JavaScript para consultar los registros.</noscript>
+</body>
+</html>

@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!docs/
+!docs/**
+!api/
+!api/**
+api/init.sql

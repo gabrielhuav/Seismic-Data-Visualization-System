@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#112e3b">
+  <meta name="description" content="Origen de los datos sísmicos, capas de población, créditos del atlas y antecedentes académicos de los grupos 3BV1, 3CV2 y 3CV4.">
+  <title>Fuentes y créditos · Cuando México tiembla</title>
+  <style>
+    :root{--ink:#112e3b;--accent:#007e74;--line:#cedddd;--text:#324f5b}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:#f7f8fa;font:1rem/1.62 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:#006d65;text-underline-offset:.2em;text-decoration-thickness:.07em}
+    a:hover{text-decoration-thickness:.14em}
+    :focus-visible{outline:3px solid #c06624;outline-offset:4px}
+    .wrap{width:min(1080px,92%);margin:auto}
+    header{background:var(--ink);color:white}
+    header .wrap,nav,.brand{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+    header .wrap{justify-content:space-between;padding:1rem 0}
+    header a{color:inherit;text-decoration:none;font-size:.94rem;font-weight:600}
+    header a:hover,header a[aria-current]{text-decoration:underline;text-underline-offset:.45em}
+    .brand{gap:.8rem;line-height:1.25;font-size:1.07rem;font-weight:750}
+    .brand svg{color:#74dcc9}
+    .brand small{display:block;color:#c6d9de;font-size:.78rem;font-weight:500}
+    .intro{padding:clamp(2.4rem,6vw,5rem) 0 2.2rem}
+    h1,h2,h3,strong,dt{color:var(--ink)}
+    h1,h2,h3{line-height:1.14;letter-spacing:-.035em;text-wrap:balance}
+    h1{font-size:clamp(2.6rem,6vw,4.2rem);margin:0}
+    .intro p{font-size:clamp(1rem,2.5vw,1.18rem);max-width:66ch;margin:1.2rem 0 1.5rem}
+    .intro nav{font-size:.93rem;gap:.55rem 1.6rem;font-weight:650}
+    section{border-top:1px solid var(--line);padding:2.4rem 0;display:grid;grid-template-columns:1fr 2.3fr;gap:2rem}
+    h2{margin:0;font-size:1.9rem}
+    h2 small{display:block;color:var(--accent);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.65rem}
+    h3{font-size:1.2rem;margin:1.6rem 0 .4rem}
+    p{margin:.5rem 0 1rem;max-width:74ch}
+    section div>:first-child{margin-top:0}
+    section div>:last-child{margin-bottom:0}
+    code{font-size:.94em;overflow-wrap:anywhere}
+    dl{margin:0}
+    dt{font-weight:700;margin-bottom:.25rem}
+    dd{margin:0 0 1.3rem;overflow-wrap:anywhere}
+    dd:last-child{margin:0}
+    .note{padding:.25rem 0 .25rem 1rem;border-left:3px solid var(--accent)}
+    footer{border-top:1px solid var(--line);padding:1.3rem 0 2.4rem;font-size:.9rem}
+    footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    @media(max-width:760px){
+      section{grid-template-columns:1fr;gap:1.1rem;padding:1.9rem 0}
+      header .wrap,header nav{gap:.95rem}
+      h2{font-size:1.65rem}
+    }
+    @media print{header,footer,nav{display:none}section{display:block}h2{margin-bottom:1rem}dt,h2,h3{break-after:avoid}body{background:white;color:black}}
+  </style>
+</head>
+<body>
+<header id="inicio">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 52 42" width="46" height="40" aria-hidden="true"><path d="M1 22H11L15 15L19 30L24 3L29 39L33 13L37 26L41 19L44 22H51" stroke="currentColor" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span>Cuando México tiembla<small>Atlas sísmico de México</small></span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="./">Mapa</a><a href="./laboratorio/">Laboratorio</a><a aria-current="page" href="#inicio">Fuentes</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Fuentes y créditos</h1>
+    <p>El atlas permite consultar los sismos del almacén de AZCATL. El laboratorio explora cómo cambian los resultados al comparar periodos y reconstruir las fechas en UTC.</p>
+    <nav aria-label="Secciones de esta página">
+      <a href="#articulo">Artículo</a><a href="#datos">Datos y límites</a><a href="#creditos">Aportaciones</a>
+      <a href="#3bv1">3BV1</a><a href="#3cv2">3CV2</a><a href="#3cv4">3CV4</a><a href="#software">Software</a>
+    </nav>
+  </div>
+
+  <section id="articulo">
+    <h2><small>Procedencia</small>Dos proyectos sísmicos</h2>
+    <div>
+      <h3>El atlas de AZCATL</h3>
+      <p>José Manuel Villa Vargas, Gabriel Hurtado Avilés y José Antonio Climent Hernández (2026). <cite><a href="https://doi.org/10.24275/AZC2026E1004">Cuando México tiembla: la historia contada por los datos</a></cite>. AZCATL, 4(6), 28–33.</p>
+      <p>El <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System">repositorio del sistema</a> contiene el almacén dimensional en PostgreSQL y el visor original en PHP. Esta edición parte de la <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/tree/8569667cf4f46fab640dba3f82a7b324ca7efaf7">revisión 8569667</a>. Conserva la fecha almacenada para poder contrastarla con la reconstrucción.</p>
+      <h3>El observatorio Geosciences</h3>
+      <p>José Manuel Villa Vargas y Gabriel Hurtado Avilés investigan la comparación de secuencias entre catálogos de Norteamérica en <a href="https://github.com/gabrielhuav/Seismic_Data_Geosciences">Seismic Data Geosciences</a>. Sus manuscritos R3 y R4, sus algoritmos y su <a href="https://doi.org/10.5281/zenodo.24361244">archivo de reproducción</a> pertenecen a una línea de investigación independiente. Sus recuentos dependen de los catálogos, fechas y filtros de cada estudio.</p>
+    </div>
+  </section>
+
+  <section id="datos">
+    <h2><small>Guía de lectura</small>Datos y límites</h2>
+    <div>
+      <h3>Catálogo de sismos</h3>
+      <p>SSN (2026). Universidad Nacional Autónoma de México, Instituto de Geofísica, <a href="https://www.ssn.unam.mx/">Servicio Sismológico Nacional</a>, México. <a href="https://doi.org/10.21766/SSNMX/EC/MX">Catálogo de sismos</a> y <a href="https://github.com/gabrielhuav/Seismic_Data_Geosciences/blob/61bdf734d72bef9e43b2efb8d6c7c472b3b6576f/research-data/catalogs/ssn-mx/TERMS.txt">condiciones de uso conservadas con la fuente</a>.</p>
+      <p>La copia del almacén incluye <strong>319,592 registros</strong> entre enero de 1900 y abril de 2025. Algunos carecen de una fila de impacto asociada. Contar solo los registros vinculados omitiría parte del catálogo. El <a href="./data/manifest.json">resumen de la extracción</a> identifica la revisión y los cambios de fecha.</p>
+      <h3>Contraste con ComCat</h3>
+      <p>El <a href="https://earthquake.usgs.gov/data/comcat/">ANSS Comprehensive Earthquake Catalog</a> del Servicio Geológico de Estados Unidos (USGS) reúne soluciones de varias redes. El <a href="./laboratorio/contraste.html">contraste SSN–ComCat</a> compara parejas candidatas por tiempo y distancia con la fecha del almacén y con la fecha UTC reconstruida. Una pareja puede provenir de redes que comparten información.</p>
+      <h3>Localidades, población y contornos</h3>
+      <p>Fuente: INEGI, <a href="https://www.inegi.org.mx/programas/ccpv/2020/">Censo de Población y Vivienda 2020</a>, resultados por localidad (ITER), y <a href="https://www.inegi.org.mx/servicios/catalogounico.html">Marco Geoestadístico</a>, diciembre de 2025. El equipo del atlas convirtió las coordenadas y simplificó los contornos estatales. La <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/blob/main/docs/data/territory-sources.md">ficha de procesamiento</a> documenta los recuentos, las descargas y los controles.</p>
+      <p>El punto de una localidad representa una referencia geográfica. Los residentes censados en 2020 pueden diferir de la población presente en el momento del sismo. La distancia al epicentro por sí sola no determina afectación, intensidad ni daños.</p>
+      <h3>Producción bruta total</h3>
+      <p>La cifra procede de <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/blob/8569667cf4f46fab640dba3f82a7b324ca7efaf7/sql/04-dim_economia.sql"><code>dim_economia</code></a>. El texto del artículo menciona los Censos Económicos de 2019 y su <a href="https://azcatl.azc.uam.mx/index.php/azcatl/article/view/75">bibliografía</a> refiere a los de 2024. La unidad y el periodo de referencia siguen sin confirmarse. Este indicador estatal no mide pérdidas económicas por sismo.</p>
+    </div>
+  </section>
+
+  <section id="creditos">
+    <h2><small>ESCOM · IPN</small>Aportaciones del curso</h2>
+    <div>
+      <p>El mapa y el laboratorio son reimplementaciones para esta edición, elaboradas con asistencia de OpenAI Codex. Las referencias siguientes reconocen antecedentes, pruebas y propuestas del <a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27">portafolio de Bases de Datos 2027-1</a> y de repositorios públicos vinculados.</p>
+      <p class="note">Los enlaces a equipos documentan participación declarada. Cuando hay código o consultas identificables se enlazan por separado. Una propuesta o una captura por sí sola no demuestra que el cambio se integró en el sistema original.</p>
+      <p>La <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/blob/main/docs/laboratorio/aportes.md">matriz de aportaciones</a> enlaza las ramas, el código y los criterios usados para distinguir las reproducciones de las propuestas.</p>
+    </div>
+  </section>
+
+  <section id="3bv1">
+    <h2><small>Bases de Datos</small>3BV1</h2>
+    <dl>
+      <dt><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3BV1/HuellaRed">HuellaRed</a> · Comparación de periodos</dt>
+      <dd>@GaelZamudio dirigió el <a href="https://github.com/GaelZamudio/Seismic-Data-Visualization-System/commit/5d50d9c0a07c7f3507bfa9429c35ae10474c430b">comparador de periodos</a> sobre el catálogo de R3, con informes guardados, CSV y verificación. El equipo declara asistencia de Codex. @alejandrotrc11 preparó <a href="https://github.com/GaelZamudio/bd-practicas-9-12/commit/4d56948d679ff6014e4f94534f41c36ab3b58910">consultas por año, mes y estado</a>. @pepeluis280807-boop trabajó en el modelo y las <a href="https://github.com/GaelZamudio/practica-4-y-5-implementacion/commit/a7feeab5b164dadbd64c30deb343c20dfb747a33">pruebas de integridad</a>.</dd>
+      <dt><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/D%C2%B4taling%20auto">D’taling Auto</a> · Cobertura del almacén</dt>
+      <dd>@RamsesSalinas333 documentó en <a href="https://github.com/angiezains/Practicaa-2/blob/fd7916750a50c5f26bec9227c2ca683e8bf1a11d/proyecto-asignado/consultas.sql">cuatro consultas</a> la diferencia entre eventos y hechos de impacto. @angiezains aportó un <a href="https://github.com/angiezains/Seismic-Data-Visualization-System/blob/9ba8424f4f4131d1f2cf77adbc248b66b8e16cb9/cambios/angiezains.sql">esquema para guardar resultados de un modelo</a> con un registro de ejemplo.</dd>
+      <dt><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3BV1/M4VVii">M4VVii</a> · Integridad del esquema</dt>
+      <dd>@M4VVii auditó claves, nulos y duplicados en una <a href="https://github.com/M4VVii/bd-practices/blob/c95057fc1e3609ec2c8e2d3b847e9de4bfd9e7b9/P4-5/practica5/sql-p5/integridad-almacen.sql">copia del almacén</a>. También planteó un esquema por celda geográfica y mes con puntuaciones de demostración.</dd>
+      <dt>Prácticas adicionales · Infraestructura e ingesta</dt>
+      <dd>En las prácticas de @RobertoFunes y @prdx919 aparecen un <a href="https://github.com/RobertoFunes/Pr-ctica03/commit/2f651c4669ad0f1a0161c107d234c637b5f073bf">modelo de infraestructura</a>, un <a href="https://github.com/RobertoFunes/Pr-ctica03/commit/e7ba14c380ae429ea1e325480adb503b6ee6e93e">registro de lotes</a> y <a href="https://github.com/prdx919/Practica-9-12/blob/8748ae7cc78401e733bc836373af520db06b9054/practica9-12/scripts/consultas_almacen_sismos.sql">consultas analíticas</a>.</dd>
+      <dt><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3BV1/Prestamos%20Escom">Préstamos ESCOM</a> · Geosciences</dt>
+      <dd>@hacmoni2 documentó el <a href="https://github.com/hacmoni2/practica_3/commit/97e79f07dd0bf87321da7a081d01b2be2f2e62ad">esquema de AZCATL</a>. En Geosciences preparó el <a href="https://github.com/hacmoni2/Seismic_Data_Geosciences/commit/59086682c9a45211b1e1f47f95a9e4d390b9d6ef">despliegue local</a> y propuso probar márgenes regionales y una tabla de coincidencias entre catálogos.</dd>
+    </dl>
+  </section>
+
+  <section id="3cv2">
+    <h2><small>Bases de Datos</small>3CV2</h2>
+    <dl>
+      <dt><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV2/Boutique-Style">Boutique-Style</a> · Consultas de población y economía</dt>
+      <dd>@ValeAlonso-star, @EvelynPerez08 e @irvinho-21 documentaron <a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV2/Boutique-Style/principal">consultas por entidad</a> sobre población, producción bruta y datos de impacto. @ValeAlonso-star preparó además <a href="https://github.com/ValeAlonso-star/practica1-bd/blob/1fb3e928c7314633b8aeb1935fb88c5425632584/practica9-12/3.4_Almacen_Sismos/consultas_sismos.sql">consultas sobre Jalisco en 2017, acumulados y clasificación por impacto</a>. El umbral de población aplicado a entidades responde a una pregunta distinta del filtro por localidad del atlas.</dd>
+      <dt><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV2/Ramirez_Gonzalez_Jose_Issac">Proyecto de @zacksito6</a> · Cubo sísmico</dt>
+      <dd>El repositorio de Geosciences de @zacksito6 contiene un <a href="https://github.com/zacksito6/Seismic_Data_Geosciences/commit/25e2290e272ec64453fffc2f36ac61d8acf583c5">almacén en estrella y un visor OLAP</a> para explorar agregados sísmicos. El laboratorio del atlas usa su propia implementación.</dd>
+      <dt><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV2/ecotrace">EcoTrace</a> · Cubo de agua de la Ciudad de México</dt>
+      <dd>Valeria (@val0444) subió la <a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/commit/5862f57b0f3b6060063255c47e1d333a408893fa">evidencia del cubo de agua</a>. El portafolio también acredita a @tiagosanchezrod-ux. Esta referencia corresponde al trabajo de análisis multidimensional sobre consumo de agua.</dd>
+      <dt>Consultas y propuestas sobre el almacén</dt>
+      <dd><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV2/Ekaizen">Ekaizen</a> (@AndresGzX y @Xavxd) reportó pruebas y ampliación de datos. <a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV2/polimercado">PoliMercado</a> (@giovaniscoo, @Yair07rm y @emoctezumap) documentó propuestas sobre daños, enjambres y umbrales. <a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV2/SegurosAuto-ESCOM">SegurosAuto ESCOM</a> y su <a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV2/equipo-seguros">segunda carpeta</a> corresponden al mismo equipo de @JoshuaAvalos06, @l14mbr4v0 y @A7LAS-1, con ejercicios de álgebra y consultas sísmicas.</dd>
+      <dt>Extensiones de Geosciences</dt>
+      <dd><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV2/Catscoms">Catscoms</a> (@pablo140706, @Ayddoous10 y @daenesgo) documentó paginación del explorador SQL y diferencias de magnitud. <a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV2/CitasMed">CitasMed</a> (@AlooXoX, @ZoulessAG, @alcatel04 y @ElSlowee) estudió dimensiones geográficas y pares candidatos. <a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV2/Munoz-Verduzco">Muñoz-Verduzco</a> (@FERVERDZ18 y @jcmj3256-collab) documentó índices, controles de calidad y caché local.</dd>
+    </dl>
+  </section>
+
+  <section id="3cv4">
+    <h2><small>Bases de Datos</small>3CV4</h2>
+    <dl>
+      <dt><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV4/Sistema-Comandas-Damas-Hernandez">Sistema de Comandas</a> · Fechas UTC y ComCat</dt>
+      <dd>@Actronix09 identificó la mezcla de fecha local y hora UTC e implementó el <a href="https://github.com/Actronix09/fuentes-alternas/commit/be9f43ea309cc45de40a27b13946e9ee78687521">cruce con ComCat y la corrección de fechas</a>. @Samuel-Hdzx07 realizó el montaje inicial, <a href="https://github.com/Actronix09/fuentes-alternas/commit/ce5165c9dd888f0c07c879d1dab5f1261d4d5c56">consultas sobre el cruce</a> y ejercicios de normalización e integridad. Su trabajo conjunto fundamenta el contraste del laboratorio.</dd>
+      <dt>Filtros y consultas analíticas</dt>
+      <dd><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV4/AEROIPN">AEROIPN</a> atribuye los filtros combinados a @danniwla y registra la colaboración de @carlosmedina12 y @13carlosrm-glitch. <a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV4/Gestion-Primaria-Tovar-Encarnacion">Gestión Primaria</a> (@SebasTMC y @bRYANNDAVID78) documentó índices, restricciones de integridad y vistas analíticas.</dd>
+      <dt>Exportación y capas territoriales</dt>
+      <dd><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV4/La_Mesa_EugenioA_AlvarezH">La Mesa</a> documentó propuestas de @EugenioArr sobre validación y fuentes. @Borshe10 desarrolló un <a href="https://github.com/Borshe10/Seismic-Data-Visualization-System/commit/51340039">simulador de rutas, estadísticas y exportaciones</a> en una rama del equipo. <a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV4/sistema-deportivo-escom">Sistema Deportivo ESCOM</a> (@alexcor7 y @luisvillamo13) presentó una vista 3D, capas territoriales y reglas de umbral.</dd>
+      <dt>Comparación de secuencias en Geosciences</dt>
+      <dd><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV4/Semanal-Autos-Sismos">Semanal Autos</a> reúne aportaciones de @Danonnninoooo y @Zuzuuuu2729. El <a href="https://github.com/Danonnninoooo/DB-Coursework-2027-1/commit/afa47a97ad92da18afdc90f26f71acedbc9ef1b2">análisis de cobertura y pares candidatos</a> corresponde a @Danonnninoooo. <a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV4/lumina">Lumina</a> (@Monse-Teran, @jennifermataa19-oss y @chuchin-rp) describió propuestas de normalización de magnitudes y búsqueda con profundidad focal.</dd>
+      <dt><a href="https://github.com/gabrielhuav/DB-Coursework-2027-1/tree/648d3f2fe9e785ee4d60a0a226d5e6364dbd9d27/proyectos/3CV4/Concesionaria-Morales-Romero">Concesionaria</a> · Trabajo adicional sobre la Ciudad de México</dt>
+      <dd>El equipo trabajó principalmente con agua. @EMMAUELMG15 aportó por separado <a href="https://github.com/EMMAUELMG15/Seismic-Data-Visualization-System/commit/86aaef7b">34 registros sísmicos</a> posteriores al corte del atlas. Se mantienen fuera del catálogo histórico.</dd>
+    </dl>
+  </section>
+
+  <section id="software">
+    <h2><small>Herramientas</small>Software y licencias</h2>
+    <div>
+      <p>El código original de Gabriel Hurtado se distribuye con <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/blob/8569667cf4f46fab640dba3f82a7b324ca7efaf7/LICENSE">licencia MIT</a>. Cada fuente de datos conserva sus términos de uso.</p>
+      <p>Cartografía interactiva con <a href="https://leafletjs.com/">Leaflet</a>, de Volodymyr Agafonkin y colaboradores, bajo <a href="./vendor/leaflet/LICENSE">licencia BSD de dos cláusulas</a>. Datos del mapa base © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>, bajo la licencia ODbL.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="#inicio">Volver al inicio</a>
+    <nav aria-label="Accesos al atlas"><a href="./">Mapa</a><a href="./laboratorio/">Laboratorio</a></nav>
+  </div>
+</footer>
+</body>
+</html>

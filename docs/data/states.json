@@ -1,0 +1,322 @@
+[
+  {
+    "id": "01",
+    "name": "Aguascalientes",
+    "pop": 1425607,
+    "male": 696683,
+    "female": 728924,
+    "production": 2409748.958,
+    "intermediate": 3278117.14,
+    "added": 227075.868
+  },
+  {
+    "id": "02",
+    "name": "Baja California",
+    "pop": 3769020,
+    "male": 1900589,
+    "female": 1868431,
+    "production": 4678905.81,
+    "intermediate": 7017346.22,
+    "added": 326506.394
+  },
+  {
+    "id": "03",
+    "name": "Baja California Sur",
+    "pop": 798447,
+    "male": 405879,
+    "female": 392568,
+    "production": 846963.784,
+    "intermediate": 1455687.454,
+    "added": 162412.21
+  },
+  {
+    "id": "04",
+    "name": "Campeche",
+    "pop": 928363,
+    "male": 456939,
+    "female": 471424,
+    "production": 546337.586,
+    "intermediate": 926854.368,
+    "added": 260111.065
+  },
+  {
+    "id": "05",
+    "name": "Coahuila de Zaragoza",
+    "pop": 3146771,
+    "male": 1563669,
+    "female": 1583102,
+    "production": 7835937.388,
+    "intermediate": 9696014.198,
+    "added": 689608.616
+  },
+  {
+    "id": "06",
+    "name": "Colima",
+    "pop": 731391,
+    "male": 360622,
+    "female": 370769,
+    "production": 597219.924,
+    "intermediate": 1138386.95,
+    "added": 241970.914
+  },
+  {
+    "id": "07",
+    "name": "Chiapas",
+    "pop": 5543828,
+    "male": 2705947,
+    "female": 2837881,
+    "production": 1167025.518,
+    "intermediate": 2304757.026,
+    "added": 1787579.365
+  },
+  {
+    "id": "08",
+    "name": "Chihuahua",
+    "pop": 3741869,
+    "male": 1853822,
+    "female": 1888047,
+    "production": 4253551.738,
+    "intermediate": 6544745.758,
+    "added": 685450.51
+  },
+  {
+    "id": "09",
+    "name": "Ciudad de México",
+    "pop": 9209944,
+    "male": 4404927,
+    "female": 4805017,
+    "production": 35386973.52,
+    "intermediate": 66056505.232,
+    "added": 1247806.976
+  },
+  {
+    "id": "10",
+    "name": "Durango",
+    "pop": 1832650,
+    "male": 904866,
+    "female": 927784,
+    "production": 1388069.104,
+    "intermediate": 2179533.46,
+    "added": 563528.584
+  },
+  {
+    "id": "11",
+    "name": "Guanajuato",
+    "pop": 6166934,
+    "male": 2996454,
+    "female": 3170480,
+    "production": 8969536.94,
+    "intermediate": 12118996.556,
+    "added": 1392227.326
+  },
+  {
+    "id": "12",
+    "name": "Guerrero",
+    "pop": 3540685,
+    "male": 1700612,
+    "female": 1840073,
+    "production": 845426.588,
+    "intermediate": 1613744.078,
+    "added": 1326614.736
+  },
+  {
+    "id": "13",
+    "name": "Hidalgo",
+    "pop": 3082841,
+    "male": 1481379,
+    "female": 1601462,
+    "production": 2573586.182,
+    "intermediate": 3487997.352,
+    "added": 1225654.911
+  },
+  {
+    "id": "14",
+    "name": "Jalisco",
+    "pop": 8348151,
+    "male": 4098455,
+    "female": 4249696,
+    "production": 10854723.374,
+    "intermediate": 16387070.49,
+    "added": 2295996.164
+  },
+  {
+    "id": "15",
+    "name": "México",
+    "pop": 16992418,
+    "male": 8251295,
+    "female": 8741123,
+    "production": 13078293.098,
+    "intermediate": 19477721.326,
+    "added": 3253077.588
+  },
+  {
+    "id": "16",
+    "name": "Michoacán de Ocampo",
+    "pop": 4748846,
+    "male": 2306341,
+    "female": 2442505,
+    "production": 2308032.98,
+    "intermediate": 4106562.23,
+    "added": 2006129.694
+  },
+  {
+    "id": "17",
+    "name": "Morelos",
+    "pop": 1971520,
+    "male": 950847,
+    "female": 1020673,
+    "production": 1836204.51,
+    "intermediate": 2616638.574,
+    "added": 710356.255
+  },
+  {
+    "id": "18",
+    "name": "Nayarit",
+    "pop": 1235456,
+    "male": 612278,
+    "female": 623178,
+    "production": 619927.11,
+    "intermediate": 1068679.32,
+    "added": 426822.338
+  },
+  {
+    "id": "19",
+    "name": "Nuevo León",
+    "pop": 5784442,
+    "male": 2890950,
+    "female": 2893492,
+    "production": 16042716.066,
+    "intermediate": 22274960.89,
+    "added": 928366.178
+  },
+  {
+    "id": "20",
+    "name": "Oaxaca",
+    "pop": 4132148,
+    "male": 1974843,
+    "female": 2157305,
+    "production": 1333011.042,
+    "intermediate": 2284019.256,
+    "added": 3198630.384
+  },
+  {
+    "id": "21",
+    "name": "Puebla",
+    "pop": 6583278,
+    "male": 3160115,
+    "female": 3423163,
+    "production": 5256714.704,
+    "intermediate": 7959936.206,
+    "added": 2501811.947
+  },
+  {
+    "id": "22",
+    "name": "Querétaro",
+    "pop": 2368467,
+    "male": 1156820,
+    "female": 1211647,
+    "production": 5462014.43,
+    "intermediate": 7235993.118,
+    "added": 431138.212
+  },
+  {
+    "id": "23",
+    "name": "Quintana Roo",
+    "pop": 1857985,
+    "male": 936779,
+    "female": 921206,
+    "production": 2178560.376,
+    "intermediate": 3362055.388,
+    "added": 328982.543
+  },
+  {
+    "id": "24",
+    "name": "San Luis Potosí",
+    "pop": 2822255,
+    "male": 1372451,
+    "female": 1449804,
+    "production": 4165404.472,
+    "intermediate": 5451516.09,
+    "added": 737611.655
+  },
+  {
+    "id": "25",
+    "name": "Sinaloa",
+    "pop": 3026943,
+    "male": 1494815,
+    "female": 1532128,
+    "production": 2229810.662,
+    "intermediate": 4385030.832,
+    "added": 514623.006
+  },
+  {
+    "id": "26",
+    "name": "Sonora",
+    "pop": 2944840,
+    "male": 1472197,
+    "female": 1472643,
+    "production": 4086788.044,
+    "intermediate": 6163073.624,
+    "added": 776776.981
+  },
+  {
+    "id": "27",
+    "name": "Tabasco",
+    "pop": 2402598,
+    "male": 1173671,
+    "female": 1228927,
+    "production": 1232929.92,
+    "intermediate": 2111612.778,
+    "added": 536153.697
+  },
+  {
+    "id": "28",
+    "name": "Tamaulipas",
+    "pop": 3527735,
+    "male": 1736140,
+    "female": 1791595,
+    "production": 3846449.61,
+    "intermediate": 5669942.874,
+    "added": 792756.426
+  },
+  {
+    "id": "29",
+    "name": "Tlaxcala",
+    "pop": 1342977,
+    "male": 649894,
+    "female": 693083,
+    "production": 582931.07,
+    "intermediate": 850190.854,
+    "added": 781483.822
+  },
+  {
+    "id": "30",
+    "name": "Veracruz de Ignacio de la Llave",
+    "pop": 8062579,
+    "male": 3871774,
+    "female": 4190805,
+    "production": 4806547.798,
+    "intermediate": 7575613.426,
+    "added": 2825625.167
+  },
+  {
+    "id": "31",
+    "name": "Yucatán",
+    "pop": 2320898,
+    "male": 1140279,
+    "female": 1180619,
+    "production": 1722465.736,
+    "intermediate": 2994297.22,
+    "added": 1313844.927
+  },
+  {
+    "id": "32",
+    "name": "Zacatecas",
+    "pop": 1622138,
+    "male": 791058,
+    "female": 831080,
+    "production": 771667.064,
+    "intermediate": 1257645.266,
+    "added": 699464.74
+  }
+]

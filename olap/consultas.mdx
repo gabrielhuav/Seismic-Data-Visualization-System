@@ -1,0 +1,44 @@
+-- Ejecutar un bloque SELECT cada vez en el editor MDX.
+-- 01. Totales del catálogo.
+SELECT {[Measures].[Sismos], [Measures].[M 4.5 o mayor],
+        [Measures].[Magnitud máxima], [Measures].[Magnitud media],
+        [Measures].[Profundidad media km]} ON COLUMNS
+FROM [Sismos]
+
+-- 02. Desplazamientos de fecha dentro de la región de cotejo.
+SELECT {[Measures].[Sismos], [Measures].[Comparables],
+        [Measures].[Cambios de día], [Measures].[Cambios de mes],
+        [Measures].[Cambios de año], [Measures].[Porcentaje de cambios de día]} ON COLUMNS
+FROM [Sismos]
+WHERE ([Cobertura].[Cotejo])
+
+-- 03. Las cinco entidades de referencia con más registros en la región.
+SELECT {[Measures].[Sismos]} ON COLUMNS,
+       TopCount([Lugar].[Entidad].Members, 5, [Measures].[Sismos]) ON ROWS
+FROM [Sismos]
+WHERE ([Cobertura].[Cotejo])
+
+-- 04. Meses locales de 2017 para Jalisco, sin filtro regional.
+SELECT {[Measures].[Sismos], [Measures].[Magnitud media],
+        [Measures].[Magnitud máxima]} ON COLUMNS,
+       NON EMPTY [Local].[2017].Children ON ROWS
+FROM [Sismos]
+WHERE ([Lugar].[JAL])
+
+-- 05. Septiembre local de 2017.
+SELECT {[Measures].[Sismos], [Measures].[Cambios de día],
+        [Measures].[Cambios de mes]} ON COLUMNS
+FROM [Sismos]
+WHERE ([Cobertura].[Cotejo], [Local].[2017].[9])
+
+-- 06. Septiembre de 2017 con la fecha UTC reconstruida.
+SELECT {[Measures].[Sismos], [Measures].[Cambios de día],
+        [Measures].[Cambios de mes]} ON COLUMNS
+FROM [Sismos]
+WHERE ([Cobertura].[Cotejo], [UTC].[2017].[9])
+
+-- 07. Matriz de magnitud por profundidad, septiembre local.
+SELECT NON EMPTY [Profundidad].[Intervalo km].Members ON COLUMNS,
+       NON EMPTY [Magnitud].[Intervalo].Members ON ROWS
+FROM [Sismos]
+WHERE ([Measures].[Sismos], [Cobertura].[Cotejo], [Local].[2017].[9])

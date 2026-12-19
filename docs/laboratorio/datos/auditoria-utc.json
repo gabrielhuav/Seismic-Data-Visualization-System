@@ -1,0 +1,310 @@
+{
+  "source": "https://raw.githubusercontent.com/gabrielhuav/Seismic_Data_Geosciences/61bdf734d72bef9e43b2efb8d6c7c472b3b6576f/research-data/catalogs/ssn-mx/ssn_19000101_20261106.csv",
+  "sourceSHA256": "0601c65544bc95ef865d3440e5e6d84249acdebd8edfb379669597096543f993",
+  "ssn": {
+    "rows": 402082,
+    "incomplete": 17649,
+    "duplicateKeys": 0,
+    "duplicateRows": 0
+  },
+  "azcatl": {
+    "rows": 319592,
+    "duplicateKeys": 0,
+    "duplicateRows": 0,
+    "sha256": "3d55076a064832bdcf943828ab5585a5f923c0eef942bd4bf26630ba3f944328",
+    "source": "8569667cf4f46fab640dba3f82a7b324ca7efaf7"
+  },
+  "key": [
+    "Hora UTC",
+    "Magnitud",
+    "Latitud",
+    "Longitud",
+    "Profundidad"
+  ],
+  "periodBasis": "AZCATL stored date, except regionSep2017Reconstructed",
+  "box": {
+    "latitude": [
+      14,
+      33
+    ],
+    "longitude": [
+      -118,
+      -86
+    ]
+  },
+  "diagnostic": {
+    "unmatchedByLocalYear": {
+      "2015": 1,
+      "2024": 19018,
+      "2025": 8423
+    },
+    "ambiguousByLocalDay": {
+      "1997-10-26": 1,
+      "2001-09-30": 1,
+      "2003-10-26": 1,
+      "2005-10-30": 1,
+      "2006-10-29": 2,
+      "2009-10-25": 1,
+      "2011-10-30": 2,
+      "2012-10-28": 1,
+      "2013-10-27": 3,
+      "2014-10-26": 2,
+      "2015-10-25": 4,
+      "2016-10-30": 3,
+      "2017-10-29": 15,
+      "2018-10-28": 7,
+      "2019-10-27": 9,
+      "2020-10-25": 10,
+      "2021-10-31": 9,
+      "2022-10-30": 9
+    },
+    "errorsByUTCHour": {
+      "05": 39
+    },
+    "nativeOutsideCandidates": 0,
+    "reconstructedOutsideCandidates": 0,
+    "resolvedWithSSN": 81,
+    "adjacentMatched": 291259,
+    "nativeUTCInversions": 7,
+    "regionSep2017FromAugust": 11,
+    "regionSep2017ToOctober": 28
+  },
+  "groups": {
+    "all": {
+      "rows": 319592,
+      "duplicateAZ": 0,
+      "duplicateSSN": 0,
+      "noMatch": 27442,
+      "matched": 292150,
+      "localExact": 292150,
+      "storedExactUTC": 222999,
+      "reconstructedExactUTC": 292111,
+      "fixed": 69112,
+      "worsened": 0,
+      "neitherExact": 39,
+      "ambiguousDays": 81,
+      "ambiguousMatched": 81,
+      "ambiguousExact": 42,
+      "singleDayMatched": 292069,
+      "singleDayExact": 292069,
+      "noCompatibleDay": 0,
+      "coveragePct": 91.413427,
+      "storedAccuracyPct": 76.33031,
+      "reconstructedAccuracyPct": 99.986651,
+      "storedMinusNativeDays": {
+        "-1": 69151,
+        "0": 222999
+      },
+      "reconstructedMinusNativeDays": {
+        "-1": 39,
+        "0": 292111
+      }
+    },
+    "before1996": {
+      "rows": 9259,
+      "duplicateAZ": 0,
+      "duplicateSSN": 0,
+      "noMatch": 0,
+      "matched": 9259,
+      "localExact": 9259,
+      "storedExactUTC": 6806,
+      "reconstructedExactUTC": 9259,
+      "fixed": 2453,
+      "worsened": 0,
+      "neitherExact": 0,
+      "ambiguousDays": 0,
+      "ambiguousMatched": 0,
+      "ambiguousExact": 0,
+      "singleDayMatched": 9259,
+      "singleDayExact": 9259,
+      "noCompatibleDay": 0,
+      "coveragePct": 100.0,
+      "storedAccuracyPct": 73.506858,
+      "reconstructedAccuracyPct": 100.0,
+      "storedMinusNativeDays": {
+        "-1": 2453,
+        "0": 6806
+      },
+      "reconstructedMinusNativeDays": {
+        "0": 9259
+      }
+    },
+    "since1996": {
+      "rows": 310333,
+      "duplicateAZ": 0,
+      "duplicateSSN": 0,
+      "noMatch": 27442,
+      "matched": 282891,
+      "localExact": 282891,
+      "storedExactUTC": 216193,
+      "reconstructedExactUTC": 282852,
+      "fixed": 66659,
+      "worsened": 0,
+      "neitherExact": 39,
+      "ambiguousDays": 81,
+      "ambiguousMatched": 81,
+      "ambiguousExact": 42,
+      "singleDayMatched": 282810,
+      "singleDayExact": 282810,
+      "noCompatibleDay": 0,
+      "coveragePct": 91.157241,
+      "storedAccuracyPct": 76.422721,
+      "reconstructedAccuracyPct": 99.986214,
+      "storedMinusNativeDays": {
+        "-1": 66698,
+        "0": 216193
+      },
+      "reconstructedMinusNativeDays": {
+        "-1": 39,
+        "0": 282852
+      }
+    },
+    "region": {
+      "rows": 315497,
+      "duplicateAZ": 0,
+      "duplicateSSN": 0,
+      "noMatch": 27306,
+      "matched": 288191,
+      "localExact": 288191,
+      "storedExactUTC": 219973,
+      "reconstructedExactUTC": 288152,
+      "fixed": 68179,
+      "worsened": 0,
+      "neitherExact": 39,
+      "ambiguousDays": 80,
+      "ambiguousMatched": 80,
+      "ambiguousExact": 41,
+      "singleDayMatched": 288111,
+      "singleDayExact": 288111,
+      "noCompatibleDay": 0,
+      "coveragePct": 91.345084,
+      "storedAccuracyPct": 76.328893,
+      "reconstructedAccuracyPct": 99.986467,
+      "storedMinusNativeDays": {
+        "-1": 68218,
+        "0": 219973
+      },
+      "reconstructedMinusNativeDays": {
+        "-1": 39,
+        "0": 288152
+      }
+    },
+    "regionBefore1996": {
+      "rows": 8707,
+      "duplicateAZ": 0,
+      "duplicateSSN": 0,
+      "noMatch": 0,
+      "matched": 8707,
+      "localExact": 8707,
+      "storedExactUTC": 6388,
+      "reconstructedExactUTC": 8707,
+      "fixed": 2319,
+      "worsened": 0,
+      "neitherExact": 0,
+      "ambiguousDays": 0,
+      "ambiguousMatched": 0,
+      "ambiguousExact": 0,
+      "singleDayMatched": 8707,
+      "singleDayExact": 8707,
+      "noCompatibleDay": 0,
+      "coveragePct": 100.0,
+      "storedAccuracyPct": 73.366257,
+      "reconstructedAccuracyPct": 100.0,
+      "storedMinusNativeDays": {
+        "-1": 2319,
+        "0": 6388
+      },
+      "reconstructedMinusNativeDays": {
+        "0": 8707
+      }
+    },
+    "regionSince1996": {
+      "rows": 306790,
+      "duplicateAZ": 0,
+      "duplicateSSN": 0,
+      "noMatch": 27306,
+      "matched": 279484,
+      "localExact": 279484,
+      "storedExactUTC": 213585,
+      "reconstructedExactUTC": 279445,
+      "fixed": 65860,
+      "worsened": 0,
+      "neitherExact": 39,
+      "ambiguousDays": 80,
+      "ambiguousMatched": 80,
+      "ambiguousExact": 41,
+      "singleDayMatched": 279404,
+      "singleDayExact": 279404,
+      "noCompatibleDay": 0,
+      "coveragePct": 91.099449,
+      "storedAccuracyPct": 76.42119,
+      "reconstructedAccuracyPct": 99.986046,
+      "storedMinusNativeDays": {
+        "-1": 65899,
+        "0": 213585
+      },
+      "reconstructedMinusNativeDays": {
+        "-1": 39,
+        "0": 279445
+      }
+    },
+    "regionSep2017Local": {
+      "rows": 5836,
+      "duplicateAZ": 0,
+      "duplicateSSN": 0,
+      "noMatch": 0,
+      "matched": 5836,
+      "localExact": 5836,
+      "storedExactUTC": 4627,
+      "reconstructedExactUTC": 5836,
+      "fixed": 1209,
+      "worsened": 0,
+      "neitherExact": 0,
+      "ambiguousDays": 0,
+      "ambiguousMatched": 0,
+      "ambiguousExact": 0,
+      "singleDayMatched": 5836,
+      "singleDayExact": 5836,
+      "noCompatibleDay": 0,
+      "coveragePct": 100.0,
+      "storedAccuracyPct": 79.283756,
+      "reconstructedAccuracyPct": 100.0,
+      "storedMinusNativeDays": {
+        "-1": 1209,
+        "0": 4627
+      },
+      "reconstructedMinusNativeDays": {
+        "0": 5836
+      }
+    },
+    "regionSep2017Reconstructed": {
+      "rows": 5819,
+      "duplicateAZ": 0,
+      "duplicateSSN": 0,
+      "noMatch": 0,
+      "matched": 5819,
+      "localExact": 5819,
+      "storedExactUTC": 4627,
+      "reconstructedExactUTC": 5819,
+      "fixed": 1192,
+      "worsened": 0,
+      "neitherExact": 0,
+      "ambiguousDays": 0,
+      "ambiguousMatched": 0,
+      "ambiguousExact": 0,
+      "singleDayMatched": 5819,
+      "singleDayExact": 5819,
+      "noCompatibleDay": 0,
+      "coveragePct": 100.0,
+      "storedAccuracyPct": 79.515381,
+      "reconstructedAccuracyPct": 100.0,
+      "storedMinusNativeDays": {
+        "-1": 1192,
+        "0": 4627
+      },
+      "reconstructedMinusNativeDays": {
+        "0": 5819
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+:root {
+  color-scheme: light;
+  --ink:#112e3b; --muted:#526b76; --line:#d9e2e4; --green:#006e65; --wash:#f3f6f7;
+  font: 15px/1.5 "Segoe UI",system-ui,sans-serif;
+  color:var(--ink); background:var(--wash); font-variant-numeric: tabular-nums;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body, h1, h2, h3, p, fieldset {margin:0}
+button, select, input {font:inherit;color:inherit}
+a {color:var(--green);text-underline-offset:3px}
+a:hover {text-decoration:underline}
+button,select,input {border:1px solid #cbd7da;border-radius:7px;background:white;padding:.55rem .78rem;min-width:0}
+button {cursor:pointer;font-weight:600;font-size:.91rem;line-height:1.4;transition:background .15s}
+button:hover {background:#eff6f5}
+button:disabled {opacity:.52;cursor:default}
+:focus-visible {outline:3px solid #da8643;outline-offset:2px}
+input:focus,select:focus {border-color:var(--green)}
+.primary {background:var(--green);color:white;border-color:var(--green)}
+.primary:hover {background:#055750}
+.plain {border:none;background:none;padding:0;color:var(--green);font-size:.82rem}
+.skip {position:absolute;z-index:2000;top:-6rem;left:1rem;background:white;padding:1rem}
+.skip:focus {top:.25rem}
+header {background:#102f3c;color:#fff}
+.navshell, main, footer {max-width:1560px;margin:auto;width:94%}
+.navshell,nav,.brand,.actions,.between,.headrow,.maptools,.tabs,.mapfoot,footer,footer>div {display:flex;align-items:center}
+.navshell,.headrow,.between,footer {justify-content:space-between;gap:1rem}
+.navshell {min-height:78px}
+.brand,nav a {color:inherit;text-decoration:none}
+.brand {gap:12px;font-weight:700;font-size:1.28rem;letter-spacing:-.035em;line-height:1.23}
+.brand svg {color:#5fd9c5}
+.brand small {display:block;font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;color:#bad2d7;font-weight:500;margin-top:5px}
+nav {gap:clamp(14px,2.2vw,38px);font-size:.93rem;font-weight:550}
+nav a {padding:8px 0}
+nav .lab {padding:8px 14px;border:1px solid #72959c;border-radius:8px;color:#a5f3e4}
+main>section {scroll-margin-top:1rem}
+.headrow {padding:30px 0 18px}
+.eyebrow {font-size:.72rem;letter-spacing:.115em;color:var(--green);font-weight:700;text-transform:uppercase;margin-bottom:5px}
+h1,h2,h3 {line-height:1.2;letter-spacing:-.03em}
+h1 {font-size:clamp(1.9rem,2.2vw,2.55rem)}
+h2 {font-size:1.72rem}
+h3, form h2 {font-size:1.12rem}
+.actions {gap:8px;flex-wrap:wrap}
+#status,#error {color:var(--green);font-size:.92rem;padding-bottom:12px}
+#status:empty,#error:empty {display:none}
+#error {color:#942d1b;padding:10px 0 0}
+.workspace {display:grid;grid-template-columns:clamp(280px,22vw,335px) minmax(0,1fr);gap:18px}
+form,.geo,.kpis,.panel,article {background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 3px #153b4604}
+form {padding:18px 20px;align-self:start}
+form .between {margin-bottom:13px}
+fieldset {padding:0;min-width:0;border:0;display:grid;gap:12px}
+form label {display:grid;gap:5px;font-weight:600;font-size:.81rem;color:#365160;min-width:0}
+form input,form select,.controls select {width:100%;padding:8px 9px;font-size:.9rem;font-weight:400;color:var(--ink)}
+form details {font-size:.88rem;border-block:1px solid var(--line);padding:10px 0}
+form details label {margin-top:11px}
+details p {color:var(--muted);font-size:.81rem;margin-top:8px}
+summary {cursor:pointer;font-weight:600}
+.pair {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair.date {grid-template-columns:1fr}
+#apply {padding:10px}
+.geo {display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.tabs {padding:0 16px;gap:20px}
+.tabs button {border:0;background:none;border-radius:0;padding:15px 4px;color:var(--muted);border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true] {color:var(--green);border-bottom-color:var(--green)}
+.mapwrap {position:relative;isolation:isolate;min-height:clamp(405px,51vh,650px);flex:1;background:#c8e1ed}
+#map {position:absolute;inset:0;background:linear-gradient(140deg,#d7e9ef,#bfdce6);font-family:inherit;z-index:0}
+#map canvas.ink {position:absolute;top:0;left:0;pointer-events:none;z-index:415}
+.maptools {position:absolute;top:12px;right:12px;gap:8px;z-index:1}
+#modes,#fit,#legend {box-shadow:0 1px 6px #122f3e26;background:white;border-radius:8px}
+#modes {padding:4px;display:flex}
+#modes button,#fit {font-size:.855rem;border:0;padding:6px 11px}
+#modes button[aria-pressed=true] {background:#163c47;color:white;border-radius:5px}
+#fit {font-size:1.45rem;line-height:1.2;width:40px;padding:5px}
+#legend {position:absolute;bottom:22px;left:12px;padding:10px 13px;font-size:.78rem;z-index:1;line-height:1.75;pointer-events:none;background:#fffffff5}
+#legend span {display:block;white-space:nowrap}
+#legend i {display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;border:1px solid #0002}
+#legend strong {display:block;margin-bottom:3px}
+.mapfoot {gap:16px;flex-wrap:wrap;padding:10px 16px;font-size:.81rem}
+.mapfoot label {display:flex;align-items:center;gap:5px;cursor:pointer}
+input[type=checkbox] {accent-color:var(--green);width:15px;height:15px}
+#detail {margin-left:auto}
+#scope,.note,#detail,small {color:var(--muted)}
+#scope,.note {font-size:.88rem;margin:12px 2px}
+.kpis {display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0}
+.kpis>div {padding:0 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.kpis>div:last-child {border:none}
+.kpis strong {font-size:clamp(1.55rem,2.1vw,2.15rem);line-height:1.2;letter-spacing:-.045em}
+.kpis span {font-size:.84rem;color:var(--muted);font-weight:600}
+.kpis small {font-size:.78rem}
+.chart-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article {padding:20px;min-width:0}
+article canvas {display:block;width:100%;height:235px;margin-top:16px}
+.panel {overflow:hidden}
+#territory {margin-top:16px;max-height:410px;overflow:auto}
+#territory h3 {padding:15px 18px}
+#territory p {padding:0 18px 12px;color:var(--muted);font-size:.85rem}
+.controls {font-size:.88rem;padding:14px 18px}
+.controls select {width:auto;margin-left:8px}
+.controls small {font-size:.83rem}
+.tablewrap {overflow:auto}
+table {font-size:.86rem;width:100%;border-collapse:collapse;text-align:left}
+td,th {padding:12px 15px;border-block:1px solid #e3eaec}
+th {background:#f4f8f9;white-space:nowrap}
+td:nth-child(1),td:nth-child(2) {white-space:nowrap}
+td button {color:var(--green);font-size:.8rem}
+.about {padding:32px 0;max-width:980px}
+.about h2 {font-size:1.3rem}
+.about p {color:var(--muted);margin-top:10px}
+footer {border-top:1px solid var(--line);padding:22px 0 35px;font-size:.87rem}
+footer>div {gap:15px;flex-wrap:wrap}
+.leaflet-container .leaflet-control-attribution {font-size:10px}
+.leaflet-container .leaflet-popup-content {font-size:.88rem;line-height:1.55;color:var(--ink);min-width:185px}
+.leaflet-popup-content strong {font-size:1.1rem}
+.leaflet-popup-content button {margin-top:8px;display:block}
+@media(max-width:1000px){
+ .navshell,footer {flex-wrap:wrap;padding:16px 0}
+ .headrow {flex-wrap:wrap;padding:22px 0 14px}
+ .workspace {gap:12px}
+ .tabs {gap:12px;padding:0 12px}
+ .mapfoot {gap:7px}
+ .kpis>div {padding:0 14px}
+ #detail {margin:0}
+}
+@media(max-width:810px){
+ .workspace {grid-template-columns:1fr}
+ .navshell {gap:12px}
+ nav {width:100%;overflow-x:auto;gap:20px;white-space:nowrap;font-size:.86rem}
+ nav .lab {padding:5px 10px}
+ form {padding:15px}
+ fieldset {grid-template-columns:repeat(2,minmax(0,1fr))}
+ fieldset>details,.pair.date {grid-column:1/-1}
+ .pair.date {grid-template-columns:1fr 1fr}
+ .kpis {grid-template-columns:repeat(2,1fr);row-gap:20px}
+ .kpis>div:nth-child(2) {border:0}
+ .chart-grid {grid-template-columns:1fr}
+ .tabs {overflow:auto;justify-content:space-between;gap:4px}
+ .tabs button {font-size:.85rem;padding:12px 3px}
+ .mapwrap {min-height:440px}
+ .controls {flex-wrap:wrap}
+ footer>div {gap:10px}
+}
+@media(max-width:540px){
+ #modes button,#fit {font-size:.75rem;padding:5px}
+ .maptools {gap:4px;right:6px}
+ .headrow {gap:12px}
+ .actions {gap:6px}
+ .actions button {font-size:.79rem;padding:8px 10px}
+ .pair:not(.date){grid-column:1/-1}
+ .tabs {padding:0 6px}
+ .tabs button {font-size:.77rem}
+ #legend {font-size:.71rem;line-height:1.5}
+ .mapwrap {min-height:390px}
+ .brand {font-size:1.18rem}
+ article {padding:14px}
+}
+@media print {
+ body,header {background:white;color:#112e3b}
+ main, .navshell {width:100%}
+ nav,form,.actions,button,.mapfoot,.maptools,.tabs,#catalogo,#status,.leaflet-control-zoom,.about,#townLayer {display:none!important}
+ .workspace {display:block}
+ .mapwrap {min-height:370px;print-color-adjust:exact}
+ .headrow {padding:12px 0}
+ .kpis {grid-template-columns:repeat(4,1fr)}
+ .chart-grid {grid-template-columns:1fr 1fr}
+ article,.kpis {break-inside:avoid}
+ #territory {max-height:none}
+ .panel {overflow:visible}
+ #reporte {break-before:page}
+ article canvas {height:200px}
+ a {color:inherit}
+}

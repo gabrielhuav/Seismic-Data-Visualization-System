@@ -1,48 +1,34 @@
-version: '3.8'
-
 services:
-  web:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    ports:
-      - "80:80"
-    volumes:
-      - ./src:/var/www/html:rw
-    depends_on:
-      - db
-    environment:
-      - POSTGRES_HOST=db
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=datawarehouse
-    networks:
-      - app-network
-
   db:
     image: postgres:17
-    ports:
-      - "5433:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      # Montar archivos SQL en el orden correcto
-      - ./sql/00-datawarehouse_tables.sql:/docker-entrypoint-initdb.d/00-datawarehouse_tables.sql
-      - ./sql/01-dim_zonas.sql:/docker-entrypoint-initdb.d/01-dim_zonas.sql
-      - ./sql/02-dim_tiempo.sql:/docker-entrypoint-initdb.d/02-dim_tiempo.sql
-      - ./sql/03-dim_sismos.sql:/docker-entrypoint-initdb.d/03-dim_sismos.sql
-      - ./sql/04-dim_economia.sql:/docker-entrypoint-initdb.d/04-dim_economia.sql
-      - ./sql/05-fact_impacto_sismos_imputed.sql:/docker-entrypoint-initdb.d/05-fact_impacto_sismos_imputed.sql
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=datawarehouse
-      - POSTGRES_HOST_AUTH_METHOD=trust
-    networks:
-      - app-network
+      POSTGRES_DB: sismos
+      POSTGRES_USER: sismos
+      POSTGRES_PASSWORD: ${SISMOS_PASSWORD:-solo-desarrollo-local}
+    volumes:
+      - azcatl_pg17:/var/lib/postgresql/data
+      - ./sql:/archivo:ro
+      - ./api/init.sql:/docker-entrypoint-initdb.d/01-catalogo.sql:ro
+      - ./olap/vistas.sql:/docker-entrypoint-initdb.d/02-olap.sql:ro
+      - ./olap:/olap:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sismos -d sismos && psql -U sismos -d sismos -Atc 'SELECT 1 FROM azcatl.eventos LIMIT 1' | grep -qx 1"]
+      interval: 5s
+      timeout: 4s
+      retries: 120
 
-networks:
-  app-network:
-    driver: bridge
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SISMOS_PORT:-8096}:80"
+    environment:
+      PGHOST: db
+      PGUSER: sismos
+      PGDATABASE: sismos
+      PGPASSWORD: ${SISMOS_PASSWORD:-solo-desarrollo-local}
 
 volumes:
-  postgres_data:
+  azcatl_pg17:

@@ -1,0 +1,13 @@
+{
+  "events": 319592,
+  "unresolved": 3,
+  "inRegion": 315497,
+  "adjusted": 74927,
+  "monthChanges": 2423,
+  "yearChanges": 205,
+  "jalisco2017": 670,
+  "start": "1900-01-20",
+  "end": "2025-04-03",
+  "source": "8569667cf4f46fab640dba3f82a7b324ca7efaf7",
+  "sha256": "3d55076a064832bdcf943828ab5585a5f923c0eef942bd4bf26630ba3f944328"
+}

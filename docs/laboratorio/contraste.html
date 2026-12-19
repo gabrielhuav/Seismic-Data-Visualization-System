@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112e3b">
+  <meta name="description" content="Reproducción del contraste histórico SSN–ComCat con fecha publicada y UTC reconstruida.">
+  <title>Contraste SSN–ComCat | Laboratorio de Sismos</title>
+  <link rel="stylesheet" href="./contraste.css">
+  <script src="./contraste.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contraste</a>
+  <header class="barra">
+    <nav class="atlas-nav" aria-label="Navegación principal">
+      <a href="../" class="brand" aria-label="Cuando México tiembla, inicio">
+        <svg viewBox="0 0 52 42" width="46" height="40" aria-hidden="true"><path d="M1 22H11L15 15L19 30L24 3L29 39L33 13L37 26L41 19L44 22H51" stroke="currentColor" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span>Cuando México tiembla<small>Atlas sísmico de México</small></span>
+      </a>
+      <div class="links">
+        <a href="../">Mapa</a>
+        <a href="./">Laboratorio</a>
+        <a href="./profundidad.html">Hipocentros 3D</a>
+        <a href="./contraste.html" aria-current="page">SSN y USGS</a>
+        <a href="../creditos.html">Créditos</a>
+      </div>
+    </nav>
+  </header>
+  <main class="ancho" id="contenido" tabindex="-1">
+    <section class="intro" aria-labelledby="titulo">
+      <h1 id="titulo">Contraste SSN–ComCat</h1>
+      <p>El almacén de AZCATL reúne la fecha local del SSN con la hora UTC. Para algunos sismos nocturnos, esa combinación desplaza la fecha al día anterior. Este laboratorio mide cómo cambia el emparejamiento al reconstruir la fecha en UTC.</p>
+      <div class="hecho"><strong id="fechas-movidas">74,927 registros</strong><span>cambian de fecha entre los 315,497 sismos válidos del SSN.</span></div>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-comparacion">
+      <div class="encabezado-panel">
+        <div>
+          <h2 id="titulo-comparacion">Proporción de sismos SSN con pareja</h2>
+          <p>Las cuatro filas comparten el mismo denominador para el año y la magnitud elegidos.</p>
+        </div>
+        <div class="controles" id="controles-cobertura">
+          <label>Año UTC reconstruido<select id="anio-cobertura" disabled><option value="todos">Todo el periodo</option></select></label>
+          <label>Magnitud SSN mínima<select id="mag-cobertura" disabled><option value="4.0">4.0</option><option value="4.5" selected>4.5</option><option value="5.0">5.0</option></select></label>
+        </div>
+      </div>
+      <p id="estado-carga" role="status">Cargando la comparación y el catálogo de pares…</p>
+      <div id="comparacion"></div>
+      <p class="nota">La selección «Sin UNM» repite la asignación 1:1 después de excluir aportes de UNM identificados en la red, el origen de la localización o el origen de la magnitud en ComCat. Una pareja expresa proximidad bajo las tolerancias del estudio.</p>
+    </section>
+
+    <section class="caso" aria-labelledby="titulo-caso">
+      <div>
+        <h2 id="titulo-caso">El sismo de Tehuantepec de 2017</h2>
+        <p>El SSN registró la hora UTC junto con la fecha local del 7 de septiembre. La fecha correcta en UTC es el 8 de septiembre. Al corregirla, el registro SSN 91665 y el evento ComCat <a href="https://earthquake.usgs.gov/earthquakes/eventpage/us2000ahv0">us2000ahv0</a> quedan a 2.18 segundos y 36.369 km.</p>
+      </div>
+      <button type="button" class="boton secundario" id="buscar-tehuantepec" disabled>Ver el par</button>
+    </section>
+
+    <section class="panel" id="explorador" aria-labelledby="titulo-explorador">
+      <div class="encabezado-panel">
+        <div>
+          <h2 id="titulo-explorador">Explorador de pares</h2>
+          <p>Inspecciona las diferencias entre pares ya asignados y descarga la selección.</p>
+        </div>
+        <button type="button" class="boton" id="exportar" disabled>Descargar CSV</button>
+      </div>
+      <fieldset id="filtros" class="controles controles-explorador" disabled>
+        <legend class="sr">Filtros de pares</legend>
+        <label>Escenario<select id="escenario">
+          <option value="corrected_independent">UTC reconstruida · sin UNM</option>
+          <option value="original_independent">Fecha del almacén · sin UNM</option>
+          <option value="corrected_all">UTC reconstruida · todas las redes</option>
+          <option value="original_all">Fecha del almacén · todas las redes</option>
+        </select></label>
+        <label>Año UTC reconstruido<select id="anio-par"><option value="todos">Todo el periodo</option></select></label>
+        <label>Magnitud SSN mínima<select id="mag-par"><option value="todos">Todos los pares</option><option value="4.0">4.0</option><option value="4.5" selected>4.5</option><option value="5.0">5.0</option></select></label>
+        <label>Identificador o lugar<input type="search" id="busqueda" placeholder="Tehuantepec, 91665, us2000ahv0"></label>
+      </fieldset>
+      <fieldset id="filtros-discrepancia" class="discrepancias" aria-describedby="ayuda-discrepancia" disabled>
+        <legend>Diferencias mínimas entre catálogos</legend>
+        <div class="controles">
+          <label>Diferencia de magnitud |ΔM|<input type="number" id="delta-mag" min="0" step="any" placeholder="Sin mínimo"></label>
+          <label>Diferencia de tiempo |Δt| (s)<input type="number" id="delta-tiempo" min="0" step="any" placeholder="Sin mínimo"></label>
+          <label>Distancia epicentral (km)<input type="number" id="delta-distancia" min="0" step="any" placeholder="Sin mínimo"></label>
+          <button type="button" class="boton secundario" id="limpiar-discrepancia">Quitar mínimos</button>
+        </div>
+        <p class="ayuda-filtros" id="ayuda-discrepancia">Los mínimos se aplican juntos y son inclusivos. Vacío incluye cualquier valor. |ΔM| y |Δt| se comparan sin signo. Las magnitudes pueden usar escalas distintas.</p>
+        <p id="estado-discrepancia" class="ayuda-filtros" role="status" hidden></p>
+      </fieldset>
+      <div id="resumen-pares" class="resumen-pares" aria-live="polite" aria-atomic="true"></div>
+      <p class="recuento" id="recuento" aria-live="polite"></p>
+      <div class="desplazable" tabindex="0" role="region" aria-label="Resultados de pares sísmicos">
+        <table>
+          <thead><tr><th scope="col">SSN</th><th scope="col">ComCat</th><th scope="col">Fecha SSN en escenario</th><th scope="col">Fecha UTC ComCat</th><th scope="col">M SSN / M ComCat</th><th scope="col">ΔM</th><th scope="col">Δt (s)</th><th scope="col">Distancia (km)</th><th scope="col">Referencia SSN</th></tr></thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+      <div class="paginacion" aria-label="Paginación del explorador">
+        <button type="button" class="boton secundario" id="anterior" disabled>Anterior</button>
+        <span id="pagina"></span>
+        <button type="button" class="boton secundario" id="siguiente" disabled>Siguiente</button>
+      </div>
+    </section>
+
+    <details class="panel metodo">
+      <summary>Método, fuentes y reproducción</summary>
+      <p>El experimento mide la regla horaria antes de resolver los casos ambiguos. El atlas público incorpora la <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/blob/main/docs/laboratorio/auditoria.md">revisión con el catálogo del SSN</a>. Consulta también el <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/blob/main/docs/laboratorio/sensibilidad.md">análisis de sensibilidad</a> de las tolerancias de enlace.</p>
+      <p>Se comparan dos relojes SSN en el rectángulo 14–33° N y 118–86° O. Desde 1996 se usa <code>America/Mexico_City</code> para reconstruir el día UTC a partir de la fecha local y la hora UTC registradas. Antes de 1996 se adopta UTC−6 como supuesto de trabajo. El rectángulo incluye zonas costeras y partes de países vecinos.</p>
+      <p>Se prueban diferencias máximas de 30 segundos y 100 km desde 1964, y de 120 segundos y 250 km para eventos anteriores. La diferencia absoluta de magnitud debe ser como máximo 1. Cada par se ordena por la suma de las tres diferencias divididas entre sus límites. Se adjudica en ese orden y cada registro puede aparecer una sola vez por escenario.</p>
+      <p>Los 46 CSV congelados contienen resultados oficiales de ComCat desde 1900 e incluyen fechas posteriores al corte de AZCATL. La cohorte SSN publicada llega a abril de 2025. El denominador de cobertura usa el año UTC reconstruido y la magnitud SSN en los cuatro escenarios. El explorador también permite ver pares por debajo de M 4.0.</p>
+      <p>La asignación es voraz. Las tasas dependen de las tolerancias, la completitud de los catálogos y de qué agencia publicó cada solución. La magnitud de ambos catálogos puede corresponder a escalas distintas. La comparación mide el efecto del cambio de fecha en este procedimiento.</p>
+      <p>En la tabla y el CSV, ΔM y Δt se expresan como ComCat menos SSN. Los umbrales usan los valores absolutos al nivel de precisión publicado. El resumen describe la selección del explorador. La cobertura continúa calculándose sobre su propia cohorte SSN. Las discrepancias permiten examinar las mediciones publicadas por ambas redes.</p>
+      <p>Adrián Damas Garnica implementó el cruce y documentó el problema de la fecha. Samuel Rodrigo Hernández Barrios contribuyó a la puesta en marcha y al análisis del almacén sísmico. Esta ejecución en Python verifica los insumos por huella Git y recalcula los escenarios sin UNM. <a href="https://github.com/Actronix09/fuentes-alternas/tree/55ba6aec/sismos-usgs">Código y método del equipo</a>.</p>
+      <p>Los avisos de discrepancia de magnitud de Catscoms en Geosciences son un antecedente de este explorador. Aquí la idea se aplica a los pares de AZCATL y ComCat. <a href="https://github.com/pablo140706/Seismic_Data_Geosciences/commit/91429f228a8453054b4ab9cb0bb907302a400c7c">Aporte de Catscoms</a>.</p>
+      <ul>
+        <li>Almacén original y publicación de Villa Vargas, Hurtado Avilés y Climent Hernández. <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/tree/8569667">Revisión AZCATL</a>, <a href="https://doi.org/10.24275/AZC2026E1004">artículo</a>.</li>
+        <li>Catálogos del Servicio Sismológico Nacional y del U.S. Geological Survey. <a href="https://doi.org/10.21766/SSNMX/EC/MX">Catálogo SSN</a>, <a href="https://doi.org/10.5066/F7MS3QZH">ComCat</a>, <a href="./datos/usgs-manifiesto.json">manifiesto de insumos</a>, <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/blob/main/docs/laboratorio/datos/usgs-README.md">guía de reproducción y créditos</a>.</li>
+      </ul>
+      <p>Desde la raíz de la revisión de esta página, ejecutar con Python 3.10 o superior y datos de zonas horarias IANA. En entornos sin esos datos puede instalarse el paquete <code>tzdata</code>.</p>
+      <pre><code>python scripts/compare_usgs.py</code></pre>
+      <p>Para abrir la página localmente, ejecutar <code>python -m http.server --directory docs</code> y visitar <code>http://localhost:8000/laboratorio/contraste.html</code>.</p>
+    </details>
+  </main>
+</body>
+</html>

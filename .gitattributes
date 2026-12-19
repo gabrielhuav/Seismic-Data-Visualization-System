@@ -1,2 +1,10 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+docs/** text=auto eol=lf
+docs/**/*.bin binary
+docs/**/*.gz binary
+docs/**/*.png binary
+docs/laboratorio/datos/usgs-snapshot/*.csv -text
+scripts/*.py text eol=lf
+api/** text eol=lf
+olap/** text eol=lf

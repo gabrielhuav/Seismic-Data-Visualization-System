@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Schema name="AZCATL">
+  <Cube name="Sismos" cache="true" enabled="true" defaultMeasure="Sismos">
+    <Table schema="azcatl" name="cubo_sismos"/>
+    <!-- Las dimensiones privadas usan columnas de la propia vista de hechos. -->
+    <Dimension name="Local" type="TimeDimension">
+      <Hierarchy hasAll="true">
+        <Level name="Año" column="anio_local" type="Integer" levelType="TimeYears" uniqueMembers="true"/>
+        <Level name="Mes" column="mes_local" type="Integer" levelType="TimeMonths" uniqueMembers="false"/>
+        <Level name="Día" column="dia_local" type="Integer" levelType="TimeDays" uniqueMembers="false"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="UTC" type="TimeDimension">
+      <Hierarchy hasAll="true">
+        <Level name="Año" column="anio_utc" type="Integer" levelType="TimeYears" uniqueMembers="true"/>
+        <Level name="Mes" column="mes_utc" type="Integer" levelType="TimeMonths" uniqueMembers="false"/>
+        <Level name="Día" column="dia_utc" type="Integer" levelType="TimeDays" uniqueMembers="false"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Lugar">
+      <Hierarchy hasAll="true">
+        <Level name="Entidad" column="sigla" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Cobertura">
+      <Hierarchy hasAll="true">
+        <Level name="Zona" column="cobertura" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Magnitud">
+      <Hierarchy hasAll="true">
+        <Level name="Intervalo" column="banda_magnitud" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Profundidad">
+      <Hierarchy hasAll="true">
+        <Level name="Intervalo km" column="banda_profundidad" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Measure name="Sismos" column="id_sismo" aggregator="count" formatString="#,##0"/>
+    <Measure name="M 4.5 o mayor" column="m45" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Magnitud máxima" column="magnitud" aggregator="max" formatString="0.0"/>
+    <Measure name="Magnitud media" column="magnitud" aggregator="avg" formatString="0.00"/>
+    <Measure name="Profundidad media km" column="profundidad" aggregator="avg" formatString="0.00"/>
+    <Measure name="Comparables" column="comparables" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Cambios de día" column="cambio_dia" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Cambios de mes" column="cambio_mes" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Cambios de año" column="cambio_anio" aggregator="sum" formatString="#,##0"/>
+    <CalculatedMember name="Porcentaje de cambios de día" dimension="Measures">
+      <Formula>IIf([Measures].[Comparables] &gt; 0, [Measures].[Cambios de día] / [Measures].[Comparables], NULL)</Formula>
+      <CalculatedMemberProperty name="FORMAT_STRING" value="0.00%"/>
+    </CalculatedMember>
+  </Cube>
+</Schema>

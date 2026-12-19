@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Para citar el artículo asociado al atlas, use la referencia preferida de AZCATL."
+title: "Cuando México tiembla. Atlas sísmico de México"
+type: software
+authors:
+  - family-names: Hurtado Avilés
+    given-names: Gabriel
+repository-code: "https://github.com/gabrielhuav/Seismic-Data-Visualization-System"
+url: "https://gabrielhuav.github.io/Seismic-Data-Visualization-System/"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Cuando México tiembla: la historia contada por los datos"
+  authors:
+    - family-names: Villa Vargas
+      given-names: José Manuel
+      orcid: "https://orcid.org/0009-0009-2401-0661"
+    - family-names: Hurtado Avilés
+      given-names: Gabriel
+      orcid: "https://orcid.org/0009-0002-5686-1822"
+    - family-names: Climent Hernández
+      given-names: José Antonio
+      orcid: "https://orcid.org/0000-0003-1507-0290"
+  journal: Azcatl
+  volume: 4
+  year: 2026
+  issue: 6
+  start: 28
+  end: 33
+  doi: 10.24275/AZC2026E1004
