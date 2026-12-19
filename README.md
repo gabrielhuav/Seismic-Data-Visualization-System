@@ -19,13 +19,34 @@
 
 El [atlas interactivo](https://gabrielhuav.github.io/Seismic-Data-Visualization-System/) permite explorar el catálogo histórico del Servicio Sismológico Nacional entre el **20 de enero de 1900 y el 3 de abril de 2025**. Elige un periodo, acerca el mapa a una localidad y consulta cuántos habitantes registró el INEGI dentro del radio elegido. El reporte, las gráficas y las descargas se actualizan con los mismos filtros.
 
+## Capturas de AZCATL
+
+[**Abrir la galería del artículo →**](https://gabrielhuav.github.io/Seismic-Data-Visualization-System/figuras/) · [Ver las gráficas recalculadas de 2017](https://gabrielhuav.github.io/Seismic-Data-Visualization-System/figuras/#recalculo) · [Descargar los 47 registros](docs/figuras/figura-4.csv)
+
+Estas son las capturas originales de las páginas 31 y 32 de [*Cuando México tiembla*](https://azcatl.azc.uam.mx/index.php/azcatl/article/download/75/110/2461#page=4). Selecciona una imagen para ampliarla y consultar la vista correspondiente en el atlas.
+
+| Figura 2 · Pantalla de inicio | Figura 3 · Sismos y localidades |
+| :---: | :---: |
+| <a href="https://gabrielhuav.github.io/Seismic-Data-Visualization-System/figuras/#figura-2"><img src="docs/figuras/figura-2.png" width="470" alt="Figura 2. Pantalla de bienvenida con el mapa de México"></a> | <a href="https://gabrielhuav.github.io/Seismic-Data-Visualization-System/figuras/#figura-3"><img src="docs/figuras/figura-3.png" width="470" alt="Figura 3. Mapa interactivo con sismos y población en 2024"></a> |
+| **Figura 4 · Reporte de 2017** | **Figura 5 · Mapa de calor** |
+| <a href="https://gabrielhuav.github.io/Seismic-Data-Visualization-System/figuras/#figura-4"><img src="docs/figuras/figura-4.png" width="470" alt="Figura 4. Indicadores y cuatro gráficas de 2017"></a> | <a href="https://gabrielhuav.github.io/Seismic-Data-Visualization-System/figuras/#figura-5"><img src="docs/figuras/figura-5.png" width="470" alt="Figura 5. Mapa de calor sísmico del centro y sur de México"></a> |
+
+<details>
+<summary><strong>Figura 6 · Ejecución en Docker Desktop y PostgreSQL</strong></summary>
+
+<a href="https://gabrielhuav.github.io/Seismic-Data-Visualization-System/figuras/#figura-6"><img src="docs/figuras/figura-6.png" width="470" alt="Figura 6. Sistema original ejecutándose en Docker Desktop"></a>
+
+</details>
+
+<sub>Villa Vargas, Hurtado Avilés y Climent Hernández (2026). Figuras 2–6, © Universidad Autónoma Metropolitana, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Las capturas documentan la interfaz publicada. La galería distingue los resultados históricos de los cálculos actuales.</sub>
+
 ## Explorar el artículo
 
 | Vista | Qué puedes comprobar |
 | --- | --- |
-| [Epicentros y localidades](https://gabrielhuav.github.io/Seismic-Data-Visualization-System/?year=all&min=2&pop=50000) | M ≥ 2, con verde por debajo de 4, amarillo desde 4 hasta menos de 6 y rojo desde 6. El azul identifica las localidades con al menos 50,000 habitantes. Al alejar el mapa, cada grupo toma el color de su evento de mayor magnitud. |
+| [Epicentros y localidades](https://gabrielhuav.github.io/Seismic-Data-Visualization-System/?year=2024&min=2&pop=50000) | En 2024 hay 28,320 eventos con M ≥ 2. El visor anterior mostraba hasta 500. El mapa usa verde por debajo de 4, amarillo desde 4 hasta menos de 6 y rojo desde 6. El azul identifica las localidades con al menos 50,000 habitantes. Al alejar el mapa, cada grupo toma el color de su evento de mayor magnitud. |
 | [Jalisco en 2017](https://gabrielhuav.github.io/Seismic-Data-Visualization-System/?state=14&year=2017&min=#reporte) | Recuento mensual, magnitudes, profundidades y población cercana. Pulsa **Ver** en una fila del catálogo para ubicar el sismo. |
-| [Mapa de calor](https://gabrielhuav.github.io/Seismic-Data-Visualization-System/?year=2017&min=2&mode=heat) | **Calor** conserva los colores por magnitud. **Densidad** representa la concentración relativa de epicentros a la escala visible. |
+| [Mapa de calor](https://gabrielhuav.github.io/Seismic-Data-Visualization-System/?year=2017&min=5&mode=heat) | **Calor** conserva los colores por magnitud. [Círculos](https://gabrielhuav.github.io/Seismic-Data-Visualization-System/?year=2017&min=5&mode=circles) representa la magnitud con radios gráficos de 2<sup>M</sup> km, como en [std.php](src/std.php#L451-L455). El artículo no especifica el radio exacto de su figura 5. **Densidad** representa la concentración relativa de epicentros a la escala visible. |
 | [Población](https://gabrielhuav.github.io/Seismic-Data-Visualization-System/?view=poblacion&cities=0) · [Economía](https://gabrielhuav.github.io/Seismic-Data-Visualization-System/?view=economia&cities=0) | Compara entidades y aplica filtros de población por localidad o producción estatal. |
 | [Proximidad](https://gabrielhuav.github.io/Seismic-Data-Visualization-System/?year=2017&min=7&view=cercania&radius=150) | Cada localidad se cuenta una sola vez en la población conjunta, aunque esté cerca de varios epicentros. |
 
@@ -34,7 +55,7 @@ El [atlas interactivo](https://gabrielhuav.github.io/Seismic-Data-Visualization-
 ### Cómo leer los resultados
 
 - El visor parte de los **319,592** sismos. Exigir una fila de impacto en el almacén histórico dejaba fuera **123,016**. Los seis archivos SQL originales se conservan intactos.
-- La entidad procede de la referencia textual del SSN. Un evento mar adentro puede tener como referencia una localidad de Jalisco. Tres referencias quedan sin asignar. La [consulta de Jalisco](olap/consultas.sql) arroja **670** eventos en 2017 por fecha local, sin umbral de magnitud. La reproducción difiere de la cifra ilustrada en la figura 4. La publicación no especifica todos los criterios necesarios para reconstruir aquella selección.
+- La entidad procede de la referencia textual del SSN. Un evento mar adentro puede tener como referencia una localidad de Jalisco. Tres referencias quedan sin asignar. La [consulta de Jalisco](olap/consultas.sql) arroja **670** eventos en 2017 por fecha local, sin umbral de magnitud. Los [47 registros de la figura 4](docs/figuras/metodo.md) se reproducen con la consulta histórica de 2017, M ≥ 5 y una fila de impacto. Incluye siete entidades y destaca el sismo de Cihuatlán, Jalisco. El recálculo corrige el orden de las barras y documenta la diferencia de población.
 - Se utilizan las [189,432 localidades habitadas del Censo 2020](docs/data/territory-sources.md). Para reducir la descarga inicial, se carga el conjunto completo al elegir un mínimo inferior a 2,500 habitantes. El radio es una distancia geográfica. Por sí solo no permite inferir daños, intensidad o población afectada.
 - La capa económica conserva la escala de `dim_economia`. El texto menciona 2019 y las referencias remiten a los Censos Económicos 2024. Falta confirmar la unidad y el año del extracto antes de interpretar los importes.
 - Se mantienen el día local y la hora UTC de origen. Una [auditoría de las fechas](docs/laboratorio/auditoria.md) encontró 81 casos con dos días UTC posibles al terminar el horario de verano. El atlas usa la fecha del SSN para resolver esos casos y conserva la estimación inicial en el CSV.
@@ -87,6 +108,7 @@ Para regenerar los datos usa Python 3.10 o posterior con la zona `America/Mexico
 
 ```sh
 python scripts/export_catalog.py
+python scripts/figura_4.py
 python scripts/compare_usgs.py
 python -B scripts/sensitivity.py
 python scripts/audit_utc.py --check

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102f3c">
+  <title>Capturas de AZCATL · Cuando México tiembla</title>
+  <meta name="description" content="Figuras 2 a 6 de Cuando México tiembla, con los mapas interactivos del atlas y el recálculo de las gráficas de 2017.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./figuras.css">
+  <script type="module" src="./figuras.js"></script>
+</head>
+<body>
+<a class="skip" href="#visor">Ir a la captura</a>
+<header>
+  <div class="navshell">
+    <a class="brand" href="../" aria-label="Cuando México tiembla, inicio">
+      <svg viewBox="0 0 52 42" width="46" height="40" aria-hidden="true"><path d="M1 22H11L15 15L19 30L24 3L29 39L33 13L37 26L41 19L44 22H51" stroke="currentColor" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span>Cuando México tiembla<small>Atlas sísmico de México</small></span>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="../">Mapa</a><a href="../#reporte">Reporte</a><a href="../#catalogo">Catálogo</a>
+      <a href="./" aria-current="page">Capturas de AZCATL</a>
+      <a href="../creditos.html">Fuentes</a><a class="lab" href="../laboratorio/">Laboratorio ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="headrow">
+    <div><p class="eyebrow">AZCATL · Vol. 4, núm. 6 · Páginas 31 y 32</p><h1>Capturas del artículo</h1></div>
+    <a class="pdf" href="https://azcatl.azc.uam.mx/index.php/azcatl/article/download/75/110/2461#page=4">Leer el artículo en PDF ↗</a>
+  </div>
+  <div class="strip" aria-label="Elegir una captura" role="group">
+    <a href="#figura-2" aria-current="true"><img src="figura-2.png" alt=""><span>Figura 2<b>Inicio</b></span></a>
+    <a href="#figura-3"><img src="figura-3.png" alt=""><span>Figura 3<b>Sismos</b></span></a>
+    <a href="#figura-4"><img src="figura-4.png" alt=""><span>Figura 4<b>Reporte</b></span></a>
+    <a href="#figura-5"><img src="figura-5.png" alt=""><span>Figura 5<b>Calor</b></span></a>
+    <a href="#figura-6"><img src="figura-6.png" alt=""><span>Figura 6<b>Docker</b></span></a>
+  </div>
+  <section id="visor" aria-label="Visor de capturas">
+    <div class="stage">
+      <button id="expandir" type="button" aria-label="Ampliar captura"><img id="captura" src="./figura-2.png" alt="Mapa de bienvenida de México"></button>
+      <div class="bar">
+        <button id="anterior" aria-label="Figura anterior">←</button>
+        <span id="pie">Figura 2 de AZCATL · p. 31</span>
+        <button id="siguiente" aria-label="Figura siguiente">→</button>
+      </div>
+    </div>
+    <div class="info" aria-live="polite">
+      <p class="eyebrow" id="etiqueta">Figura 2 · Captura original</p>
+      <h2 id="titulo">Bienvenida al sistema</h2>
+      <p id="descripcion">El mapa de México recibe al lector con cinco botones para recorrer el sistema.</p>
+      <div class="acciones">
+        <a href="../" class="primary" id="ver">Abrir el atlas actual →</a>
+        <a href="./figura-2.png" target="_blank" rel="noopener" id="archivo">Ver imagen original ↗</a>
+      </div>
+      <div class="nota"><strong>En la versión actual</strong><p id="nota"></p></div>
+    </div>
+  </section>
+  <noscript><p>Abre cada imagen original en su resolución completa. <a href="./figura-2.png">Inicio</a> · <a href="./figura-3.png">Sismos</a> · <a href="./figura-4.png">Reporte</a> · <a href="./figura-5.png">Calor</a> · <a href="./figura-6.png">Docker</a></p></noscript>
+  <section id="recalculo" hidden>
+    <div class="headrow"><div><p class="eyebrow">Figura 4 · Recálculo con la consulta de 2017</p><h2>Los 47 registros del reporte</h2></div>
+    <a class="pdf" href="figura-4.csv" download>Descargar los 47 registros · CSV</a></div>
+    <p id="estado" role="status">Leyendo los registros históricos…</p>
+    <div class="tarjetas" id="tarjetas"></div>
+    <div class="chart-grid" id="graficas" hidden>
+      <article><h3>Distribución de magnitudes</h3><canvas id="hist"></canvas></article>
+      <article><h3>Magnitud y profundidad</h3><canvas id="scatter"></canvas></article>
+      <article><h3 id="periodTitle">Sismos por mes</h3><canvas id="months"></canvas></article>
+      <article><h3>Magnitud y población estatal archivada</h3><canvas id="exposure"></canvas></article>
+    </div>
+    <div class="datos">
+      <h3>Cómo se obtuvieron las cifras</h3>
+      <p>La consulta conservada selecciona el año 2017, magnitud de 5 o más y una fila asociada en la tabla de impactos. Los 47 eventos corresponden a siete entidades de referencia. Solo el de Cihuatlán corresponde a Jalisco. Al consultar <a href="../?state=14&amp;year=2017&amp;min=#reporte">todo Jalisco en 2017</a> sin umbral de magnitud se obtienen 670.</p>
+      <p>El histograma original ordenó las barras de forma distinta a sus etiquetas. Aquí se cuentan siete eventos entre 5.5 y menos de 6, y uno entre 7 y menos de 7.5. La gráfica de población usa el valor estatal de cada fila. Al sumarlo se repiten habitantes. La cifra de 5,497,428 que muestra la captura no se pudo reproducir.</p>
+      <a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/blob/main/docs/figuras/metodo.md">Consultar el método y las comprobaciones ↗</a>
+      <p><a href="#figura-4">↑ Volver a la captura original</a></p>
+    </div>
+  </section>
+  <div class="creditos">
+    <p>Figuras originales de José Manuel Villa Vargas, Gabriel Hurtado Avilés y José Antonio Climent Hernández (2026). <a href="https://doi.org/10.24275/AZC2026E1004">Cuando México tiembla: la historia contada por los datos</a>. <i>AZCATL</i>, 4(6), 28–33. © 2026 Universidad Autónoma Metropolitana. Imágenes originales bajo <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
+    <p>Datos del SSN e INEGI. Mapas de © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap y sus colaboradores</a> y CARTO. <a href="../creditos.html">Fuentes y créditos del atlas</a>.</p>
+  </div>
+</main>
+<dialog id="ampliacion" aria-label="Captura ampliada">
+  <form method="dialog"><button autofocus>Cerrar ×</button></form>
+  <img id="grande" alt="">
+</dialog>
+</body>
+</html>

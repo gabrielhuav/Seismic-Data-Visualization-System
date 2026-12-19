@@ -21,7 +21,7 @@
     </a>
     <nav aria-label="Secciones">
       <a href="#atlas">Mapa</a><a href="#reporte">Reporte</a><a href="#catalogo">Catálogo</a>
-      <a href="./creditos.html">Fuentes</a><a class="lab" href="./laboratorio/">Laboratorio ↗</a>
+      <a href="./figuras/">Capturas de AZCATL</a><a href="./creditos.html">Fuentes</a><a class="lab" href="./laboratorio/">Laboratorio ↗</a>
     </nav>
   </div>
 </header>
@@ -82,6 +82,7 @@
             <div id="modes" role="group" aria-label="Visualización de sismos">
               <button data-mode="points" aria-pressed="true">Epicentros</button>
               <button data-mode="heat">Calor</button>
+              <button data-mode="circles">Círculos</button>
               <button data-mode="density">Densidad</button>
             </div>
             <button id="fit" title="Centrar la selección" aria-label="Centrar la selección">◎</button>
@@ -121,6 +122,19 @@
       <div class="between controls"><label>Ordenar por <select id="sort"><option value="mag">Mayor magnitud</option><option value="recent">Más recientes</option><option value="old">Más antiguos</option><option value="depth">Mayor profundidad</option></select></label><span id="range"></span></div>
       <div class="tablewrap"><table><thead><tr><th>Fecha local</th><th>Fecha y hora UTC*</th><th>Mag.</th><th>Prof. (km)</th><th>Referencia del SSN</th><th>Población cercana</th><th>Mapa</th></tr></thead><tbody id="results"></tbody></table></div>
       <div class="between controls"><small>* Día UTC estimado a partir de la fecha local y la hora UTC. El atlas resuelve 81 casos ambiguos con fechas del SSN. <a href="./laboratorio/#auditoria">Ver auditoría</a></small><div class="actions"><button id="prev">Anterior</button><button id="next">Siguiente</button></div></div>
+    </div>
+  </section>
+  <section id="figuras" aria-labelledby="fotos">
+    <div class="headrow">
+      <div><p class="eyebrow">AZCATL · Figuras 2 a 6</p><h2 id="fotos">Capturas del artículo</h2></div>
+      <a href="./figuras/">Abrir galería →</a>
+    </div>
+    <div class="fotos">
+      <a href="./figuras/#figura-2"><img loading="lazy" src="./figuras/figura-2.png" alt="">2 · Inicio</a>
+      <a href="./figuras/#figura-3"><img loading="lazy" src="./figuras/figura-3.png" alt="">3 · Sismos</a>
+      <a href="./figuras/#figura-4"><img loading="lazy" src="./figuras/figura-4.png" alt="">4 · Reporte de 2017</a>
+      <a href="./figuras/#figura-5"><img loading="lazy" src="./figuras/figura-5.png" alt="">5 · Mapa de calor</a>
+      <a href="./figuras/#figura-6"><img loading="lazy" src="./figuras/figura-6.png" alt="">6 · Docker</a>
     </div>
   </section>
   <section class="about">

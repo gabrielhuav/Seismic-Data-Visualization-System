@@ -136,7 +136,7 @@ export function createMap(geometry, states) {
     canvas.style.width=w+"px";canvas.style.height=h+"px";
     ctx.scale(scale,scale);
     hits=[];
-    const viewport=map.getBounds().pad(.04);
+    const viewport=map.getBounds().pad(mode==="circles" ? .2 : .04);
     const visible=p=>p.lat>=viewport.getSouth() && p.lat<=viewport.getNorth() && p.lon>=viewport.getWest() && p.lon<=viewport.getEast();
     const locate=p=>map.latLngToContainerPoint([p.lat,p.lon]);
     if (!tiles.checked) {
@@ -169,11 +169,21 @@ export function createMap(geometry, states) {
         }
       }
       const bins=Array.from(groups.values()).sort((a,b)=>a.event.mag-b.event.mag);
-      if (mode!=="points") drawHeat(bins,w,h);
+      if (mode==="heat" || mode==="density") drawHeat(bins,w,h);
+      if (mode==="circles") {
+        // Symbol size from src/std.php (2^M km). This is not a model of ground motion.
+        const metresPerPixel=40075016.686/map.options.crs.scale(map.getZoom());
+        for(const {x,y,event} of bins) {
+          const size=(2**event.mag)*1000/(metresPerPixel*Math.cos(event.lat*Math.PI/180));
+          const color=tone(event.mag);
+          dot(x,y,Math.max(4,size),color+"36",color+"bf",1);
+        }
+      }
       for (const b of bins) {
         const {x,y,event,n}=b;
         const radius=Math.max(3,Math.min(11,1+event.mag*.75+Math.log2(n)*.68));
         if (mode==="points") dot(x,y,radius,tone(event.mag),"#68462b77",.84);
+        if (mode==="circles") dot(x,y,4.2,tone(event.mag),"#233945",.96);
         hits.push({...b,r:radius+3});
       }
       if (tab==="cercania" && selection) {
@@ -201,6 +211,7 @@ export function createMap(geometry, states) {
     text("detail").textContent=isTheme()?"Selecciona una entidad para consultar sus datos":
       tab==="cercania"?"Radio de "+data.filter.radius+" km del sismo elegido":
       mode==="heat"?"Color por magnitud máxima · halo ilustrativo":
+      mode==="circles"?"Radio gráfico de 2ᴹ km · sin estimación de daños":
       mode==="density"?"Concentración relativa en la ventana visible":
       bucket?"Puntos agrupados por celda · color del máximo":"Selecciona un punto para ver su ficha";
   }

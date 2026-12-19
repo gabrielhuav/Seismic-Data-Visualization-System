@@ -12,7 +12,7 @@ const themes = {sismos:"Sismos",poblacion:"Población",economia:"Economía",cerc
 const batch = 15;
 let catalog, overview, detailCities, map, data, currentPage = 0, summary, sorted, byState;
 let view = Object.hasOwn(themes,params.get("view")) ? params.get("view") : "sismos";
-let mode = ["heat","density"].includes(params.get("mode")) ? params.get("mode") : "points";
+let mode = ["heat","density","circles"].includes(params.get("mode")) ? params.get("mode") : "points";
 
 function el(tag, value, container) {
   const node=document.createElement(tag);
@@ -319,7 +319,7 @@ async function init() {
   bind();
   setBusy(false);
   await apply();
-  if(location.hash && ["#atlas","#reporte","#catalogo"].includes(location.hash)) $(location.hash.slice(1)).scrollIntoView();
+  if(location.hash && ["#atlas","#reporte","#catalogo","#figuras"].includes(location.hash)) $(location.hash.slice(1)).scrollIntoView();
 }
 
 init().catch(err=>{

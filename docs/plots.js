@@ -34,7 +34,7 @@ function draw(id, series, label) {
     const skip = Math.max(1,Math.ceil(29/step));
     series.bars.forEach(([name,n],i)=>{
       const size=h*n/top;
-      ctx.fillStyle = "#138479";
+      ctx.fillStyle = series.color || "#138479";
       ctx.fillRect(x+i*step+step*.1,y+h-size,step*.8,size);
       ctx.fillStyle = "#425c67";
       if (i%skip===0) ctx.fillText(name,x+(i+.5)*step,y+h+17);
@@ -81,14 +81,16 @@ export function charts(data) {
   document.getElementById("periodTitle").textContent=yearCount ? "Sismos por año" : "Sismos por mes";
   function bars(id, values, caption) {
     const maxY=4*Math.ceil(Math.max(...values.map(v=>v[1]))/4);
-    draw(id,rows.length ? {bars:values,caption,maxY}:null,caption+" · "+values.map(v=>v.join(" = ")).join(", "));
+    const color=data.historical ? (id==="hist"?"#6472c1":"#579f67") : null;
+    draw(id,rows.length ? {bars:values,caption,maxY,color}:null,caption+" · "+values.map(v=>v.join(" = ")).join(", "));
   }
   bars("hist", frequency, "Magnitud inicial de cada intervalo de 0.5");
   bars("months", counts, yearCount ? "Año" : "Mes");
   const base={rows,minX:Math.floor(min),maxX:Math.max(Math.floor(min)+1,Math.ceil(max))};
-  draw("scatter",rows.length ? {...base, key:"depth",maxY:depth,color:"#007c76",caption:"Magnitud · eje vertical en km"}:null,
+  draw("scatter",rows.length ? {...base, key:"depth",maxY:depth,color:data.historical?"#dd3367":"#007c76",caption:"Magnitud · eje vertical en km"}:null,
     "Profundidad frente a magnitud. Máximo de "+depth+" km.");
-  draw("exposure",rows.length ? {...base, key:"near",maxY:pop,color:"#ab4934",caption:"Magnitud · eje vertical en habitantes"}:null,
-    "Población censal a "+data.filter.radius+" km o menos. Máximo de "+pop+" habitantes.");
+  const measure=data.historical?"Población estatal archivada.":"Población censal a "+data.filter.radius+" km o menos.";
+  draw("exposure",rows.length ? {...base, key:"near",maxY:pop,color:data.historical?"#943dac":"#ab4934",caption:"Magnitud · eje vertical en habitantes"}:null,
+    measure+" Máximo de "+pop+" habitantes.");
   return {frequency,counts};
 }
