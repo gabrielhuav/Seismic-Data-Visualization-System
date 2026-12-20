@@ -24,6 +24,43 @@ assert.equal(folds[100689], '2017-10-30');
 assert.equal(folds[100578], '2017-10-29');
 assert.equal(records[91665].utc, '2017-09-08');
 
+// Figure 3: test the full selection, before the historical PHP display limit.
+const map2024 = records.filter(e => e.date.startsWith('2024-') && e.mag >= 2);
+assert.equal(map2024.length,28320);
+const ranked = map2024.map(e => e.mag).sort((a,b) => b-a);
+assert.equal(ranked[0],6.3);
+assert.equal(ranked[499],4.2);
+
+// Figure 4: an absent impact row is null, not a zero-valued indicator.
+const impacts = JSON.parse(gunzipSync(read('impact.bin')));
+assert.equal(impacts.length,records.length);
+assert.ok(records.every((e,i) => e.id === i));
+assert.ok(impacts.every(v => v === null || Number.isFinite(v)));
+assert.equal(impacts.filter(Number.isFinite).length,196576);
+const all2017 = records.filter(e => e.date.startsWith('2017-') && e.mag >= 5);
+assert.equal(all2017.length,83);
+const report = all2017.filter(e => Number.isFinite(impacts[e.id]));
+assert.equal(report.length,47);
+const distribution = {};
+for (const e of report) distribution[e.state] = (distribution[e.state] || 0) + 1;
+assert.deepEqual(distribution,{'03':1,'06':2,'12':7,'14':1,'20':34,'21':1,'25':1});
+assert.equal(report.filter(e => e.date.startsWith('2017-09-')).length,28);
+const peak = report.reduce((a,b) => impacts[a.id] > impacts[b.id] ? a : b);
+assert.deepEqual([peak.id,peak.date,peak.mag,impacts[peak.id]],[101260,'2017-11-03',5.6,10854723.374]);
+const strongest = report.reduce((a,b) => a.mag > b.mag ? a : b);
+assert.deepEqual([strongest.id,strongest.mag],[94787,7.1]);
+
+// Compare with the independently exported, ID-sorted SQL report. The first
+// eight columns are numeric or ISO dates. The final text can contain commas.
+const csv = readFileSync(new URL('../docs/figuras/figura-4.csv',import.meta.url),'utf8');
+const [header,...lines] = csv.trimEnd().split(/\r?\n/);
+assert.equal(header,'id_sismo,fecha_local,magnitud,latitud,longitud,profundidad_km,poblacion_archivada,impacto_economico,referencia');
+const exported = lines.map(line => line.split(',',8));
+assert.deepEqual(exported.map(r => Number(r[0])),report.map(e => e.id));
+assert.deepEqual(exported.map(r => [r[1],+r[2],+r[3],+r[4],+r[5],+r[7]]),
+  report.map(e => [e.date,e.mag,e.lat,e.lon,e.depth,impacts[e.id]]));
+assert.equal(exported.reduce((sum,r) => sum + Number(r[6]),0),185497428);
+
 const {complete,subset,subsetUtc} = auditCatalog(records);
 assert.deepEqual([complete.count,complete.days,complete.months,complete.years],[315497,74927,2423,205]);
 assert.deepEqual([subset.count,subset.days,subsetUtc.count],[5836,1209,5819]);
@@ -69,8 +106,13 @@ function test(events, towns, radius) {
   return Array.from(union).reduce((sum,i)=>sum+towns[i].pop,0);
 }
 assert.equal(test(jal.selected,locations.filter(c=>c.state==='14'&&c.pop>=50000),50),4778510);
+// Current Risk defaults count each nearby town once, even across earthquakes.
+const towns = locations.filter(c => c.pop >= 50000);
+assert.equal(test(report,towns,50),894309);
+assert.equal(output.hits.reduce((a,b) => a+b,0),4);
+assert.equal(output.near.reduce((a,b) => a+b,0),1947838);
 const sample = records.filter((_,i) => i%5101===0);
 for (const radius of [1,50,500]) test(sample, locations, radius);
 test([],locations,50);
 test(sample,[],50);
-console.log('OK: catalog, UTC audit, 20 OLAP axis combinations, Jalisco and proximity.');
+console.log('OK: catalog, figures 3 and 4, impact indicators, UTC audit, 20 OLAP axis combinations, Jalisco and proximity.');

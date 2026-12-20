@@ -54,6 +54,8 @@ h3 {font-size:1rem}
 .anchors,.buttons {gap:.62rem;flex-wrap:wrap}
 .anchors a {font-size:.88rem;font-weight:600;padding:.2rem .65rem}
 .anchors a + a {border-left:1px solid #abc1c4;padding-left:1.1rem}
+.anchors a.atlas-link:first-child {padding:.55rem .83rem;border-radius:8px;color:white;background:var(--teal)}
+.anchors .atlas-link:hover {background:var(--ink);text-decoration:none}
 .anchors a:hover,.split a:hover {text-decoration:underline}
 .panel,dialog {background:white;padding:1.38rem 1.55rem;border-radius:14px;border:1px solid var(--line);box-shadow:0 2px 4px #123f4f04;min-width:0}
 .load {display:grid;gap:1rem;place-items:center;padding:3rem 1.5rem}

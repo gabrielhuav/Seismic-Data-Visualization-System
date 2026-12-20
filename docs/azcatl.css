@@ -1,0 +1,136 @@
+/* La barra de inicio y la de población siguen las figuras 2 y 5.
+   Los controles, indicadores y gráficas de las figuras 3 y 4 usan la variante índigo. */
+@font-face{font-family:Roboto;src:url("./vendor/fonts/roboto-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+
+:root{font:16px/1.45 Roboto,Arial,sans-serif;color:#333;background:#f5f5f5;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,fieldset{margin:0}
+body{--blue:#007bff;--select:#0056b3;--shadow:0 2px 9px #0000001a;--round:6px;min-height:100vh}
+body:is([data-page=sismos],[data-page=riesgo]){--blue:#3f51b5;--select:#303f9f;--round:12px;--shadow:0 4px 14px #00000014;background:#f0f2f5}
+a{color:#085eae;text-underline-offset:3px}
+a:hover{color:#063b71}
+:focus-visible{outline:3px solid #cd6300;outline-offset:3px}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{background:white;padding:12px;position:absolute;z-index:2000}
+.container{width:min(100%,1240px);margin:auto;padding:clamp(6px,1.4vw,20px)}
+.controls,footer,#welcome,details,.context{border-radius:var(--round);background:white;box-shadow:var(--shadow)}
+.controls{margin-bottom:20px}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:16px}
+nav a,button{display:inline-block;line-height:1.4;font:500 .96rem/1.38 Roboto,Arial,sans-serif;color:white;background:var(--blue);text-align:center;text-decoration:none;cursor:pointer;border:0;border-radius:4px;padding:10px 16px;transition:background .12s}
+nav a:hover,button:hover,nav a[aria-current]{background:var(--select);color:#fff}
+nav a[aria-current]{box-shadow:inset 0 2px 4px #0002}
+button:disabled{opacity:.65;cursor:progress}
+fieldset{padding:0;border:0;display:flex;min-width:0;gap:8px;flex-wrap:wrap;align-items:end}
+label{display:flex;flex-direction:column;gap:3px;font-size:.91rem;font-weight:500}
+select,input{min-width:0;padding:7px 10px;color:#333;background:#fff;font:400 .95rem Roboto,Arial,sans-serif;border:1px solid #ccc;border-radius:4px}
+#year,#min{width:132px}
+#pbt{width:170px}
+#radius{width:104px}
+#inputs button{padding:7px 14px}
+#impactBox{display:flex;align-items:center;flex-direction:row;align-self:end;min-height:42px;font-size:.9rem}
+#impactBox input{width:17px;height:17px;accent-color:var(--blue)}
+#consulta{background:#eef7fe;padding:12px 16px;margin-top:18px;border-radius:5px;box-shadow:var(--shadow)}
+body:is([data-page=poblacion],[data-page=economia]) .controls{margin-bottom:0;background:transparent;box-shadow:none}
+body:is([data-page=poblacion],[data-page=economia]) nav{background:white;border-radius:5px;box-shadow:var(--shadow)}
+body:is([data-page=poblacion],[data-page=economia]) #inputs{gap:6px}
+@media(min-width:851px){
+ body:is([data-page=poblacion],[data-page=economia]) #year{width:154px}
+ body:is([data-page=poblacion],[data-page=economia]) #min{width:166px}
+ body:is([data-page=poblacion],[data-page=economia]) #consulta{margin-bottom:14px;padding:13px 20px}
+ body:is([data-page=poblacion],[data-page=economia]) nav a{padding:11px 24px;font-size:1.05rem}
+ body:is([data-page=poblacion],[data-page=economia]) nav{gap:14px;padding:16px 20px}
+ body:is([data-page=poblacion],[data-page=economia]) #inputs label{font-size:1rem}
+}
+body:is([data-page=poblacion],[data-page=economia]) #map{border-top-left-radius:0;border-top-right-radius:0}
+#atlas{position:relative}
+#paletteBar,#paletteKey,#townBox{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+#paletteBar{padding:12px 16px;background:#fff;box-shadow:var(--shadow);font-size:.88rem;border-radius:0 0 5px 5px}
+#paletteBar label,#townBox{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
+#paletteKey span{display:flex;align-items:center;gap:6px}
+#paletteKey i{width:13px;height:13px;border-radius:50%;border:1px solid #0003}
+#extra #townLayer{width:17px;height:17px;accent-color:var(--blue)}
+#palette{max-width:100%;font-size:.88rem}
+#map{height:clamp(410px,48vw,620px);width:100%;border-radius:var(--round);border:1px solid #d3dade;box-shadow:0 4px 13px #0001;background:#aad3df}
+#status:not(:empty){position:absolute;z-index:1050;top:50%;left:50%;transform:translate(-50%,-50%);background:#fffffff5;padding:12px 20px;box-shadow:0 3px 12px #0002;border-radius:6px;text-align:center;min-width:min(275px,93%);pointer-events:none}
+#status:empty{display:none}
+#error{color:#7e2020;border:1px solid #db9595;background:#fff1ed;padding:10px;margin:10px 0;border-radius:6px}
+#welcome{margin-top:30px;padding:26px 32px;border-left:5px solid var(--blue)}
+#welcome h2{font:700 clamp(1.1rem,1.85vw,1.5rem)/1.4 Roboto,Arial,sans-serif;color:#0674d6}
+.info-icon{display:inline-grid;place-items:center;width:1.05em;height:1.05em;background:#0674d6;color:#fff;border-radius:50%;font:bold .94em/1 Georgia,serif;vertical-align:.06em}
+#welcome p{margin-top:.9rem;border-top:1px solid #e3e3e3;padding-top:13px}
+#welcome .examples{border:0;padding-top:0}
+.examples,.actions,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.examples a{font-weight:500}
+footer{margin-top:25px;padding:20px;font-size:.92rem}
+footer a:first-child{font-weight:600;margin-right:auto}
+#informe{scroll-margin-top:12px}
+#metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin:30px 0}
+.metric{box-shadow:0 4px 14px #00000014;border-radius:12px;background:white;text-align:center;padding:25px 16px 22px;position:relative;overflow:hidden;overflow-wrap:anywhere}
+.metric h3,.metric strong{font-family:Montserrat,Arial,sans-serif;line-height:1.25}
+.metric h3{font-size:clamp(1rem,1.45vw,1.2rem);font-weight:600}
+.metric strong{display:block;font-size:clamp(1.66rem,3.05vw,2.5rem);color:#3f51b5;margin:11px auto;font-weight:700;font-variant-numeric:tabular-nums}
+.metric p{font-size:.9rem;color:#626262}
+body:not([data-page=sismos]) .metric::before{content:"";position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,#3f51b5,#5c6bc0)}
+body:is([data-page=sismos],[data-page=riesgo]) .controls{display:flex;align-items:start;flex-direction:column-reverse;padding:25px;margin-bottom:30px;gap:6px}
+body:is([data-page=sismos],[data-page=riesgo]) :is(#consulta,nav){padding:0;margin:0;box-shadow:none;background:none;max-width:100%}
+body:is([data-page=sismos],[data-page=riesgo]) #inputs{gap:15px;color:#555}
+body:is([data-page=sismos],[data-page=riesgo]) #inputs :is(select,input:not([type=checkbox])){background:#f9f9f9;border-color:#ddd;border-radius:8px;padding:11px 15px}
+body:is([data-page=sismos],[data-page=riesgo]) #year{width:102px}
+body:is([data-page=sismos],[data-page=riesgo]) #min{width:117px}
+body:is([data-page=sismos],[data-page=riesgo]) :is(#inputs button,nav a){background:linear-gradient(135deg,#3f51b5,#5c6bc0);padding:12px 21px;border-radius:8px}
+body:is([data-page=sismos],[data-page=riesgo]) :is(#inputs button:hover,nav a[aria-current],nav a:hover){background:linear-gradient(135deg,#303f9f,#3f51b5)}
+body:is([data-page=sismos],[data-page=riesgo]) #map{background:#d5dadd;box-shadow:0 6px 18px #0000001a;height:clamp(395px,47.4vw,600px)}
+details,.context{padding:20px 24px;margin-bottom:18px}
+summary{cursor:pointer;color:var(--select);font:600 1rem Montserrat,Arial,sans-serif}
+#extra{margin-top:18px;gap:16px}
+#extra label{flex:1;min-width:min(100%,195px)}
+#extra input,#extra select{width:100%}
+.actions{margin:15px 0}
+.context p,#personalizar p,#territory p{font-size:.93rem;color:#555;line-height:1.6}
+.context p+p:not(:empty),#personalizar p,#territory p{margin-top:8px}
+.context #scope{font-weight:600;color:#333}
+#territoryData{max-height:410px;overflow:auto}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 10px;border-bottom:1px solid #ddd;text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:#e9eff8}
+td:first-child,th:first-child{text-align:left}
+@media(max-width:850px){
+  #metrics{gap:12px;margin:20px 0}
+  .metric{padding:18px 10px}
+  .metric strong{font-size:clamp(1.15rem,3.5vw,1.8rem)}
+  .metric h3{font-size:.95rem}
+  #map{height:51vw;min-height:350px}
+  body:is([data-page=sismos],[data-page=riesgo]) .controls{padding:15px;gap:8px;margin-bottom:17px}
+  body:is([data-page=sismos],[data-page=riesgo]) :is(#inputs button,nav a){padding:9px 14px}
+  #welcome{padding:18px 22px}
+}
+@media(max-width:590px){
+  .container{padding:7px}
+  .controls{margin-bottom:12px}
+  nav{width:100%;padding:10px 6px;gap:4px;justify-content:space-between}
+  body:is([data-page=sismos],[data-page=riesgo]) .controls{padding:10px 6px}
+  body nav a,body:is([data-page=sismos],[data-page=riesgo]) nav a{padding:9px 3px;border-radius:4px;flex:1 0 auto;font-size:clamp(.7rem,3vw,.84rem)}
+  #inputs,body:is([data-page=sismos],[data-page=riesgo]) #inputs{gap:6px;max-width:100%}
+  #consulta{padding:12px 7px;margin-top:12px;width:100%}
+  #inputs label{font-size:.77rem;min-width:0}
+  #inputs button,body:is([data-page=sismos],[data-page=riesgo]) #inputs button{font-size:.84rem;padding:9px}
+  #inputs :is(select,input:not([type=checkbox])),body:is([data-page=sismos],[data-page=riesgo]) #inputs :is(select,input:not([type=checkbox])){padding:7px 3px;font-size:.85rem;height:36px;max-width:100%}
+  #dateBox{width:115px}
+  #year,body:is([data-page=sismos],[data-page=riesgo]) #year{width:69px}
+  #min,body:is([data-page=sismos],[data-page=riesgo]) #min{width:95px}
+  #map{height:48vh;min-height:360px}
+  #metrics{grid-template-columns:1fr}
+  #welcome{margin-top:16px;padding:16px 12px}
+  .metric strong{font-size:1.8rem}
+  details,.context{padding:16px}
+  footer{padding:14px;gap:10px 17px}
+}
+@media print{
+  body{background:#fff!important}
+  .controls,.actions,details,footer,.skip,#status,#original{display:none!important}
+  .container{padding:0;width:100%}
+  #map{height:350px!important;print-color-adjust:exact}
+  #metrics{display:grid;grid-template-columns:repeat(3,1fr)}
+  .metric,article,.context{break-inside:avoid}
+}

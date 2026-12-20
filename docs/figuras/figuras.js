@@ -6,29 +6,29 @@ const pictures = {
     title:"Bienvenida al sistema",
     alt:"Mapa de México con los botones Inicio, Sismos, Población, Economía y Riesgo",
     text:"La pantalla de inicio muestra el mapa de México y los cinco accesos del prototipo de AZCATL.",
-    note:"El atlas abre en la vista de sismos. Puedes cambiar a Población, Economía o Proximidad y activar las calles de OpenStreetMap.",
+    note:"La portada abre con el mapa de México. Elige Sismos, Población, Economía o Riesgo en la barra de botones superior.",
     link:"../", action:"Abrir el atlas actual"
   },
   3: {
     title:"Sismos y localidades",
     alt:"Mapa de 2024 con magnitud mínima 2, marcadores de sismos y puntos azules de población",
     text:"La imagen combina sismos de 2024 desde magnitud 2, agrupaciones de epicentros y población en azul. La consulta original mostraba los 500 sismos de mayor magnitud.",
-    note:"Con esos filtros, el catálogo completo contiene 28,320 eventos. El máximo sigue siendo M 6.3. Los puntos azules ahora representan localidades censales de al menos 50,000 habitantes.",
-    link:"../?year=2024&min=2&pop=50000&mode=points", action:"Explorar el mapa de 2024"
+    note:"Con esos filtros, el catálogo completo contiene 28,320 eventos. El máximo sigue siendo M 6.3. En Personalizar reporte puedes activar las localidades censales.",
+    link:"../?view=sismos&year=2024&min=2", action:"Explorar el mapa de 2024"
   },
   4: {
     title:"Reporte de 2017",
     alt:"Tres indicadores y cuatro gráficas de magnitud, profundidad, frecuencia mensual y población. El reporte impreso muestra 47 sismos.",
     text:"El pie de la figura menciona Jalisco. El reporte destaca el sismo de magnitud 5.6 al suroeste de Cihuatlán porque tuvo el mayor valor del indicador económico de los 47 registros.",
     note:"La consulta histórica reúne 47 sismos de siete entidades. El recálculo conserva esas filas y corrige el orden de las barras. Puedes consultar el desglose y descargar los registros.",
-    link:"#recalculo", action:"Ver las cuatro gráficas recalculadas"
+    link:"../?view=riesgo&year=2017&min=5&impact=1#reporte", action:"Abrir el reporte interactivo"
   },
   5: {
     title:"Mapa de calor sísmico",
     alt:"Círculos verdes, amarillos y rojos en el centro y sur de México con marcadores azules",
     text:"El mapa publicado muestra círculos superpuestos sobre los epicentros y marcadores azules en el centro y sur de México. Los filtros visibles corresponden a 2017 y magnitud mínima 5.",
-    note:"El mapa actual incluye 83 sismos con estos filtros. Los círculos usan la escala de una versión conservada del visor. El artículo no especifica el radio exacto. El tamaño de un círculo no permite determinar daños ni riesgo.",
-    link:"../?year=2017&min=5&pop=50000&mode=circles", action:"Ver los círculos en el mapa"
+    note:"El mapa actual incluye 83 sismos con estos filtros. Los círculos aproximan el tamaño y el color de la imagen. Puedes elegir los umbrales descritos en la página 31 debajo del mapa. El tamaño de un círculo no permite determinar daños ni riesgo.",
+    link:"../?view=poblacion&year=2017&min=5", action:"Ver los círculos en el mapa"
   },
   6: {
     title:"Ejecución en Docker",
@@ -63,6 +63,7 @@ function display() {
     if(a.hash==="#figura-"+current) a.setAttribute("aria-current","true");
     else a.removeAttribute("aria-current");
   });
+  $("datos4").hidden=current!==4;
   $("recalculo").hidden=current!==4;
   if(current===4) {
     loadReport();

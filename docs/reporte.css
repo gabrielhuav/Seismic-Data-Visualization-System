@@ -1,0 +1,116 @@
+@font-face{font-family:Montserrat;src:url("./vendor/fonts/montserrat-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+/* Figura 4. El informe del atlas y la reproducción de la galería comparten las tarjetas. */
+#reporte {
+  margin:0 0 30px;
+  padding:clamp(16px,1.75vw,25px);
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 4px 14px rgba(0,0,0,.08);
+  min-width:0;
+}
+#reporte .headrow {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:0;
+  margin:0 0 20px;
+}
+#reporte h2,
+.chart-grid > article > h3 {
+  color:#333;
+  font-family:Montserrat,"Segoe UI",system-ui,sans-serif;
+  font-weight:650;
+  letter-spacing:normal;
+  line-height:1.3;
+}
+#reporte h2 { margin:0; font-size:clamp(1.28rem,1.7vw,1.6rem) }
+#reporte #method { margin:18px 0 0; line-height:1.55 }
+.chart-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,1.8vw,26px);
+  min-width:0;
+}
+.chart-grid[hidden],.chart-grid [hidden] {display:none!important}
+.chart-grid,.chart-grid * {box-sizing:border-box}
+.chart-grid > article {
+  position:relative;
+  min-width:0;
+  padding:clamp(14px,1.4vw,20px);
+  overflow:hidden;
+  border:1px solid #eee;
+  border-radius:8px;
+  background:white;
+  box-shadow:0 2px 8px rgba(0,0,0,.055);
+}
+.chart-grid > article::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:5px;
+  background:linear-gradient(90deg,#3f51b5,#5c6bc0);
+}
+.chart-grid > article > h3 {
+  text-align:center;
+  font-size:clamp(1rem,1.25vw,1.16rem);
+  margin:8px 0 12px;
+}
+.chart-grid > article > canvas {
+  display:block;
+  width:100%;
+  height:clamp(220px,16.5vw,263px);
+  margin:0;
+  cursor:crosshair;
+  touch-action:pan-y pinch-zoom;
+}
+.chart-grid canvas:focus-visible {outline:2px solid #3f51b5;outline-offset:3px}
+.chart-grid .plot-tip,.chart-grid .plot-mark {
+  position:absolute;
+  pointer-events:none;
+  z-index:2;
+}
+.chart-grid .plot-tip {
+  width:max-content;
+  max-width:calc(100% - 20px);
+  padding:8px 11px;
+  font:500 12px/1.5 "Segoe UI",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:#fff;
+  background:rgba(25,28,41,.95);
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+  border-radius:6px;
+  box-shadow:0 3px 9px #13193425;
+}
+.chart-grid .plot-tip::first-line {font-weight:700}
+.chart-grid .plot-mark {
+  width:11px;
+  height:11px;
+  transform:translate(-50%,-50%);
+  background:white;
+  border:3px solid;
+  border-radius:50%;
+  box-shadow:0 0 0 1px white;
+  z-index:1;
+}
+@media (max-width:850px) {
+  .chart-grid {grid-template-columns:minmax(0,1fr)}
+  .chart-grid > article > canvas {height:clamp(214px,38vw,264px)}
+}
+@media (max-width:500px) {
+  #reporte {padding:12px;margin:0 0 20px}
+  #reporte .headrow {margin-bottom:14px}
+  .chart-grid {gap:14px}
+  .chart-grid > article {padding:12px 8px}
+  .chart-grid > article > h3 {font-size:1rem;margin:10px 0}
+}
+@media print {
+  #reporte {padding:0;box-shadow:none}
+  #reporte .chart-grid,.chart-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .chart-grid > article {box-shadow:none;padding:10px;break-inside:avoid;print-color-adjust:exact}
+  .chart-grid > article > h3 {font-size:13px}
+  .chart-grid > article > canvas {height:196px}
+  .chart-grid .plot-tip,.chart-grid .plot-mark {display:none!important}
+}

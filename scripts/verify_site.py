@@ -32,10 +32,17 @@ def main():
         return gzip.decompress(data) if data.startswith(b'\x1f\x8b') else data
 
     for path in sorted(ROOT.rglob('*')):
-        if not path.is_file() or path.suffix not in {'.html', '.css', '.js', '.json', '.gz'}:
+        if not path.is_file():
+            continue
+        if (path.suffix not in {'.html', '.css', '.js', '.json', '.gz', '.png', '.svg', '.woff2'}
+                and path.name not in {'impact.bin', 'figura-4.csv'}):
             continue
         rel = path.relative_to(ROOT).as_posix()
-        if plain(read(rel)).replace(b'\r\n', b'\n') != plain(path.read_bytes()).replace(b'\r\n', b'\n'):
+        remote, local = plain(read(rel)), plain(path.read_bytes())
+        if path.suffix not in {'.png', '.woff2'}:
+            remote = remote.replace(b'\r\n', b'\n')
+            local = local.replace(b'\r\n', b'\n')
+        if remote != local:
             raise ValueError('File differs from working tree: ' + rel)
     expected = (ROOT / 'data/events.bin').read_bytes()
     meta = json.loads((ROOT / 'data/manifest.json').read_text(encoding='utf8'))

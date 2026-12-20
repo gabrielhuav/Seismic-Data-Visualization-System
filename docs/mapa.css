@@ -1,0 +1,108 @@
+/* Panel cartográfico de las figuras 2, 3 y 5. */
+#map.leaflet-container {
+  isolation:isolate;
+  background:#aad3df;
+  color:#202124;
+  font:13px/1.4 Arial,Helvetica,sans-serif;
+  container-type:inline-size;
+}
+#map[data-view="sismos"] { background:#d5dbdd }
+#map[data-view="sismos"] .leaflet-tile-pane {
+  filter:grayscale(1) contrast(.63) brightness(1.25);
+}
+#map .az-ink { position:absolute; top:0; left:0; pointer-events:none; z-index:415 }
+#map.az-over, #map.az-over .leaflet-interactive { cursor:pointer }
+#map .leaflet-control-attribution { line-height:1.5; font-size:11px; background:#ffffffe6 }
+#map .leaflet-control-attribution a { color:#006288 }
+#map .leaflet-popup-content {
+  color:#292b33; font-size:14px; line-height:1.55; min-width:min(195px,56vw); margin:15px 22px 15px 17px
+}
+#map .leaflet-popup-content strong { font-size:16px; color:#212c62 }
+#map .leaflet-popup-content button {
+  display:block; font:inherit; font-size:13px; padding:5px 9px; color:#fff; background:#3954aa;
+  margin-top:9px; border:none; border-radius:4px; cursor:pointer
+}
+#map .leaflet-tooltip { font-size:12px }
+#map .az-state,#map .az-code { border-radius:50%; display:grid; place-items:center }
+#map .az-state { background:rgba(0,0,255,.50); border:1px solid #0000ef }
+#map .az-code {
+  color:white; background:#0078da; border:1px solid #005eb8; font:600 13px/1 Arial,sans-serif;
+  box-shadow:0 1px 2px #05317222
+}
+#map .az-code:hover,#map .az-code:focus { background:#00499a }
+#map .az-state:hover,#map .az-state:focus { background:rgba(0,0,220,.8) }
+#map .az-state:focus-visible,#map .az-code:focus-visible { outline:3px solid #f69a20 }
+#map .az-back { margin-top:7px }
+#map .az-back button {
+  border:0; margin:0; background:white; color:#222; border-radius:2px; padding:0;
+  width:26px; height:26px; display:grid; place-items:center; cursor:pointer
+}
+#map.leaflet-touch .az-back button { width:30px; height:30px }
+#map .az-local button {
+  border:1px solid #adb8bd; border-radius:4px; background:#fffffff5; font:12px Arial,sans-serif;
+  color:#264c64; padding:6px 8px; cursor:pointer
+}
+#map .az-back button:hover,#map .az-local button:hover { background:#f2f3f6 }
+#map .az-title {
+  pointer-events:none; position:absolute; z-index:450; top:18px; left:60px;
+  background:#ffffffd9; color:#161621; border-radius:4px;
+  font:600 13px/1.4 Arial,sans-serif; text-align:center; padding:5px 32px
+}
+#map .az-layers,#map .az-key { background:#fffffff7; border-radius:5px; color:#212124 }
+#map .az-layers {
+  border:2px solid #0003; background-clip:padding-box; font:13px/1.45 Arial,sans-serif;
+  padding:5px 9px 5px 6px
+}
+#map .az-layers label {
+  margin:0; display:flex; flex-direction:row; gap:5px; align-items:center; color:inherit; font:inherit;
+  min-height:20px; cursor:pointer; white-space:nowrap
+}
+#map .az-layers input[type="checkbox"] {
+  cursor:pointer; margin:0; padding:0; width:13px; height:13px; accent-color:#626262
+}
+#map .az-key {
+  padding:12px 14px 13px;
+  box-shadow:0 1px 9px #0002;
+  font:12px/1.5 Arial,sans-serif;
+  pointer-events:none
+}
+#map .az-key strong { display:block; margin-bottom:4px; font-size:20px; line-height:1.2 }
+#map .az-key span+strong { margin-top:6px }
+#map .az-key span { display:flex; align-items:center; gap:8px; min-height:22px }
+#map .az-key i { width:15px; height:15px; border-radius:50%; border:1px solid #0002; opacity:.88 }
+#map[data-view="economia"] .az-key i { border-radius:2px }
+#map .az-title[hidden],#map .leaflet-control[hidden] { display:none!important }
+
+@container (max-width:1000px) {
+  #map .az-key { padding:9px 11px; font-size:11px }
+  #map .az-key strong { font-size:16px }
+  #map .az-key span { min-height:18px; gap:6px }
+  #map .az-key i { width:12px; height:12px }
+  #map .az-layers { font-size:12px }
+  #map .az-layers label { min-height:18px }
+  #map .az-title { font-size:12px; padding:4px 18px; top:14px; left:54px }
+}
+@container (max-width:650px) {
+  #map .az-title { display:none }
+  #map .az-layers { margin:7px; padding:5px; font-size:11px }
+  #map .az-layers label { min-height:21px }
+  #map .az-key { padding:7px; margin-right:6px; font-size:10px }
+  #map .az-key strong { font-size:13px; margin-bottom:2px }
+  #map .az-key i { width:9px; height:9px }
+  #map .az-key span { min-height:15px; gap:4px }
+  #map .az-code { font-size:11px }
+  #map .az-local { margin-left:5px; margin-bottom:24px }
+  #map .az-local button { padding:4px; font-size:11px }
+  #map[data-view="sismos"] .az-local { margin-bottom:90px }
+  #map[data-view="sismos"] .az-key {
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px 9px;
+    width:calc(100cqw - 14px); padding:6px 4px; margin-bottom:5px
+  }
+  #map[data-view="sismos"] .az-key strong { font-size:11px; margin:0 }
+  #map[data-view="sismos"] .az-key span { font-size:10px; gap:3px; white-space:nowrap }
+  #map .leaflet-control-attribution { font-size:10px }
+}
+@media print {
+  #map .az-back,#map .az-local,#map .az-layers,#map .leaflet-control-zoom { display:none }
+  #map { print-color-adjust:exact }
+}
