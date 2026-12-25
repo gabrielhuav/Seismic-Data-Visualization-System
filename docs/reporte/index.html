@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cuando México tiembla · Reporte de resultados</title>
+  <meta name="description" content="Recuento verificable de los sismos de 2017, población cercana y datos económicos por entidad.">
+  <link rel="stylesheet" href="informe.css">
+</head>
+<body>
+<nav aria-label="Acciones">
+  <a href="../">← Volver al sistema</a>
+  <a href="#poblacion">Población</a>
+  <a href="#economia">Economía</a>
+  <button onclick="window.print()">Imprimir o guardar en PDF</button>
+</nav>
+<main>
+<section id="sismos">
+  <header><span>Reporte de resultados</span><span>01 / 03</span></header>
+  <h1>Cuando México tiembla</h1>
+  <p class="intro">Sismos de 2017, población cercana y actividad económica por entidad. Actualización del sistema del 25 de diciembre de 2026.</p>
+  <h2>¿Por qué aparecen 83 sismos en una consulta y 47 en otra?</h2>
+  <p>El catálogo del Servicio Sismológico Nacional (SSN) que utiliza el atlas registra <strong>83 sismos con magnitud de 5 o más en 2017</strong>. Para reproducir la figura 4 se exige además una fila en la tabla histórica de impacto. Esa condición conserva 47 registros y excluye 35 con referencia en Chiapas y uno en Veracruz.</p>
+  <div class="scroll"><table>
+    <caption>Consultas con el mismo año, magnitud mínima y fecha local</caption>
+    <thead><tr><th>Selección</th><th>Sismos</th><th>M máxima</th><th>Localidades</th><th>Residentes</th></tr></thead>
+    <tbody>
+      <tr><th><a href="../?view=riesgo&amp;year=2017&amp;min=5&amp;impact=0#reporte">Catálogo completo</a></th><td>83</td><td>8.2</td><td>6</td><td>1,213,195</td></tr>
+      <tr><th><a href="../?view=riesgo&amp;year=2017&amp;min=5&amp;impact=1#reporte">Archivo histórico</a></th><td>47</td><td>7.1</td><td>4</td><td>894,309</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Censo 2020. Radio de 50 km y mínimo de 50,000 habitantes por localidad. Cada localidad se cuenta una vez. Los enlaces abren las consultas con esos filtros.</p>
+  <aside><strong>Cómo leer la figura 4</strong>
+  <p>De los 47 sismos, 34 tienen referencia en Oaxaca, 7 en Guerrero, 2 en Colima y uno en cada una de cuatro entidades más (Baja California Sur, Jalisco, Puebla y Sinaloa). El M 5.6 de Cihuatlán quedó destacado por el valor de producción archivado para Jalisco. El M 8.2 del 7 de septiembre solo aparece al quitar la restricción histórica.</p></aside>
+  <h2>Distribución corregida de los 47 registros</h2>
+  <p>El orden de las barras de la captura no coincide con sus etiquetas. La tabla usa intervalos de media unidad, con límite inferior incluido y superior excluido.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Magnitud inicial</th><th>5.0</th><th>5.5</th><th>6.0</th><th>6.5</th><th>7.0</th><th>7.5</th><th>8.0</th></tr></thead>
+    <tbody>
+      <tr><th>Captura original</th><td>38</td><td>1</td><td>1</td><td>0</td><td>7</td><td>0</td><td>0</td></tr>
+      <tr><th>Recuento por intervalo</th><td>38</td><td>7</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    </tbody>
+  </table></div>
+  <p>El recuento mensual mantiene los 28 sismos de septiembre. En la figura 3, el prototipo limitaba el mapa a 500 marcadores. La <a href="../?view=sismos&amp;year=2024&amp;min=2">consulta de 2024 con M ≥ 2</a> incluye hoy los 28,320 eventos que cumplen esos criterios.</p>
+  <footer><a href="../figuras/#figura-4">Captura de la figura 4</a><a href="../figuras/figura-4.csv">47 registros · CSV</a><a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System/blob/main/docs/figuras/metodo.md">Método de reconstrucción</a></footer>
+</section>
+<section id="poblacion">
+  <header><span>Cuando México tiembla · Población</span><span>02 / 03</span></header>
+  <h2 class="page">Quiénes entran en la suma</h2>
+  <p class="intro">La cifra representa residentes censados en 2020 en localidades cercanas a uno o más epicentros. La fecha del censo es la misma para todos los sismos.</p>
+  <p>El sistema mide la distancia desde el epicentro hasta el punto de referencia de cada localidad. Suma una sola vez a sus residentes, aunque haya varios sismos cerca. La gráfica por evento puede repetir una localidad en varios puntos. Sumar esos puntos duplicaría habitantes.</p>
+  <div class="scroll"><table>
+    <caption>2017 con M ≥ 5 y radio de 50 km · Efecto del tamaño mínimo</caption>
+    <thead><tr><th>Mínimo por localidad</th><th>Localidades<br>83 sismos</th><th>Residentes<br>83 sismos</th><th>Localidades<br>47 sismos</th><th>Residentes<br>47 sismos</th></tr></thead>
+    <tbody>
+      <tr><th><a href="../?view=poblacion&amp;year=2017&amp;min=5&amp;pop=50000">50,000 habitantes</a></th><td>6</td><td>1,213,195</td><td>4</td><td>894,309</td></tr>
+      <tr><th><a href="../?view=poblacion&amp;year=2017&amp;min=5&amp;pop=2500">2,500 habitantes</a></th><td>205</td><td>2,692,577</td><td>143</td><td>1,829,567</td></tr>
+      <tr><th><a href="../?view=poblacion&amp;year=2017&amp;min=5&amp;pop=1">1 habitante</a></th><td>10,129</td><td>4,166,832</td><td>4,461</td><td>2,732,647</td></tr>
+    </tbody>
+  </table></div>
+  <p>En la primera fila, la diferencia de <strong>318,886 residentes</strong> corresponde a Minatitlán, Veracruz (101,336), y Tapachula de Córdova y Ordóñez, Chiapas (217,550). Esta última queda cerca de dos epicentros y se cuenta una sola vez.</p>
+  <aside><strong>El radio puede cruzar una frontera estatal</strong>
+    <p>El <a href="../?view=poblacion&amp;year=2017&amp;min=7.1&amp;max=7.1&amp;state=21&amp;radius=75&amp;pop=50000#reporte">sismo del 19 de septiembre de 2017, M 7.1</a>, tiene referencia en Puebla. Con un radio de 75 km y mínimo de 50,000 habitantes se incluyen Atlixco, Puebla (89,314), y Cuautla, Morelos (157,336). La selección de Puebla se aplica al sismo y conserva ambas localidades, con 246,650 residentes en total.</p>
+  </aside>
+  <h2>Alcance de las figuras 4 y 5</h2>
+  <p>La cifra de 5,497,428 personas de la figura 4 no pudo reproducirse. Al repetir la población estatal por cada sismo, el código histórico suma 185,497,428. El recálculo por localidades de la primera fila responde a otra pregunta. Ninguna de estas cifras cuantifica víctimas o daños.</p>
+  <p>Los círculos de la figura 5 ilustran la magnitud. El anillo que muestra la vista de proximidad sí corresponde al radio elegido. Un resultado de cero significa que ninguna localidad cumple todos los filtros. La intensidad de la sacudida requiere información adicional.</p>
+  <footer><a href="../?view=poblacion">Explorar localidades</a><a href="../?view=poblacion&amp;palette=figure">Vista de la figura 5</a><a href="https://www.inegi.org.mx/programas/ccpv/2020/">Censo 2020</a></footer>
+</section>
+<section id="economia">
+  <header><span>Cuando México tiembla · Economía</span><span>03 / 03</span></header>
+  <h2 class="page">Cómo interpretar la economía estatal</h2>
+  <p class="intro">El año elegido filtra sismos. La producción, el consumo intermedio y el valor agregado describen la actividad económica de 2018.</p>
+  <p>La consulta utiliza los Censos Económicos 2019 que se mencionan en la metodología del artículo. Cada entidad aporta el total de su cuadro 11.5 del INEGI para el sector privado y paraestatal. La unidad es <strong>miles de pesos de 2018</strong>. Cada entidad se suma una vez, incluso si tiene varios sismos.</p>
+  <div class="scroll"><table>
+    <caption>Actividad económica de 2018 · Miles de pesos</caption>
+    <thead><tr><th>Entidad o agregado</th><th>Producción<br>bruta total</th><th>Consumo<br>intermedio</th><th>Valor agregado<br>censal bruto</th></tr></thead>
+    <tbody>
+      <tr><th><a href="https://www.inegi.org.mx/app/cuadroentidad/Jal/2020/11/11_5">Jalisco</a></th><td>1,390,382,820</td><td>795,220,954</td><td>595,161,866</td></tr>
+      <tr><th><a href="https://www.inegi.org.mx/app/cuadroentidad/CDMX/2020/11/11_5">Ciudad de México</a></th><td>4,280,286,808</td><td>1,987,650,317</td><td>2,292,636,491</td></tr>
+      <tr><th>Suma de 32 entidades</th><td>22,212,249,973</td><td>12,228,449,718</td><td>9,983,800,256</td></tr>
+      <tr><th><a href="https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/889463903468.pdf#page=24">Total nacional</a></th><td>22,212,249,976</td><td>12,228,449,718</td><td>9,983,800,258</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">El valor agregado censal bruto equivale a la producción bruta total menos el consumo intermedio. En 31 entidades la igualdad es exacta. En Guanajuato hay una diferencia de una unidad. Las diferencias con el total nacional son compatibles con el redondeo de los cuadros.</p>
+  <aside><strong>Por qué el visor dejó de clasificar los sismos por impacto</strong>
+    <p>En las 196,576 filas históricas, el indicador económico coincide con la producción archivada para la entidad de referencia. La población también se repite por entidad. Esos valores no permiten estimar las pérdidas ni la población afectada por cada evento.</p>
+  </aside>
+  <h2>Cobertura y fuentes</h2>
+  <p>La tabla histórica solo cubre 16 entidades. De 319,592 registros del catálogo, 123,016 carecen de fila vinculada. Entre el 1 de julio de 2024 y el 3 de abril de 2025 solo 29 de 28,376 sismos tienen esa fila. La ausencia de registro no permite concluir que un evento fue inocuo.</p>
+  <p>El año y la unidad de la serie económica original siguen sin confirmarse. Las tres columnas históricas incumplen la igualdad contable en las 32 entidades bajo sus etiquetas actuales. El sistema conserva la serie original para reproducir la consulta histórica y presenta por separado los tabulados del INEGI.</p>
+  <p class="small">El catálogo del <a href="https://doi.org/10.21766/SSNMX/EC/MX">SSN</a> abarca del 20 de enero de 1900 al 3 de abril de 2025 en fecha local. Ambos años son parciales. Este reporte complementa <a href="https://doi.org/10.24275/AZC2026E1004">Villa Vargas, Hurtado Avilés y Climent Hernández (2026), AZCATL, 4(6), 28–33</a>. El artículo y sus capturas conservan su versión publicada.</p>
+  <footer><a href="../?view=economia">Explorar Economía</a><a href="../data/economia_ce2019.csv">32 entidades · CSV</a><a href="../creditos.html#datos">Fuentes del sistema</a></footer>
+</section>
+</main>
+</body>
+</html>

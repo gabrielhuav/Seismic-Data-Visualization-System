@@ -1,0 +1,33 @@
+﻿cve_ent,entidad,censo,anio_referencia,universo,unidad,pbt,ci,vacb,unidades_economicas,fuente
+01,Aguascalientes,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,421977139,267148102,154829037,53939,https://www.inegi.org.mx/app/cuadroentidad/Ags/2020/11/11_5
+02,Baja California,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,615636270,318480858,297155412,105215,https://www.inegi.org.mx/app/cuadroentidad/BC/2020/11/11_5
+03,Baja California Sur,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,104995821,51828290,53167531,30601,https://www.inegi.org.mx/app/cuadroentidad/BCS/2020/11/11_5
+04,Campeche,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,592383250,46559671,545823579,35275,https://www.inegi.org.mx/app/cuadroentidad/Camp/2020/11/11_5
+05,Coahuila de Zaragoza,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,1241790592,808211963,433578629,95230,https://www.inegi.org.mx/app/cuadroentidad/Coah/2020/11/11_5
+06,Colima,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,80519129,39268543,41250586,33566,https://www.inegi.org.mx/app/cuadroentidad/Col/2020/11/11_5
+07,Chiapas,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,191044293,105949474,85094819,186996,https://www.inegi.org.mx/app/cuadroentidad/Chis/2020/11/11_5
+08,Chihuahua,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,542572824,254204539,288368285,106430,https://www.inegi.org.mx/app/cuadroentidad/Chih/2020/11/11_5
+09,Ciudad de México,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,4280286808,1987650317,2292636491,427959,https://www.inegi.org.mx/app/cuadroentidad/CDMX/2020/11/11_5
+10,Durango,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,203320944,110469400,92851544,56236,https://www.inegi.org.mx/app/cuadroentidad/Dgo/2020/11/11_5
+11,Guanajuato,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,1364944423,914316676,450627748,242534,https://www.inegi.org.mx/app/cuadroentidad/Gto/2020/11/11_5
+12,Guerrero,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,115003573,48005188,66998385,149114,https://www.inegi.org.mx/app/cuadroentidad/Gro/2020/11/11_5
+13,Hidalgo,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,401036694,296548423,104488271,118821,https://www.inegi.org.mx/app/cuadroentidad/Hgo/2020/11/11_5
+14,Jalisco,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,1390382820,795220954,595161866,335120,https://www.inegi.org.mx/app/cuadroentidad/Jal/2020/11/11_5
+15,México,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,1831551338,1062045518,769505820,624472,https://www.inegi.org.mx/app/cuadroentidad/Mex/2020/11/11_5
+16,Michoacán de Ocampo,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,325855326,173867374,151987952,230966,https://www.inegi.org.mx/app/cuadroentidad/Mich/2020/11/11_5
+17,Morelos,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,232809819,136759763,96050056,96462,https://www.inegi.org.mx/app/cuadroentidad/Mor/2020/11/11_5
+18,Nayarit,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,74815461,37956664,36858797,57023,https://www.inegi.org.mx/app/cuadroentidad/Nay/2020/11/11_5
+19,Nuevo León,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,2195663395,1322881181,872782214,151448,https://www.inegi.org.mx/app/cuadroentidad/NL/2020/11/11_5
+20,Oaxaca,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,334615730,242632118,91983612,219176,https://www.inegi.org.mx/app/cuadroentidad/Oax/2020/11/11_5
+21,Puebla,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,775086005,484561820,290524185,298183,https://www.inegi.org.mx/app/cuadroentidad/Pue/2020/11/11_5
+22,Querétaro,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,670968411,418903768,252064643,81224,https://www.inegi.org.mx/app/cuadroentidad/Qro/2020/11/11_5
+23,Quintana Roo,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,248330244,123624881,124705363,53642,https://www.inegi.org.mx/app/cuadroentidad/QRoo/2020/11/11_5
+24,San Luis Potosí,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,614215644,348513701,265701943,97773,https://www.inegi.org.mx/app/cuadroentidad/SLP/2020/11/11_5
+25,Sinaloa,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,269789101,135802806,133986295,107567,https://www.inegi.org.mx/app/cuadroentidad/Sin/2020/11/11_5
+26,Sonora,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,679332351,354092267,325240084,99804,https://www.inegi.org.mx/app/cuadroentidad/Son/2020/11/11_5
+27,Tabasco,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,436317544,191019008,245298536,73616,https://www.inegi.org.mx/app/cuadroentidad/Tab/2020/11/11_5
+28,Tamaulipas,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,609593763,333817107,275776656,112589,https://www.inegi.org.mx/app/cuadroentidad/Tamps/2020/11/11_5
+29,Tlaxcala,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,126912343,76259219,50653124,69715,https://www.inegi.org.mx/app/cuadroentidad/Tlax/2020/11/11_5
+30,Veracruz de Ignacio de la Llave,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,885308837,563498999,321809838,278230,https://www.inegi.org.mx/app/cuadroentidad/Ver/2020/11/11_5
+31,Yucatán,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,219909607,117461522,102448085,112503,https://www.inegi.org.mx/app/cuadroentidad/Yuc/2020/11/11_5
+32,Zacatecas,CE 2019,2018,Sector privado y paraestatal,Miles de pesos,135280474,60889604,74390870,58728,https://www.inegi.org.mx/app/cuadroentidad/Zac/2020/11/11_5

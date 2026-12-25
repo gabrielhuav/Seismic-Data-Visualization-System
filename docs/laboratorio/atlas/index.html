@@ -8,8 +8,19 @@
   <title>Atlas avanzado · Cuando México tiembla</title>
   <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="../../style.css">
+  <style>
+    #legacyPbt {padding:.8rem 1rem; background:#fff4d5; border-left:4px solid #a5600c}
+    #territory th {white-space:normal}
+    @media print {
+      #territory {overflow:visible}
+      #territory table {font-size:9pt}
+      #territory tr {break-inside:avoid}
+      #territory td {white-space:normal}
+    }
+  </style>
   <script defer src="../../vendor/leaflet/leaflet.js"></script>
   <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="../../impresion.css" media="print">
 </head>
 <body>
 <a class="skip" href="#consulta">Ir a los filtros</a>
@@ -20,7 +31,7 @@
       <span>Cuando México tiembla<small>Atlas sísmico de México</small></span>
     </a>
     <nav aria-label="Secciones">
-      <a href="#atlas">Mapa</a><a href="#reporte">Reporte</a><a href="#catalogo">Catálogo</a>
+      <a href="#atlas">Mapa</a><a href="#reporte">Reporte</a><a href="../../reporte/">Resultados de 2017</a><a href="#catalogo">Catálogo</a>
       <a href="../../figuras/">Capturas de AZCATL</a><a href="../../creditos.html">Fuentes</a>
       <a href="../">Laboratorio</a><a class="lab" href="../../">Sistema AZCATL</a>
     </nav>
@@ -38,12 +49,13 @@
       </div>
     </div>
     <div id="status" role="status">Preparando el catálogo y las capas del mapa…</div>
+    <p id="legacyPbt" role="alert" hidden>El enlace incluía un umbral de producción de la versión anterior. Se omitió porque su unidad era desconocida. Revisa el filtro de producción de 2018 en miles de pesos.</p>
     <div class="workspace">
       <form id="consulta">
         <div class="between"><h2>Filtros</h2><button type="reset" class="plain">Restablecer</button></div>
         <fieldset id="inputs" disabled>
-          <label>Entidad de referencia<select id="state" name="state"><option value="">Todo México</option></select></label>
-          <label>Periodo<select id="year" name="year"><option value="all">Todo el catálogo</option><option value="custom">Entre dos fechas</option></select></label>
+          <label>Entidad de referencia del SSN<select id="state" name="state"><option value="">Todo México</option></select></label>
+          <label>Periodo de los sismos<select id="year" name="year"><option value="all">Todo el catálogo</option><option value="custom">Entre dos fechas</option></select></label>
           <div class="pair date" id="dates" hidden>
             <label>Desde<input name="start" id="start" type="date" value="2017-01-01" min="1900-01-20" max="2025-04-04"></label>
             <label>Hasta<input name="end" id="end" type="date" value="2017-12-31" min="1900-01-20" max="2025-04-04"></label>
@@ -62,7 +74,8 @@
             <datalist id="towns"></datalist>
             <label>Habitantes por localidad, mín.<input id="pop" name="pop" type="number" min="0" step="1" value="50000"></label>
             <label>Radio de proximidad (km)<input name="radius" id="radius" type="number" min="1" max="500" step="any" value="50" required></label>
-            <label>Producción estatal mínima<input name="pbt" id="pbt" type="number" min="0" step="any" placeholder="Unidades del almacén"></label>
+            <label>Producción bruta estatal mínima de 2018 (miles de pesos)<input name="pbt2018" id="pbt2018" type="number" min="0" step="any" placeholder="Todas"></label>
+            <p>La entidad y la producción filtran los sismos por su referencia del SSN. El radio incluye localidades de entidades vecinas.</p>
             <p>Para incluir localidades pequeñas como Pijijiapan, baja el mínimo de habitantes a 0. Al buscar por nombre, solo se incluyen sismos dentro del radio elegido.</p>
           </details>
           <label>Calendario<select name="calendar" id="calendar"><option value="date">Fecha local del catálogo</option><option value="utc">Fecha UTC revisada</option></select></label>

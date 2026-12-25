@@ -56,23 +56,33 @@ export function createMap(geometry, states) {
   function legend() {
     let html;
     if (isTheme()) {
-      html = "<strong>" + (tab === "poblacion" ? "Habitantes · 2020" : "Producción · escala DW") + "</strong>";
-      html += colors.map((c,i) => swatch(c,i ? "≥ " + fmt(thresholds[i-1]) : "< " + fmt(thresholds[0]))).join("");
+      html = "<strong>" + (tab === "poblacion" ? "Habitantes · 2020" : "Producción bruta · 2018<br>Miles de pesos") + "</strong>";
+      // Los extremos son enteros en las dos fuentes. Se mantienen los quintiles nacionales.
+      html += colors.map((c,i) => {
+        const lo = thresholds[i-1], hi = thresholds[i];
+        const label = i===0 ? "< "+fmt(hi) : hi===undefined ? "≥ "+fmt(lo) : fmt(lo)+" – "+fmt(hi-1);
+        return swatch(c,label);
+      }).join("");
+      if(data.stateIds.size<states.length) html+=swatch("#e6edeb","Fuera de la selección");
     } else if (mode === "density") {
       html = "<strong>Densidad de epicentros</strong>" + swatch(green,"Menor") + swatch(yellow,"Intermedia") + swatch(red,"Mayor");
     } else {
       html = "<strong>Magnitud</strong>" + swatch(green,"Menor que 4") + swatch(yellow,"4 a menos de 6") + swatch(red,"6 o más");
     }
-    if (towns.checked) html += swatch(blue,"Localidades");
+    if (towns.checked) html += swatch(blue,tab==="cercania" ? "Localidades cercanas":"Localidades de 2020");
     text("legend").innerHTML = html;
   }
   function fit() {
     const f = data?.filter;
     if (f?.place && data.cities.length) {
-      map.fitBounds(data.cities.map(c=>[c.lat,c.lon]),{padding:[50,50],maxZoom:8,animate:false});
+      const points=tab==="cercania" && data.covered ? data.cities.filter((c,i)=>data.hits[i]) : data.cities;
+      const bounds=L.latLngBounds(points.map(c=>[c.lat,c.lon]));
+      for(const e of data.events) bounds.extend([e.lat,e.lon]);
+      map.fitBounds(bounds,{padding:[50,50],maxZoom:8,animate:false});
     } else if (f?.state && shapes.has(f.state)) {
       const bounds = L.latLngBounds(shapes.get(f.state).getBounds().getSouthWest(),shapes.get(f.state).getBounds().getNorthEast());
       for (const e of data.events) bounds.extend([e.lat,e.lon]);
+      if(tab==="cercania") data.cities.forEach((c,i)=>{if(data.hits[i]) bounds.extend([c.lat,c.lon]);});
       map.fitBounds(bounds,{padding:[24,24],maxZoom:8,animate:false});
     } else {
       map.fitBounds(region,{padding:[8,15],animate:false});
@@ -208,8 +218,8 @@ export function createMap(geometry, states) {
         hits.push({x,y,r:r+2,city:c});
       });
     }
-    text("detail").textContent=isTheme()?"Selecciona una entidad para consultar sus datos":
-      tab==="cercania"?"Radio de "+data.filter.radius+" km del sismo elegido":
+    text("detail").textContent=isTheme()?"Quintiles nacionales · Selecciona una entidad para ver sus datos":
+      tab==="cercania"?(selection?"Radio de "+data.filter.radius+" km del sismo elegido":"Sin sismos seleccionados"):
       mode==="heat"?"Color por magnitud máxima · halo ilustrativo":
       mode==="circles"?"Radio gráfico de 2ᴹ km · sin estimación de daños":
       mode==="density"?"Concentración relativa en la ventana visible":
@@ -242,7 +252,20 @@ export function createMap(geometry, states) {
   for(const [id,layer] of shapes) layer.on("click",e=>{
     if(!isTheme()) return;
     const s=stateById.get(id);
-    L.popup().setLatLng(e.latlng).setContent("<strong>"+safe(s.name)+"</strong><br>"+fmt(s.pop)+" habitantes<br>Producción DW · "+fmt(s.production)+"<br>"+fmt(data.perState.get(id) || 0)+" sismos de referencia").openOn(map);
+    const card=document.createElement("div");
+    const included=data.stateIds.has(id);
+    card.innerHTML="<strong>"+safe(s.name)+"</strong><br>"+
+      (included?fmt(data.perState.get(id)||0)+" sismos de referencia":"Fuera de la selección de sismos")+
+      (tab==="poblacion"?"<br>Censo 2020 · "+fmt(s.pop)+" habitantes<br>Mujeres · "+fmt(s.female)+"<br>Hombres · "+fmt(s.male):
+        "<br>2018 · Miles de pesos<br>Producción bruta total · "+fmt(s.production)+
+        "<br>Consumo intermedio · "+fmt(s.intermediate)+"<br>Valor agregado censal bruto · "+fmt(s.added));
+    if(tab==="economia") {
+      const link=document.createElement("a");
+      link.href=s.source;
+      link.textContent="INEGI · Censos Económicos 2019";
+      card.append(document.createElement("br"),link);
+    }
+    L.popup({maxWidth:290}).setLatLng(e.latlng).setContent(card).openOn(map);
   });
   let frame;
   map.on("move zoom resize",()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(draw);});

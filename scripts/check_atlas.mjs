@@ -1,5 +1,6 @@
 // Run with Node.js 22.12 or later, from any working directory.
 import assert from 'node:assert/strict';
+import {withEconomy} from '../docs/economy.js';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {axes, defaults, makeDimensions, compute, auditCatalog} from '../docs/laboratorio/olap.js';
@@ -106,13 +107,38 @@ function test(events, towns, radius) {
   return Array.from(union).reduce((sum,i)=>sum+towns[i].pop,0);
 }
 assert.equal(test(jal.selected,locations.filter(c=>c.state==='14'&&c.pop>=50000),50),4778510);
-// Current Risk defaults count each nearby town once, even across earthquakes.
+// Proximity counts each nearby town once, even across earthquakes.
 const towns = locations.filter(c => c.pop >= 50000);
 assert.equal(test(report,towns,50),894309);
 assert.equal(output.hits.reduce((a,b) => a+b,0),4);
 assert.equal(output.near.reduce((a,b) => a+b,0),1947838);
+assert.equal(test(all2017,towns,50),1213195);
+assert.equal(output.hits.reduce((a,b)=>a+b,0),6);
+assert.equal(Math.max(...all2017.map(e=>e.mag)),8.2);
+assert.equal(test([strongest],towns,75),246650);
+assert.deepEqual(towns.filter((t,i)=>output.hits[i]).map(t=>t.name).sort(),['Atlixco','Cuautla']);
+assert.equal(test([strongest],places,50),423617);
+assert.equal(output.hits.reduce((a,b)=>a+b,0),799);
+
+// Keep the archived indicator separate from the CE 2019 data used by both maps.
+const historical = new Map(states.map(s=>[s.id,s.production]));
+assert.ok(records.every(e=>impacts[e.id]===null || impacts[e.id]===historical.get(e.state)));
+const economic = withEconomy(states);
+const totals = [0,0,0];
+const csvRows=read('economia_ce2019.csv').toString('utf8').trim().split(/\r?\n/).slice(1);
+assert.equal(csvRows.length,32);
+assert.equal(new Set(csvRows.map(row=>row.split(',')[0])).size,32);
+for(const line of csvRows) {
+  const [id,name,census,year,sector,unit,pbt,ci,vacb,,source]=line.split(',');
+  const s=economic.find(t=>t.id===id);
+  assert.deepEqual([s.name,s.production,s.intermediate,s.added,s.source],[name,+pbt,+ci,+vacb,source]);
+  assert.deepEqual([census,year,sector,unit],['CE 2019','2018','Sector privado y paraestatal','Miles de pesos']);
+  assert.ok(Math.abs(+pbt-ci-vacb)<=1);
+  [+pbt,+ci,+vacb].forEach((v,i)=>{totals[i]+=v;});
+}
+assert.deepEqual(totals,[22212249973,12228449718,9983800256]);
 const sample = records.filter((_,i) => i%5101===0);
 for (const radius of [1,50,500]) test(sample, locations, radius);
 test([],locations,50);
 test(sample,[],50);
-console.log('OK: catalog, figures 3 and 4, impact indicators, UTC audit, 20 OLAP axis combinations, Jalisco and proximity.');
+console.log('OK: catalog, figures 3 and 4, impact indicators, UTC audit, 20 OLAP axis combinations, Jalisco, proximity and CE 2019.');

@@ -65,6 +65,14 @@ body:is([data-page=poblacion],[data-page=economia]) #map{border-top-left-radius:
 footer{margin-top:25px;padding:20px;font-size:.92rem}
 footer a:first-child{font-weight:600;margin-right:auto}
 #informe{scroll-margin-top:12px}
+#tituloInforme{font-size:clamp(1.1rem,2vw,1.45rem);margin:22px 0 -12px;color:#203d68}
+@media print{
+  #tituloInforme{font-size:14pt;break-after:avoid}
+  #lugares summary,#territory summary{break-after:avoid}
+  #paletteBar label{display:none}
+  #lugares summary,#territory summary,.context{color:#222}
+  #lugares,#territory{margin-top:12px}
+}
 #metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin:30px 0}
 .metric{box-shadow:0 4px 14px #00000014;border-radius:12px;background:white;text-align:center;padding:25px 16px 22px;position:relative;overflow:hidden;overflow-wrap:anywhere}
 .metric h3,.metric strong{font-family:Montserrat,Arial,sans-serif;line-height:1.25}
@@ -128,9 +136,44 @@ td:first-child,th:first-child{text-align:left}
 }
 @media print{
   body{background:#fff!important}
-  .controls,.actions,details,footer,.skip,#status,#original{display:none!important}
+  .controls,.actions,#personalizar,#csvLocal,#territoryData a[download],footer,.skip,#status,#original,#comparar{display:none!important}
   .container{padding:0;width:100%}
   #map{height:350px!important;print-color-adjust:exact}
   #metrics{display:grid;grid-template-columns:repeat(3,1fr)}
   .metric,article,.context{break-inside:avoid}
+}
+
+#contexto,#legado{line-height:1.5;padding:12px 16px;background:#e8f4f1;color:#164742;border-left:4px solid #007568;margin-bottom:12px}
+#legado{background:#fff4d9;border-color:#a45a07;color:#66400e}
+#censal{max-height:310px;overflow:auto}
+#csvLocal{margin-top:12px}
+#inputs #pop{width:128px}
+#inputs #econBox{max-width:100%}
+#paletteBar label{min-width:0;max-width:100%}
+#paletteBar select{min-width:0}
+#territoryData,#censal{overscroll-behavior:contain}
+#territoryData a{text-decoration:underline}
+body:is([data-page=sismos],[data-page=riesgo]) .controls{flex-direction:column}
+@media print{
+  #territory[open],#territoryData,#lugares[open],#censal{overflow:visible;max-height:none;padding:0;box-shadow:none}
+  :is(#territory,#lugares) :is(th,td){white-space:normal;font-size:9pt;padding:4px;position:static}
+  :is(#territory,#lugares) table{table-layout:fixed;overflow-wrap:anywhere}
+  :is(#territory,#lugares) thead{display:table-header-group}
+  :is(#territory,#lugares) tr{break-inside:avoid}
+}
+
+body[data-page=economia] .metric strong{font-size:clamp(1.05rem,2.12vw,1.9rem);white-space:nowrap}
+@media(max-width:590px){
+  body[data-page=economia] .metric strong{font-size:1.52rem}
+  body:is([data-page=sismos],[data-page=riesgo]) nav{padding:6px 0;width:100%}
+  body:is([data-page=sismos],[data-page=riesgo]) nav a{padding:10px 2px;font-size:.7rem}
+  #contexto,#legado{font-size:.88rem;padding:9px 12px}
+  #inputs #econBox input{width:100%}
+}
+@media print{
+  .metric{padding:10px 6px}
+  .metric strong,body[data-page=economia] .metric strong{font-size:14pt;white-space:nowrap}
+  .metric h3{font-size:10pt}
+  #metrics{gap:10px}
+  #territory th{overflow-wrap:anywhere;font-size:8pt}
 }

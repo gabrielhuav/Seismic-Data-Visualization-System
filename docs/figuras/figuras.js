@@ -6,21 +6,21 @@ const pictures = {
     title:"Bienvenida al sistema",
     alt:"Mapa de México con los botones Inicio, Sismos, Población, Economía y Riesgo",
     text:"La pantalla de inicio muestra el mapa de México y los cinco accesos del prototipo de AZCATL.",
-    note:"La portada abre con el mapa de México. Elige Sismos, Población, Economía o Riesgo en la barra de botones superior.",
+    note:"La portada abre con el mapa de México. Elige Sismos, Población, Economía o Proximidad. Esta última conserva el acceso a la selección histórica.",
     link:"../", action:"Abrir el atlas actual"
   },
   3: {
     title:"Sismos y localidades",
     alt:"Mapa de 2024 con magnitud mínima 2, marcadores de sismos y puntos azules de población",
-    text:"La imagen combina sismos de 2024 desde magnitud 2, agrupaciones de epicentros y población en azul. La consulta original mostraba los 500 sismos de mayor magnitud.",
+    text:"La imagen combina sismos de 2024 desde magnitud 2, agrupaciones de epicentros y totales estatales de población en azul. La consulta original mostraba los 500 sismos de mayor magnitud.",
     note:"Con esos filtros, el catálogo completo contiene 28,320 eventos. El máximo sigue siendo M 6.3. En Personalizar reporte puedes activar las localidades censales.",
     link:"../?view=sismos&year=2024&min=2", action:"Explorar el mapa de 2024"
   },
   4: {
     title:"Reporte de 2017",
     alt:"Tres indicadores y cuatro gráficas de magnitud, profundidad, frecuencia mensual y población. El reporte impreso muestra 47 sismos.",
-    text:"El pie de la figura menciona Jalisco. El reporte destaca el sismo de magnitud 5.6 al suroeste de Cihuatlán porque tuvo el mayor valor del indicador económico de los 47 registros.",
-    note:"La consulta histórica reúne 47 sismos de siete entidades. El recálculo conserva esas filas y corrige el orden de las barras. Puedes consultar el desglose y descargar los registros.",
+    text:"El pie de la figura menciona Jalisco. La captura destaca el M 5.6 de Cihuatlán por la cifra estatal archivada. Esa cifra se repite para los sismos de Jalisco y no acredita daños.",
+    note:"La consulta histórica reúne 47 sismos de siete entidades. El máximo es M 7.1 en estas 47 filas y M 8.2 en los 83 registros del catálogo. El recálculo corrige el orden de las barras. Puedes consultar el desglose y descargar los registros.",
     link:"../?view=riesgo&year=2017&min=5&impact=1#reporte", action:"Abrir el reporte interactivo"
   },
   5: {
@@ -28,7 +28,7 @@ const pictures = {
     alt:"Círculos verdes, amarillos y rojos en el centro y sur de México con marcadores azules",
     text:"El mapa publicado muestra círculos superpuestos sobre los epicentros y marcadores azules en el centro y sur de México. Los filtros visibles corresponden a 2017 y magnitud mínima 5.",
     note:"El mapa actual incluye 83 sismos con estos filtros. Los círculos aproximan el tamaño y el color de la imagen. Puedes elegir los umbrales descritos en la página 31 debajo del mapa. El tamaño de un círculo no permite determinar daños ni riesgo.",
-    link:"../?view=poblacion&year=2017&min=5", action:"Ver los círculos en el mapa"
+    link:"../?view=poblacion&year=2017&min=5&palette=figure", action:"Ver los círculos en el mapa"
   },
   6: {
     title:"Ejecución en Docker",
@@ -96,7 +96,7 @@ async function loadReport() {
     const strongest=events.reduce((a,b)=>a.mag>b.mag?a:b);
     card("Total de sismos",events.length,"2017 · M ≥ 5 · Con fila de impacto");
     card("Magnitud máxima","M "+strongest.mag.toFixed(1),strongest.date+" · Puebla");
-    card("Mayor indicador económico","M "+peak.mag.toFixed(1),peak.date+" · Cihuatlán, Jalisco");
+    card("Evento destacado en la captura","M "+peak.mag.toFixed(1),peak.date+" · Cihuatlán, Jalisco");
     report={events,filter:{calendar:"date"},from:"2017-01-01",to:"2017-12-31",historical:true};
     $("estado").hidden=true;
     $("graficas").hidden=false;

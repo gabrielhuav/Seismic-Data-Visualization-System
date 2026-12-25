@@ -70,6 +70,7 @@ export function createMap(geometry,states) {
   let tab="inicio",mode="points",data,selection,eventsXY,citiesXY,hits=[];
   let tiled=false,loaded=false,failed=false;
   const offline = () => !loaded;
+  const showNearby=()=>tab==="cercania" || (tab==="poblacion" && data?.filter.palette==="near");
   const clusters = () => tab==="sismos" && mode==="points";
   const include = {activity:true,events:true,states:true,towns:false};
   let qualifying = new Set();
@@ -162,17 +163,23 @@ export function createMap(geometry,states) {
     const f=data?.filter;
     const options={padding:[10,12],animate:false,maxZoom:9};
     if(!countryOnly && f?.place && data.cities.length) {
-      map.fitBounds(data.cities.map(position),options);
+      const matches=showNearby() && data.covered ? data.cities.filter((c,i)=>data.hits[i]) : data.cities;
+      const b=L.latLngBounds(matches.map(position));
+      for(const e of data.events) b.extend(position(e));
+      map.fitBounds(b,options);
     } else if(!countryOnly && f?.state && shapes.has(f.state)) {
       const area=L.latLngBounds([shapes.get(f.state).getBounds()]);
       for(const e of data.events) area.extend(position(e));
+      if(showNearby()) data.cities.forEach((c,i)=>{if(data.hits[i]) area.extend(position(c));});
       map.fitBounds(area,{...options,padding:[24,30]});
     } else {
-      const coast=!countryOnly && tab==="poblacion" && String(f?.year)==="2017" && +f.min===5 &&
+      const coast=!countryOnly && tab==="poblacion" && !showNearby() && String(f?.year)==="2017" && +f.min===5 &&
         data.events.some(e=>south.contains(position(e)));
       const narrow=map.getSize().x<650;
-      const pad=narrow && !coast ? {paddingTopLeft:[38,10],paddingBottomRight:[10,28]} : {};
-      map.fitBounds(coast?south:mexico,{...options,...pad});
+      const pad=narrow && !coast ? {paddingTopLeft:[38,10],paddingBottomRight:[10,tab==="economia"?132:42]} : {};
+      const extent=L.latLngBounds([mexico.getSouthWest(),mexico.getNorthEast()]);
+      if(!countryOnly && showNearby()) for(const e of data.events) extent.extend(position(e));
+      map.fitBounds(coast?south:extent,{...options,...pad});
     }
   }
 
@@ -195,11 +202,11 @@ export function createMap(geometry,states) {
   function controls() {
     root.dataset.view=tab;
     if(tab==="poblacion") {
-      const printed=data.filter.palette==="text";
+      const printed=data.filter.palette!=="figure";
       const symbol=printed?tone:figureTone;
       $("paletteKey").innerHTML=swatch(symbol(3),printed?"M < 4":"M ≤ 5")+
         swatch(symbol(5.5),printed?"4 ≤ M < 6":"5 < M < 6")+swatch(symbol(6),"M ≥ 6")+
-        swatch("#0078da","Entidad");
+        (showNearby()?swatch(cyan,"Localidad cercana"):swatch("#0078da","Clave de entidad"));
     }
     back.hidden=tab==="inicio";
     title.hidden=layers.hidden=!clusters();
@@ -219,16 +226,18 @@ export function createMap(geometry,states) {
     if(key.hidden) return;
     let html="";
     if(tab==="economia") {
-      html="<strong>Producción · DW</strong>";
-      html+=colors.map((c,i)=>swatch(c,i?"≥ "+fmt(thresholds[i-1]):"< "+fmt(thresholds[0]))).join("");
+      html="<strong>Producción 2018</strong>Miles de pesos";
+      html+=colors.map((c,i)=>swatch(c,i===0?"< "+fmt(thresholds[0]):
+        i===thresholds.length?"≥ "+fmt(thresholds[i-1]):fmt(thresholds[i-1])+" – "+fmt(thresholds[i]-1))).join("");
+      if(data.stateIds.size<states.length) html+=swatch("#e5e8e9","Fuera de la selección");
     } else {
       if(mode==="density") {
         html="<strong>Densidad relativa</strong>"+swatch(green,"Menor")+swatch(yellow,"Intermedia")+swatch(red,"Mayor");
       } else if(!clusters() || include.events) {
-        const low=+data.filter.min>=2?"2.0 – 3.9":"Menor de 4.0";
+        const low="Menor de 4.0";
         html="<strong>Magnitud de Sismos</strong>"+swatch(red,"≥ 6.0")+swatch(yellow,"4.0 – 5.9")+swatch(green,low);
       }
-      if(tab==="sismos" && include.states) html+="<strong>Estados</strong>"+swatch(blue,"Población ≥ 50,000");
+      if(tab==="sismos" && include.states) html+="<strong>Estados</strong>"+swatch(blue,"Total estatal · Censo 2020");
       if(tab==="sismos" && include.towns) html+=swatch(cyan,"Localidades censales");
       if(tab==="cercania") html+=swatch(cyan,"Localidades cercanas");
       if(tab==="poblacion") html+=swatch("#007ce2","Clave de entidad");
@@ -239,10 +248,11 @@ export function createMap(geometry,states) {
 
   function cardState(id) {
     const s=byId.get(id);
+    if(!data.stateIds.has(id)) return "<strong>"+safe(s.name)+"</strong><br>Fuera de la selección.";
     const economic=tab==="economia";
     return "<strong>"+s.id+" · "+safe(s.name)+"</strong><br>"+fmt(s.pop)+" habitantes en 2020<br>"+
       (economic?"Producción bruta · "+fmt(s.production)+"<br>Consumo intermedio · "+fmt(s.intermediate)+
-        "<br>Valor agregado · "+fmt(s.added)+"<br>Unidades y periodo del DW sin confirmar":
+        "<br>Valor agregado censal bruto · "+fmt(s.added)+"<br>Miles de pesos de 2018 · <a href='"+s.source+"'>INEGI, cuadro 11.5</a>":
         "Mujeres · "+fmt(s.female)+"<br>Hombres · "+fmt(s.male))+
       "<br>"+fmt(data.perState.get(id)||0)+" sismos de referencia";
   }
@@ -251,7 +261,7 @@ export function createMap(geometry,states) {
   }
   function stateMarkers() {
     badges.clearLayers();
-    const codes=tab==="poblacion";
+    const codes=tab==="poblacion" && !showNearby();
     if(!codes && !(tab==="sismos" && include.states)) return;
     for(const s of states) {
       if(!data.stateIds.has(s.id) || (!codes && (s.pop<50000 || !qualifying.has(s.id)))) continue;
@@ -291,6 +301,7 @@ export function createMap(geometry,states) {
       if(x<0 || y<0 || x>w || y>h) continue;
       const label=names[s.id] || s.name;
       const r=ctx.measureText(label).width/2+4;
+      if(x<r || x+r>w || (x-r<45 && y<124)) continue;
       if(occupied.some(p=>Math.abs(x-p.x)<p.r+r && Math.abs(y-p.y)<17)) continue;
       occupied.push({x,y,r});
       ctx.lineWidth=3;
@@ -395,7 +406,7 @@ export function createMap(geometry,states) {
     const markers=!counting || include.events;
     const thermal=counting && include.activity;
     const heatOnly=mode==="heat" || mode==="density";
-    const circles=mode==="circles";
+    const circles=mode==="circles" && !showNearby();
     const symbol=circles && data.filter.palette!=="text" ? figureTone : tone;
     const aggregate=heatOnly || data.events.length>2000;
     const bucket=counting ? 64 : aggregate ? 9 : 0;
@@ -416,6 +427,9 @@ export function createMap(geometry,states) {
     if(heatOnly) heat(groups,w,h);
     const values=Array.from(groups.values());
     const bins=(counting?mergeClusters(values):values).sort((a,b)=>a.event.mag-b.event.mag);
+    if(!counting && aggregate && !circles) {
+      for(const b of bins) if(b.n>1) Object.assign(b,map.latLngToContainerPoint(position(b.event)));
+    }
     if(circles) {
       // Los halos grandes quedan debajo de los pequeños.
       bins.reverse();
@@ -450,7 +464,7 @@ export function createMap(geometry,states) {
   }
 
   function drawCities(origin,scale,w,h) {
-    const nearby=tab==="cercania";
+    const nearby=showNearby();
     if(!nearby && !(tab==="sismos" && include.towns)) return;
     if(!citiesXY) citiesXY=project(data.cities);
     const used=new Set();
@@ -474,7 +488,7 @@ export function createMap(geometry,states) {
   function risk() {
     ring?.remove();
     ring=null;
-    if(tab!=="cercania" || !selection) return;
+    if(!showNearby() || !selection) return;
     ring=L.circle(position(selection),{
       radius:Number(data.filter.radius)*1000,color:"#b62d1d",fillOpacity:.13,weight:2,interactive:false
     }).addTo(map);
@@ -483,11 +497,11 @@ export function createMap(geometry,states) {
   function detail() {
     if(!$("detail")) return;
     $("detail").textContent=tab==="inicio"?"":tab==="economia"?"Selecciona una entidad para consultar sus indicadores.":
-      tab==="cercania"?selection?fmt(selection.near)+" habitantes en localidades seleccionadas a ≤ "+data.filter.radius+
-        " km del sismo M "+selection.mag.toFixed(1)+" del "+selection.date+" · Censo 2020":"Sin sismos en la selección.":
+      showNearby()?selection?fmt(selection.near)+" habitantes en localidades seleccionadas a ≤ "+data.filter.radius+
+        " km del sismo M "+selection.mag.toFixed(1)+" del "+selection.date+" · Censo 2020. El anillo muestra el radio de ese evento. Los puntos cercanos entre sí pueden superponerse.":"Sin sismos en la selección.":
       mode==="heat"?"Color por magnitud máxima de cada celda.":
       mode==="density"?"Concentración relativa en la ventana visible.":
-      mode==="circles"?"Los círculos representan la magnitud. El tamaño aproxima la figura 5 y no mide daños. Las claves azules identifican entidades."+
+      mode==="circles"?"Vista histórica con encuadre parcial. Los círculos representan la magnitud. El tamaño aproxima la figura 5 y no mide daños. Las claves azules identifican entidades."+
         (data.events.length>2000?" Se dibuja el sismo mayor por celda.":""):
       clusters()?"Los números cuentan sismos agrupados. Selecciona un grupo para acercarte.":
       "Selecciona un epicentro para consultar su ficha.";
@@ -511,9 +525,9 @@ export function createMap(geometry,states) {
     const scale=2**map.getZoom();
     drawEvents(start,scale,w,h);
     drawCities(start,scale,w,h);
-    if(tab==="cercania" && selection) {
+    if(showNearby() && selection) {
       const {x,y}=map.latLngToContainerPoint(position(selection));
-      dot(x,y,7.5,"#aa1211","#fff",2);
+      dot(x,y,7.5,tone(selection.mag),"#162b49",2);
       hits.push({x,y,event:selection,n:1,r:9});
     }
   }
@@ -578,7 +592,13 @@ export function createMap(geometry,states) {
     frame=requestAnimationFrame(draw);
   }
   map.on("moveend resize",redraw);
-  map.on("resize",()=>{if(data) stateMarkers();});
+  let width=map.getSize().x;
+  map.on("resize",()=>{
+    const next=map.getSize().x;
+    if((next<650)!==(width<650)) fit();
+    width=next;
+    if(data) stateMarkers();
+  });
   new ResizeObserver(()=>map.invalidateSize({animate:false})).observe(root);
   if($("tiles")) $("tiles").onchange=()=>tiles($("tiles").checked);
   if($("townLayer")) $("townLayer").onchange=()=>{

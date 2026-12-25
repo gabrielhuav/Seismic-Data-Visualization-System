@@ -35,7 +35,7 @@ def main():
         if not path.is_file():
             continue
         if (path.suffix not in {'.html', '.css', '.js', '.json', '.gz', '.png', '.svg', '.woff2'}
-                and path.name not in {'impact.bin', 'figura-4.csv'}):
+                and path.name not in {'impact.bin', 'figura-4.csv', 'economia_ce2019.csv'}):
             continue
         rel = path.relative_to(ROOT).as_posix()
         remote, local = plain(read(rel)), plain(path.read_bytes())

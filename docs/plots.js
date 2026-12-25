@@ -315,7 +315,7 @@ export function charts(data) {
       (count>1?"\n"+number(count)+" registros superpuestos":"");
   }
   draw("scatter",{
-    ...common,key:"depth",title:"Correlación Magnitud vs Profundidad",
+    ...common,key:"depth",title:"Magnitud y profundidad",
     yTitle:"Profundidad (km)",yAxis:linear(minDepth,depth,7,.1),
     label:"Profundidad máxima de "+number(depth)+" km.",
     describe:(e,count)=>detail(e,count,"Profundidad de "+number(e.depth)+" km")
@@ -323,7 +323,7 @@ export function charts(data) {
   const population=data.historical?"Población estatal archivada":"Población cercana";
   const area=data.historical?"por entidad de referencia":"a "+data.filter.radius+" km o menos";
   draw("exposure",{
-    ...common,key:"near",title:data.historical?population+" vs Magnitud":"Población Afectada vs Magnitud*",
+    ...common,key:"near",title:data.historical?population+" vs Magnitud":"Población cercana por sismo",
     yTitle:population,yAxis:log?logarithmic(minPop,pop):linear(0,pop,6,1),
     label:population+" "+area+". Máximo de "+number(pop)+" habitantes."+(log?" Escala logarítmica.":""),
     describe:(e,count)=>detail(e,count,number(e.near)+" habitantes "+area+(log?"\nEscala logarítmica":""))

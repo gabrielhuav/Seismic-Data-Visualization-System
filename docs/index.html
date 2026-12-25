@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./mapa.css">
   <script defer src="./vendor/leaflet/leaflet.js"></script>
   <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./impresion.css" media="print">
 </head>
 <body data-page="inicio">
 <a class="skip" href="#atlas">Ir al mapa</a>
@@ -24,7 +25,7 @@
       <a href="?view=sismos" data-view="sismos">Sismos</a>
       <a href="?view=poblacion" data-view="poblacion">Población</a>
       <a href="?view=economia" data-view="economia">Economía</a>
-      <a href="?view=riesgo" data-view="riesgo">Riesgo</a>
+      <a href="?view=riesgo" data-view="riesgo">Proximidad</a>
     </nav>
     <form id="consulta" hidden>
       <fieldset id="inputs">
@@ -32,21 +33,24 @@
         <label id="dateBox">Fecha<input type="date" id="fecha" name="fecha" min="1900-01-20" max="2025-04-03"></label>
         <label><span id="yearText">Año</span><select id="year" name="year"><option value="all">Todos</option></select></label>
         <label><span id="magText">Magnitud Mínima</span><input id="min" name="min" type="number" min="-3" max="10" step="0.1" placeholder="Todas"></label>
-        <label id="impactBox" hidden><input type="checkbox" name="impact" value="1" id="impact"> Con registro de impacto</label>
+        <label id="impactBox" hidden><input type="checkbox" name="impact" value="1" id="impact"> Solo registros del archivo histórico</label>
         <button type="submit" id="apply">Filtrar</button>
       </fieldset>
     </form>
   </div>
   <div id="error" role="alert" hidden></div>
+  <p id="contexto" hidden></p>
+  <p id="legado" hidden>El enlace anterior usa una escala económica sin confirmar. Se retiró ese umbral. Para volver a filtrar, usa miles de pesos de 2018.</p>
   <section id="atlas" aria-label="Mapa interactivo de México">
     <div id="map" aria-label="Mapa de México. También puedes consultar el reporte debajo del mapa."></div>
     <div id="status" role="status" aria-live="polite">Preparando el mapa de México…</div>
   </section>
   <div id="paletteBar" hidden>
-    <label>Colores del mapa
+    <label>Vista del mapa
       <select id="palette" name="palette" form="consulta">
+        <option value="near">Localidades cercanas · Censo 2020</option>
         <option value="figure">Figura 5 · Aproximación visual</option>
-        <option value="text">Texto del artículo · Pág. 31</option>
+        <option value="text">Círculos · escala del texto, p. 31</option>
       </select>
     </label>
     <div id="paletteKey" aria-live="polite"></div>
@@ -54,22 +58,29 @@
   <section id="welcome">
     <h2><span class="info-icon" aria-hidden="true">i</span> Bienvenido al Sistema de Visualización de Sismos</h2>
     <p>Explora los sismos registrados en México entre 1900 y abril de 2025 y su relación con la población y la actividad económica de cada entidad.</p>
-    <p class="examples"><a href="?view=sismos" data-view="sismos">Sismos de 2024</a> <a href="?view=riesgo#reporte" data-view="riesgo">Reporte de 2017</a> <a href="?view=poblacion" data-view="poblacion">Mapa de calor</a></p>
+    <p class="examples"><a href="?view=sismos" data-view="sismos">Sismos de 2024</a> <a href="?view=riesgo&amp;year=2017&amp;min=5&amp;impact=0#reporte" data-view="riesgo">2017 · 83 sismos</a> <a href="?view=riesgo&amp;year=2017&amp;min=5&amp;impact=1#reporte" data-view="riesgo">Figura 4 · 47 registros</a> <a href="?view=poblacion" data-view="poblacion">Localidades cercanas</a></p>
   </section>
 
   <div id="informe" hidden>
+    <h2 id="tituloInforme" hidden></h2>
     <div id="metrics" aria-live="polite"></div>
+    <details id="lugares" hidden>
+      <summary id="lugaresTitle">Localidades cercanas</summary>
+      <div id="censal"></div>
+      <button id="csvLocal" type="button">Descargar todas las coincidencias en CSV</button>
+    </details>
     <section id="reporte">
-      <div class="headrow"><h2>Estadísticas obtenidas</h2></div>
+      <div class="headrow"><h2>Distribución de los sismos seleccionados</h2></div>
       <div class="chart-grid">
         <article><h3>Distribución de Magnitudes</h3><canvas id="hist"></canvas></article>
-        <article><h3>Correlación Magnitud vs Profundidad</h3><canvas id="scatter"></canvas></article>
+        <article><h3>Magnitud y profundidad</h3><canvas id="scatter"></canvas></article>
         <article><h3 id="periodTitle">Sismos por Mes</h3><canvas id="months"></canvas></article>
-        <article><h3>Población Afectada vs Magnitud*</h3><canvas id="exposure"></canvas></article>
+        <article><h3>Población cercana por sismo</h3><canvas id="exposure"></canvas></article>
       </div>
     </section>
     <div class="context">
       <p id="scope"></p><p id="method"></p><p id="detail"></p>
+      <p id="comparar" hidden><a id="otroCorte" data-view="riesgo" href="?view=riesgo"></a></p>
       <p id="original" hidden><a href="./figuras/#figura-4">Comparar con la figura 4 y revisar los 47 registros</a></p>
     </div>
     <details id="personalizar">
@@ -77,16 +88,16 @@
       <fieldset id="extra">
         <legend class="sr">Criterios adicionales para el reporte</legend>
         <label id="townBox" hidden><input type="checkbox" id="townLayer" form="consulta"> Ver localidades en el mapa</label>
-        <label>Entidad de referencia<select id="state" name="state" form="consulta"><option value="">Todas las entidades</option></select></label>
-        <label>Localidad<input id="place" name="place" type="search" maxlength="90" placeholder="Nombre" form="consulta"></label>
+        <label>Entidad de referencia del SSN<select id="state" name="state" form="consulta"><option value="">Todas las entidades</option></select></label>
+        <label>Nombre o parte de la localidad<input id="place" name="place" type="search" maxlength="90" placeholder="Nombre" form="consulta"></label>
         <label id="popBox">Habitantes, mín.<input id="pop" name="pop" type="number" min="0" step="1" value="50000" form="consulta" required></label>
-        <label id="econBox">Producción mínima<input id="pbt" name="pbt" type="number" min="0" step="any" placeholder="Todas" form="consulta"></label>
+        <label id="econBox">Producción mínima de 2018 (miles de pesos)<input id="pbt" name="pbt2018" type="number" min="0" step="any" placeholder="Todas" form="consulta"></label>
         <label>Profundidad mín. (km)<input name="shallow" id="shallow" type="number" step="any" form="consulta"></label>
         <label>Profundidad máx. (km)<input name="deep" id="deep" type="number" step="any" form="consulta"></label>
         <label>Magnitud máxima<input id="max" name="max" type="number" min="-3" max="10" step="0.1" form="consulta"></label>
         <label id="radiusBox">Radio (km)<input id="radius" name="radius" type="number" min="1" max="500" step="any" value="50" form="consulta" required></label>
       </fieldset>
-      <p>El filtro de localidad usa el radio de proximidad. Para incluir localidades de menos de 50,000 habitantes, reduce el umbral de población.</p>
+      <p>El nombre busca todas las coincidencias del país dentro del radio. La entidad del SSN y la producción filtran sismos. Las localidades pueden estar en entidades vecinas. Para incluir localidades de menos de 50,000 habitantes, reduce el umbral de población.</p>
       <div class="actions">
         <button type="submit" form="consulta">Aplicar filtros</button>
         <button type="button" id="clear">Restablecer</button>
@@ -94,6 +105,7 @@
     </details>
     <div class="actions">
       <button type="button" id="print">Imprimir reporte</button>
+      <a href="./reporte/">Consultar el reporte de resultados y el método</a>
       <a id="advanced" href="./laboratorio/atlas/">Abrir esta consulta en el laboratorio</a>
     </div>
     <details id="territory" hidden>
@@ -103,6 +115,7 @@
   </div>
   <footer>
     <a href="https://doi.org/10.24275/AZC2026E1004">Cuando México tiembla · AZCATL</a>
+    <a href="./reporte/">Reporte de resultados</a>
     <a href="./figuras/">Figuras del artículo</a>
     <a href="./creditos.html">Fuentes y créditos</a>
     <a href="./laboratorio/">Laboratorio</a>

@@ -1,0 +1,14 @@
+@media print {
+  #atlas > #map, .mapwrap {
+    width:var(--paper-w)!important;
+    height:var(--paper-h)!important;
+    min-height:var(--paper-h)!important;
+    flex:none!important;
+    zoom:var(--paper-z);
+    margin:auto;
+    break-inside:avoid;
+    print-color-adjust:exact;
+  }
+  .leaflet-popup-pane,.leaflet-tooltip-pane {display:none}
+  .leaflet-control-attribution {display:block}
+}

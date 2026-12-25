@@ -1,15 +1,17 @@
+import {prepararMapa} from "./impresion.js";
 import {loadCatalog, resource} from "./catalog.js";
 import {createMap} from "./map.js";
+import {withEconomy} from "./economy.js";
 import {charts} from "./plots.js";
 
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString("es-MX");
 const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
 const local=day=>day.split("-").reverse().join("/");
-const names={inicio:"Inicio",sismos:"Sismos",poblacion:"Población",economia:"Economía",riesgo:"Riesgo"};
+const names={inicio:"Inicio",sismos:"Sismos",poblacion:"Población",economia:"Economía",riesgo:"Proximidad"};
 const defaults={
   sismos:{year:"2024",min:"2"},poblacion:{year:"2017",min:"5"},
-  economia:{year:"2024",min:"2"},riesgo:{year:"2017",min:"5",impact:"1"}
+  economia:{year:"2024",min:"2"},riesgo:{year:"2017",min:"5",impact:"0"}
 };
 const form=$("consulta");
 let page="inicio", mode="points", generation=0;
@@ -95,30 +97,35 @@ async function compute(f,run) {
     impacts=indicator;
   }
   if(small) allTowns=small;
-  const stateIds=new Set(states.filter(s=>(!f.state||f.state===s.id) && s.production>=+f.pbt).map(s=>s.id));
+  const stateIds=new Set(states.filter(s=>(!f.state||f.state===s.id) && s.production>=+f.pbt2018).map(s=>s.id));
   const text=normalize(f.place);
-  const cities=(Number(f.pop)<2500?allTowns:overview).filter(c=>stateIds.has(c.state) && c.pop>=+f.pop &&
+  const cities=(Number(f.pop)<2500?allTowns:overview).filter(c=>c.pop>=+f.pop &&
     (!text || normalize(c.name).includes(text)));
-  const filtered=catalog.events.filter(e=>e.date>=from && e.date<=to &&
-    ((!f.state && !f.pbt) || stateIds.has(e.state)) &&
-    (f.impact!=="1" || Number.isFinite(impacts[e.id])) &&
+  const eligible=catalog.events.filter(e=>e.date>=from && e.date<=to &&
+    ((!f.state && !Number(f.pbt2018)) || stateIds.has(e.state)) &&
     (f.min==="" || e.mag>=+f.min) && (f.max==="" || e.mag<=+f.max) &&
     (f.shallow==="" || e.depth>=+f.shallow) && (f.deep==="" || e.depth<=+f.deep));
+  let denominator=eligible.length;
+  if(f.impact==="1" && text) {
+    const candidates=await byDistance(cities,eligible,Number(f.radius));
+    if(run!==generation) return;
+    denominator=candidates.near.reduce((n,p)=>n+Number(p>0),0);
+  }
+  const filtered=f.impact==="1"?eligible.filter(e=>Number.isFinite(impacts[e.id])):eligible;
   status("Calculando la población cercana…");
   const {hits,near}=await byDistance(cities,filtered,Number(f.radius));
   if(run!==generation) return;
   const events=[],perState=new Map();
-  let strongest=null, peak=null, covered=0, population=0;
+  let strongest=null, covered=0, population=0;
   filtered.forEach((e,i)=>{
     if(text && !near[i]) return;
     e.near=near[i];
     events.push(e);
     if(!strongest || e.mag>strongest.mag) strongest=e;
-    if(f.impact==="1" && (!peak||impacts[e.id]>impacts[peak.id])) peak=e;
     perState.set(e.state,(perState.get(e.state)||0)+1);
   });
   cities.forEach((town,i)=>{if(hits[i]) {population+=town.pop;covered++;}});
-  return {events,cities,filter:f,hits,from,to,strongest,peak,population,covered,perState,stateIds};
+  return {events,cities,filter:f,hits,from,to,strongest,population,covered,perState,stateIds,denominator};
 }
 
 function showMetrics(d) {
@@ -140,29 +147,93 @@ function showMetrics(d) {
   card("Total de Sismos",fmt(d.events.length),"Sismos registrados en el período seleccionado");
   if(page==="sismos") {
     highest();
-    card("Región más Activa",leading?.name || "—",leading?fmt(active[1])+" sismos con referencia en la entidad":"Sin entidad identificada");
+    card("Más referencias del SSN",leading?.name || "—",leading?fmt(active[1])+" sismos con referencia en la entidad":"Sin entidad identificada");
+  } else if(page==="economia") {
+    const selected=states.filter(s=>d.stateIds.has(s.id));
+    const group=selected.length===1?"1 entidad seleccionada":selected.length+" entidades seleccionadas";
+    const total=key=>fmt(selected.reduce((sum,s)=>sum+s[key],0));
+    card("Producción bruta total",selected.length?total("production"):"—",
+      "Miles de pesos de 2018 · "+group);
+    card("Valor agregado censal bruto",selected.length?total("added"):"—",
+      "Miles de pesos de 2018 · sector privado y paraestatal");
   } else {
-    card("Población Potencialmente Afectada",fmt(d.population),
-      "Habitantes de "+fmt(d.covered)+" localidades a "+f.radius+" km o menos");
-    if(f.impact==="1") {
-      card("Sismo con Mayor Impacto",d.peak?d.peak.mag.toFixed(1):"—",
-        d.peak?local(d.peak.date)+" · "+d.peak.ref:"Sin registros de impacto");
-    } else highest();
+    card("Residentes en localidades cercanas",fmt(d.population),
+      "Censo 2020 · "+fmt(d.covered)+(d.covered===1?" localidad única a ≤ ":" localidades únicas a ≤ ")+f.radius+" km");
+    highest();
   }
-  const scope=[names[page],f.fecha?local(f.fecha):local(d.from)+" – "+local(d.to),f.min===""?"Todas las magnitudes":"M ≥ "+f.min];
+  const scope=[f.fecha?local(f.fecha):local(d.from)+" – "+local(d.to),f.min===""?"Todas las magnitudes":"M ≥ "+f.min];
   if(f.max!=="") scope.push("M ≤ "+f.max);
   if(f.state) scope.push(states.find(s=>s.id===f.state)?.name);
   if(f.place) scope.push("Localidad «"+f.place+"»");
   if(f.shallow!=="") scope.push("Profundidad ≥ "+f.shallow+" km");
   if(f.deep!=="") scope.push("Profundidad ≤ "+f.deep+" km");
-  if(f.pbt!=="") scope.push("Producción ≥ "+fmt(+f.pbt));
-  if(f.impact==="1") scope.push("Con registro de impacto");
-  $("scope").textContent=scope.join(" · ");
-  let method="El cálculo usa el Censo 2020 y localidades de al menos "+fmt(+f.pop)+" habitantes. Cuenta cada localidad una vez si queda a "+f.radius+" km o menos de algún epicentro. La cercanía por sí sola no mide daños ni riesgo.";
-  if(f.impact==="1") method+=" El mayor impacto corresponde al máximo indicador económico imputado en el almacén. La cifra destacada es la magnitud de ese sismo. Desmarca «Con registro de impacto» para incluir los demás eventos.";
-  if(page==="economia") method+=" La producción conserva las unidades del almacén. El año y la unidad del extracto económico requieren confirmación.";
-  $("method").textContent="* En la gráfica, «afectada» indica proximidad geográfica. "+method;
-  $("original").hidden=!(f.impact==="1"&&f.year==="2017"&&f.min==="5"&&d.events.length===47);
+  if(f.pbt2018!=="") scope.push("Producción 2018 ≥ "+fmt(+f.pbt2018)+" miles de pesos");
+  if(f.impact==="1") scope.push("Archivo histórico · "+fmt(d.events.length)+" de "+fmt(d.denominator));
+  if(d.perState.get("")) scope.push(fmt(d.perState.get(""))+" sin entidad de referencia");
+  $("tituloInforme").textContent="Cuando México tiembla · "+names[page];
+  $("tituloInforme").hidden=false;
+  $("scope").textContent="Fecha local · "+scope.join(" · ");
+  $("comparar").hidden=page!=="riesgo";
+  if(page==="riesgo") {
+    const alt={...f,impact:f.impact==="1"?"0":"1"};
+    $("otroCorte").href="?"+query(alt)+"#reporte";
+    $("otroCorte").textContent=f.impact==="1"?"Incluir los "+fmt(d.denominator)+" sismos que cumplen los filtros":"Comparar con la selección del archivo histórico";
+  }
+  const note=$("contexto");
+  note.hidden=false;
+  const archive=f.impact==="1"?"Archivo histórico · "+fmt(d.events.length)+" de "+fmt(d.denominator)+" sismos. Desmarca la casilla para incluir todos los sismos que cumplen los demás filtros. ":"";
+  const minimum=fmt(+f.pop)+(+f.pop===1?" habitante":" habitantes");
+  const reference="La distancia usa el punto censal de cada localidad, incluso al otro lado de un límite estatal. Cero residentes indica que ninguna localidad cumple los filtros.";
+  note.textContent=page==="economia"
+    ?"INEGI · Censos Económicos 2019 · Actividad de 2018 en miles de pesos. El mapa y las cifras económicas cubren las entidades seleccionadas, incluso sin sismos. El año y la magnitud solo cambian el recuento sísmico y sus gráficas."
+    :page==="sismos"?"La entidad corresponde a la referencia del SSN. Los grupos indican cantidad de sismos. El color del epicentro individual indica magnitud."
+    :archive+"Censo 2020 · "+minimum+" como mínimo por localidad · Radio de "+f.radius+" km. La proximidad no mide daños ni intensidad.";
+  $("method").textContent=archive+"La población corresponde al Censo 2020. Se suma una sola vez cada localidad de al menos "+minimum+" a ≤ "+f.radius+" km de algún epicentro. En la gráfica por evento puede repetirse. "+reference+" La cercanía no estima afectación."+
+    (page==="economia"?" Las sumas económicas cuentan cada entidad una vez y no son pérdidas por sismo.":"")+
+    (f.year==="2025" || f.year==="1900" ? " El año seleccionado tiene cobertura parcial.":"")+
+    (f.year==="all"?" Los cambios en la red de registro y los años parciales limitan las comparaciones.":"");
+  $("original").hidden=!(f.impact==="1"&&f.year==="2017"&&+f.min===5&&d.events.length===47);
+}
+
+function nearbyTable(d) {
+  const panel=$("lugares"), box=$("censal");
+  panel.hidden=page!=="poblacion" && page!=="riesgo";
+  box.replaceChildren();
+  $("csvLocal").onclick=null;
+  if(panel.hidden) return;
+  const cities=d.cities.filter((_,i)=>d.hits[i]);
+  const names=new Map(states.map(s=>[s.id,s.name]));
+  $("lugaresTitle").textContent="Localidades incluidas en la suma · "+fmt(cities.length);
+  $("csvLocal").hidden=!cities.length;
+  if(!cities.length) {
+    el("p",box,"Sin localidades que cumplan el umbral y el radio. Prueba con un mínimo de 1 habitante.");
+    return;
+  }
+  if(cities.length>100) el("p",box,"Se muestran las 100 más pobladas. El CSV incluye todas.");
+  const table=el("table",box), head=el("tr",el("thead",table));
+  const cols=["Localidad","Municipio","Entidad","Habitantes 2020"];
+  cols.forEach(c=>el("th",head,c).scope="col");
+  const body=el("tbody",table);
+  for(const c of cities.slice(0,100)) {
+    const row=el("tr",body);
+    for(const v of [c.name,c.mun,names.get(c.state),fmt(c.pop)]) el("td",row,v);
+  }
+  $("csvLocal").onclick=()=>{
+    const quote=v=>{
+      let text=String(v);
+      if(typeof v==="string" && /^[=+@\t\r-]/.test(text)) text="'"+text;
+      return '"'+text.replaceAll('"','""')+'"';
+    };
+    const lines=[[...cols,"Latitud","Longitud","Radio km","Mínimo de habitantes","Consulta"].join(",")];
+    const address=location.href;
+    for(const c of cities) lines.push([c.name,c.mun,names.get(c.state),c.pop,c.lat,c.lon,d.filter.radius,d.filter.pop,address].map(quote).join(","));
+    const url=URL.createObjectURL(new Blob(["\ufeff",lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));
+    const a=document.createElement("a");
+    a.href=url;
+    a.download="localidades-cercanas.csv";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  };
 }
 
 function territory(d) {
@@ -172,29 +243,42 @@ function territory(d) {
   const content=$("territoryData");
   content.replaceChildren();
   if(panel.hidden) return;
-  $("territoryTitle").textContent=pop?"Población de las entidades · Censo 2020":"Indicadores económicos por entidad";
-  el("p",content,pop?"Los totales estatales incluyen todas las localidades de la entidad.":"Cifras de la dimensión económica. Una fila por entidad.");
+  panel.open=true;
+  if(!d.stateIds.size) {
+    $("territoryTitle").textContent="Ninguna entidad cumple los criterios seleccionados";
+    el("p",content,"Revisa la entidad y el umbral de producción de 2018.");
+    return;
+  }
+  $("territoryTitle").textContent=pop?"Población de las entidades · Censo 2020":"Censos Económicos 2019 · Miles de pesos de 2018";
+  el("p",content,pop?"Los totales estatales incluyen todas las localidades de la entidad.":"INEGI · Cuadros 11.5 del sector privado y paraestatal. El enlace de cada entidad abre el tabulado original. Puede haber diferencias de redondeo.");
+  if(!pop) {
+    const link=el("a",content,"Descargar las 32 entidades y sus fuentes · CSV");
+    link.href="./data/economia_ce2019.csv";
+    link.download="economia_ce2019.csv";
+  }
   const table=el("table",content);
   const header=el("tr",el("thead",table));
-  const columns=pop?["Entidad","Habitantes","Mujeres","Hombres","Sismos"]:["Entidad","Producción bruta","Consumo intermedio","Valor agregado","Sismos"];
+  const columns=pop?["Entidad","Habitantes","Mujeres","Hombres","Sismos"]:["Entidad","Producción bruta total","Consumo intermedio","Valor agregado censal bruto","Sismos de referencia"];
   columns.forEach(t=>el("th",header,t).scope="col");
   const tbody=el("tbody",table);
   for(const s of states) {
     if(!d.stateIds.has(s.id)) continue;
     const row=el("tr",tbody);
     const values=pop?[s.pop,s.female,s.male]:[s.production,s.intermediate,s.added];
-    el("td",row,s.name);
+    const label=el("td",row);
+    if(pop) label.textContent=s.name;
+    else el("a",label,s.name).href=s.source;
     for(const n of [...values,d.perState.get(s.id)||0]) el("td",row,fmt(n));
   }
 }
 
 function query(f) {
   const q=new URLSearchParams({view:page,year:f.year,min:f.min});
-  for(const key of ["fecha","state","shallow","deep","max","place","pbt"]) if(f[key]) q.set(key,f[key]);
+  for(const key of ["fecha","state","shallow","deep","max","place","pbt2018"]) if(f[key]) q.set(key,f[key]);
   if(f.pop!=="50000") q.set("pop",f.pop);
   if(f.radius!=="50") q.set("radius",f.radius);
   if(page==="riesgo") q.set("impact",f.impact);
-  if(page==="poblacion" && f.palette==="text") q.set("palette","text");
+  if(page==="poblacion" && f.palette!=="near") q.set("palette",f.palette);
   if(page==="sismos" && $("townLayer").checked) q.set("towns","1");
   if(mode!=="points" && page!=="poblacion") q.set("mode",mode);
   return q;
@@ -210,10 +294,10 @@ function linkAdvanced(f) {
   }
   q.delete("impact");
   q.delete("palette");
-  if(page==="poblacion") q.set("mode","circles");
+  if(page==="poblacion") q.set("view","cercania");
   if(q.has("towns")) {q.delete("towns");q.set("cities","1");}
   if(page==="riesgo") q.set("view","cercania");
-  $("advanced").textContent=f.impact==="1" ? "Consultar el período sin limitar a registros de impacto en el laboratorio" : "Abrir esta consulta en el laboratorio";
+  $("advanced").textContent=f.impact==="1" ? "Abrir en el laboratorio sin la restricción histórica" : "Abrir esta consulta en el laboratorio";
   $("advanced").href="./laboratorio/atlas/?"+q;
 }
 
@@ -227,6 +311,7 @@ function lock(busy) {
 async function apply({report=false,write=false}={}) {
   if(!form.reportValidity()) return;
   const run=++generation;
+  $("print").disabled=$("csvLocal").disabled=true;
   problem();
   try {
     const f=settings();
@@ -236,22 +321,28 @@ async function apply({report=false,write=false}={}) {
     if(!next || run!==generation) return;
     data=next;
     $("informe").hidden=false;
+    for(const id of ["metrics","reporte","scope","detail","method","advanced","print"]) $(id).hidden=false;
     map.update(data,page==="riesgo"?"cercania":page,mode,true);
     showMetrics(data);
     territory(data);
+    nearbyTable(data);
     charts(data);
     linkAdvanced(f);
+    if(write) $("legado").hidden=true;
     if(write) history.pushState(null,"","?"+query(f)+(report?"#reporte":""));
-    if(!data.events.length) problem("No se encontraron sismos con estos filtros. Amplía el período o reduce la magnitud mínima.");
+    if(!data.events.length) problem("Sin sismos para esta consulta. Revisa el periodo, la magnitud, el área y los filtros adicionales."+(f.impact==="1"?" El archivo histórico solo cubre parte del catálogo.":""));
     if(report && data.events.length) $("informe").scrollIntoView();
     else if(write) window.scrollTo(0,0);
   } catch(e) {
     if(run===generation) {
+      data=null;map.welcome();$("tituloInforme").hidden=$("comparar").hidden=$("contexto").hidden=true;$("informe").hidden=false;
+      for(const id of ["metrics","reporte","territory","lugares","scope","detail","method","original","advanced","print"]) $(id).hidden=true;
+      $("personalizar").open=true;
       problem(e.message+" Revisa los filtros o vuelve a intentarlo.");
       $("error").scrollIntoView({block:"center"});
     }
   } finally {
-    if(run===generation) {lock(false);status("");}
+    if(run===generation) {lock(false);status("");$("print").disabled=$("csvLocal").disabled=false;}
   }
 }
 
@@ -280,6 +371,10 @@ function startView() {
   form.reset();
   $("personalizar").open=false;
   $("territory").open=false;
+  $("lugares").open=page==="poblacion";
+  $("contexto").hidden=true;
+  $("tituloInforme").hidden=$("comparar").hidden=true;
+  $("legado").hidden=!q.has("pbt");
   document.body.dataset.page=page;
   document.title=names[page]+" · Sistema de Visualización de Sismos";
   for(const a of document.querySelectorAll("nav [data-view]")) {
@@ -294,22 +389,32 @@ function startView() {
   $("consulta").hidden=home;
   $("informe").hidden=true;
   $("detail").textContent="";
-  if(home) {map.welcome();return;}
+  map.welcome();
+  if(home) return;
+  $("print").disabled=$("csvLocal").disabled=false;
   $("dateBox").hidden=!sismos;
   $("yearText").textContent=sismos?"Año":page==="riesgo"?"Año de Análisis":"Año de sismos:";
   $("magText").textContent=sismos||page==="riesgo"?"Magnitud Mínima":"Magnitud Mínima:";
   $("impactBox").hidden=page!=="riesgo";
   for(const [key,view] of [["econBox","economia"],["radiusBox","riesgo"]]) {
-    if(page===view) $("inputs").insertBefore($(key),$("impactBox"));
+    if(page===view || (page==="poblacion" && key==="radiusBox")) $("inputs").insertBefore($(key),$("impactBox"));
     else $("extra").append($(key));
   }
+  if(page==="poblacion") $("inputs").insertBefore($("popBox"),$("impactBox"));
+  else $("extra").append($("popBox"));
   const preset=defaults[page];
   for(const control of form.elements) {
     const key=control.name;
     if(!key || control.type==="checkbox") continue;
     const value=q.get(key)??preset[key];
     if(value==null) continue;
-    if(control.options && !Array.from(control.options).some(o=>o.value===value)) continue;
+    if(control.options && !Array.from(control.options).some(o=>o.value===value)) {
+      problem("El enlace contiene una opción desconocida. Selecciona los filtros y vuelve a consultar.");
+      $("personalizar").open=true;
+      $("informe").hidden=false;
+      for(const id of ["metrics","reporte","territory","lugares","scope","detail","method","original","advanced","print"]) $(id).hidden=true;
+      return;
+    }
     control.value=value;
   }
   $("impact").checked=page==="riesgo" && (q.get("impact")??preset.impact)==="1";
@@ -318,6 +423,7 @@ function startView() {
   $("personalizar").open=Array.from($("extra").querySelectorAll("[name]")).some(c=>q.has(c.name));
   if(!form.checkValidity()) {
     $("informe").hidden=false;
+    for(const id of ["metrics","reporte","territory","lugares","scope","detail","method","original","advanced","print"]) $(id).hidden=true;
     $("personalizar").open=true;
     problem("Esta consulta contiene filtros fuera de rango. Corrígelos y vuelve a filtrar.");
     return;
@@ -332,8 +438,9 @@ function navigate(url) {
 }
 
 async function init() {
+  prepararMapa("#map");
   const [geometry,entities]=await Promise.all([resource("mexico.json"),resource("states.json")]);
-  states=entities;
+  states=withEconomy(entities);
   for(const s of states) $("state").add(new Option(s.name,s.id));
   for(let year=2025;year>=1900;year--) $("year").add(new Option(String(year),String(year)));
   map=createMap(geometry,states);
@@ -349,6 +456,17 @@ async function init() {
   });
   $("fecha").onchange=()=>{if($("fecha").value) $("year").value=$("fecha").value.slice(0,4);};
   $("year").onchange=()=>{$("fecha").value="";};
+  // Varios controles pertenecen al formulario mediante el atributo form.
+  document.addEventListener("invalid",e=>{
+    if(e.target.form!==form) return;
+    $("print").disabled=$("csvLocal").disabled=true;
+    if($("extra").contains(e.target)) $("personalizar").open=true;
+    problem("Revisa los filtros antes de imprimir o descargar."+(data?" El reporte visible corresponde a la consulta anterior.":""));
+  },true);
+  document.addEventListener("input",e=>{
+    if(e.target.form!==form || ["palette","townLayer"].includes(e.target.id)) return;
+    $("print").disabled=$("csvLocal").disabled=true;
+  });
   form.onsubmit=e=>{
     e.preventDefault();
     apply({write:true,report:!!e.submitter?.closest("#personalizar")});
@@ -356,10 +474,23 @@ async function init() {
   $("palette").onchange=()=>{
     if(page!=="poblacion" || !data) return;
     data.filter.palette=$("palette").value;
-    map.update(data,page,mode,false);
+    map.update(data,page,mode,true);
+    linkAdvanced(data.filter);
     history.replaceState(null,"","?"+query(data.filter)+location.hash);
   };
   $("clear").onclick=()=>navigate("?view="+page);
+  const previous=new Map();
+  window.addEventListener("beforeprint",()=>{
+    for(const panel of [$("territory"),$("lugares")]) {
+      if(panel.hidden || previous.has(panel)) continue;
+      previous.set(panel,panel.open);
+      panel.open=true;
+    }
+  });
+  window.addEventListener("afterprint",()=>{
+    for(const [panel,opened] of previous) panel.open=opened;
+    previous.clear();
+  });
   $("print").onclick=()=>window.print();
   window.addEventListener("popstate",startView);
   let lastWidth=0;
